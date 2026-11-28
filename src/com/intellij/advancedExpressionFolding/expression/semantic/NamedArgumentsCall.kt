@@ -62,10 +62,15 @@ class NamedArgumentsCall(
             !document.sameLine(openRange.startOffset, closeRange.endOffset) &&
             document.sameLine(lastSuffix.endOffset, closeRange.startOffset)
         val name = NamedArgumentsCall::class.java.name
-        val group = if (virtualClose) {
-            VirtualLines.group(name, above = null, below = CLOSE_LINE, indent = VirtualLines.Indent.NONE)
-        } else {
-            FoldingGroup.newGroup(name)
+        val group = NamedArgumentGroups.groupFor(
+            TextRange(openRange.startOffset, closeRange.endOffset),
+            joinEnclosing = !virtualClose,
+        ) {
+            if (virtualClose) {
+                VirtualLines.group(name, above = null, below = CLOSE_LINE, indent = VirtualLines.Indent.NONE)
+            } else {
+                FoldingGroup.newGroup(name)
+            }
         }
         val descriptors = mutableListOf<FoldingDescriptor>()
         fun fold(range: TextRange, text: String) {
