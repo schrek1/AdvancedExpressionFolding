@@ -9,7 +9,9 @@ public class TemplateInExpressionFunctionTestData {
 
     String label(String name) { "Name: $name" }
 
-    String prefixed(String name) { name is here" }
+    String prefixed(String name) { "$name is here" }
+
+    String typeAndId(String type, int id) { "$type $id" }
 
     String trimmed(String name) { "Name: ${name.trim()}" }
 

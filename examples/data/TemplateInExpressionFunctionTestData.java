@@ -19,6 +19,10 @@ public class TemplateInExpressionFunctionTestData {
         return name + " is here";
     }
 
+    String typeAndId(String type, int id) {
+        return type + " " + id;
+    }
+
     String trimmed(String name) {
         return "Name: " + name.trim();
     }

@@ -16,7 +16,11 @@ public class TemplateInExpressionFunctionTestData {
     </fold>}</fold>
 
     String prefixed(String name)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
-        </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>name<fold text='' expand='false'> + "</fold> is here"<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
+        </fold></fold><fold text='' expand='true'>return</fold><fold text='"$' expand='true'> </fold>name<fold text='' expand='false'> + "</fold> is here"<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
+    </fold>}</fold>
+
+    String typeAndId(String type, int id)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
+        </fold></fold><fold text='' expand='true'>return</fold><fold text='"$' expand='true'> </fold>type<fold text='' expand='false'> + "</fold> <fold text='$' expand='false'>" + </fold>id<fold text='"' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
     </fold>}</fold>
 
     String trimmed(String name)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
