@@ -10,8 +10,11 @@ import com.intellij.openapi.editor.colors.EditorFontType
 import com.intellij.openapi.editor.colors.TextAttributesKey
 import com.intellij.openapi.editor.ex.FoldingListener
 import com.intellij.openapi.editor.ex.FoldingModelEx
+import com.intellij.openapi.editor.ex.RangeHighlighterEx
 import com.intellij.openapi.editor.ex.util.EditorUIUtil
 import com.intellij.openapi.editor.ex.util.EditorUtil
+import com.intellij.openapi.editor.markup.HighlighterLayer
+import com.intellij.openapi.editor.markup.HighlighterTargetArea
 import com.intellij.openapi.editor.markup.TextAttributes
 import com.intellij.openapi.util.Disposer
 import com.intellij.openapi.util.Key
@@ -31,6 +34,9 @@ data class VirtualLine(val segments: List<Pair<String, TextAttributesKey>>)
  *
  * A fold opts in by creating its [FoldingGroup] through [group]; [install] keeps an editor's inlays in step with its
  * collapsed groups.
+ *
+ * A group made by [colouredGroup] draws its placeholder in the colour of a text attributes key instead of the grey of
+ * folded text, through a highlighter that exists only while the group is collapsed.
  */
 object VirtualLines {
 
@@ -45,12 +51,15 @@ object VirtualLines {
         val indent: Indent,
         val firstLineSuffix: VirtualLine?,
         val extraLastLine: VirtualLine?,
+        val placeholderColour: TextAttributesKey?,
     )
 
     // written by the folding builder in a background read action, read on the EDT
     private val specs: MutableMap<FoldingGroup, Spec> = Collections.synchronizedMap(WeakHashMap())
 
     private val INSTALLED = Key.create<Disposable>("AEF virtual lines")
+
+    private val PLACEHOLDER_COLOUR = Key.create<TextAttributesKey>("AEF placeholder colour")
 
     /**
      * @param above line drawn above the line of the group's first region
@@ -72,9 +81,18 @@ object VirtualLines {
         indent: Indent = Indent.ALL_LINES,
         firstLineSuffix: VirtualLine? = null,
         extraLastLine: VirtualLine? = null,
+        placeholderColour: TextAttributesKey? = null,
     ): FoldingGroup = FoldingGroup.newGroup(name).also {
-        specs[it] = Spec(above, below, lastLinePrefix, trailingLines, indent, firstLineSuffix, extraLastLine)
+        specs[it] = Spec(above, below, lastLinePrefix, trailingLines, indent, firstLineSuffix, extraLastLine, placeholderColour)
     }
+
+    /**
+     * A group whose placeholder is one token in [colour] (a keyword such as `val`), no virtual lines.
+     * The editor paints a placeholder with the foreground of the highlighters that lie inside its region
+     * (registry `editor.highlight.foldings`, on by default); without it the placeholder stays grey.
+     */
+    fun colouredGroup(name: String, colour: TextAttributesKey): FoldingGroup =
+        group(name, above = null, below = null, indent = Indent.NONE, placeholderColour = colour)
 
     fun install(editor: Editor) {
         val foldingModel = editor.foldingModel as? FoldingModelEx ?: return
@@ -99,6 +117,7 @@ object VirtualLines {
         }
         val inlayModel = editor.inlayModel
         val length = editor.document.textLength
+        placeholderHighlighters(editor).forEach(editor.markupModel::removeHighlighter)
         (inlayModel.getBlockElementsInRange(0, length, LineRenderer::class.java) +
             inlayModel.getInlineElementsInRange(0, length, IndentRenderer::class.java) +
             inlayModel.getInlineElementsInRange(0, length, SuffixRenderer::class.java)).forEach(Disposer::dispose)
@@ -127,8 +146,15 @@ object VirtualLines {
                 Disposer.dispose(inlay)
             }
         }
+        placeholderHighlighters(editor).forEach { highlighter ->
+            val current = PlaceholderColour(highlighter.startOffset, highlighter.endOffset, highlighter.getUserData(PLACEHOLDER_COLOUR)!!)
+            if (!wanted.remove(current)) {
+                editor.markupModel.removeHighlighter(highlighter)
+            }
+        }
         wanted.forEach { renderer ->
             when (renderer) {
+                is PlaceholderColour -> addPlaceholderHighlighter(editor, renderer)
                 is IndentRenderer -> inlayModel.addInlineElement(renderer.offset, true, renderer)
                 is LineRenderer -> inlayModel.addBlockElement(renderer.offset, !renderer.above, renderer.above, renderer.priority, renderer)
                 // bound to the line break, so a fold ending at the line's end does not hide it
@@ -147,6 +173,9 @@ object VirtualLines {
             .groupBy { it.group!! }
             .forEach { (group, regions) ->
                 val spec = specs[group] ?: return@forEach
+                spec.placeholderColour?.let { colour ->
+                    regions.forEach { wanted += PlaceholderColour(it.startOffset, it.endOffset, colour) }
+                }
                 val firstLine = document.getLineNumber(regions.minOf { it.startOffset })
                 val lastLine = minOf(
                     document.getLineNumber(regions.maxOf { it.endOffset }) + spec.trailingLines,
@@ -180,6 +209,19 @@ object VirtualLines {
                 }
             }
         return wanted
+    }
+
+    private fun placeholderHighlighters(editor: Editor): List<RangeHighlighterEx> =
+        editor.markupModel.allHighlighters.filterIsInstance<RangeHighlighterEx>()
+            .filter { it.getUserData(PLACEHOLDER_COLOUR) != null }
+
+    private fun addPlaceholderHighlighter(editor: Editor, colour: PlaceholderColour) {
+        val highlighter = editor.markupModel.addRangeHighlighter(
+            colour.key, colour.start, colour.end, HighlighterLayer.ADDITIONAL_SYNTAX, HighlighterTargetArea.EXACT_RANGE,
+        ) as RangeHighlighterEx
+        // the editor takes the placeholder's colour from highlighters inside the region that stay visible when folded
+        highlighter.isVisibleIfFolded = true
+        highlighter.putUserData(PLACEHOLDER_COLOUR, colour.key)
     }
 
     private fun codeStart(lineStart: Int, lineEnd: Int, chars: CharSequence): Int? =
@@ -230,6 +272,9 @@ object VirtualLines {
             prefix?.paint(editor, g, targetRegion.x + indentWidth(editor) + shift, targetRegion.y)
         }
     }
+
+    /** The colour of the collapsed fold region [start]..[end]'s placeholder; the highlighter has the region's exact range. */
+    internal data class PlaceholderColour(val start: Int, val end: Int, val key: TextAttributesKey)
 
     /** Draws [line] inline at [offset]. */
     internal data class SuffixRenderer(

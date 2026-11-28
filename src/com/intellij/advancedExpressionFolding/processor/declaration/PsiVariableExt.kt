@@ -25,7 +25,8 @@ object PsiVariableExt : IExpressionCollapseState by State()() {
         return VariableDeclarationImpl(
             element,
             TextRange.create(element.textRange.startOffset, endOffset),
-            element.modifierList != null && isFinal
+            element.modifierList != null && isFinal,
+            varKeywordColour,
         )
     }
 

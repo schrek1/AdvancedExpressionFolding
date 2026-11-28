@@ -20,6 +20,12 @@ Collapses variable declarations into more concise forms.
 - [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/VarTestData.java)
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/VarTestData-folded.java)
 
+## varKeywordColour
+### Draw var/val in the keyword colour, not the grey of folded text
+Draws the `val` / `var` that stands in for a folded declaration (`final String x` as `val x`, `String x` as `var x`) in the keyword colour of the editor scheme, like Java's own `var`, instead of the grey of folded text. Nothing is added to the text: the editor takes the placeholder's colour from a highlighter over the folded region, which exists only while the fold is collapsed. Needs "Variable declarations (var/val)" on and the registry key `editor.highlight.foldings` (on by default).
+- [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/VarTestData.java)
+- [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/VarTestData-folded.java)
+
 ## compactControlFlowSyntaxCollapse
 ### Compact control flow condition syntax (Golang ifs)
 Applies a more compact syntax for control flow conditions, similar to Golang's if statements.
