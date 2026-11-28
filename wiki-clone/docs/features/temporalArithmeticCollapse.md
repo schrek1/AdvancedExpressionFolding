@@ -25,16 +25,17 @@ folded/TemporalArithmeticTestData-folded.java:
         LocalDateTime checkedAt = createdAt + hours.hours;
 ```
 
+It also works inside other folds, where the `+` stays honest: `invoiceDate.plusDays(1).isBefore(invoiceDate)` shows as `invoiceDate + 1.days < invoiceDate` (with `comparingLocalDatesCollapse`), `"due " + invoiceDate.plusDays(30)` as `"due ${invoiceDate + 30.days}"` (with `concatenationExpressionsCollapse`) and `(Object) invoiceDate.plusDays(1)` as `invoiceDate + 1.days` (with `castExpressionsCollapse`). A negative literal turns into the operator: `invoiceDate.plusDays(-1)` shows as `invoiceDate - 1.days`, `minusDays(-1)` as `+ 1.days`. A call wrapped in real parentheses folds: `(invoiceDate.plusDays(1)).isBefore(x)` shows as `(invoiceDate + 1.days) < x`.
+
 A call stays as it is where the folded text would read differently in its place (the inner call of `issuedAt.plus(timeout.plus(grace))` stays, the outer one folds):
 ```java
-        invoiceDate.plusDays(1).isBefore(invoiceDate);   // a qualifier: `a + 1.days.isBefore(...)` would mislead
-        "due " + invoiceDate.plusDays(30);                // an operand of a string concatenation
-        invoiceDate.plusDays(-1);                         // a negative or computed amount
-        invoiceDate.plusDays(days + extra);
+        invoiceDate.plusDays(1).atStartOfDay();           // a qualifier: `a + 1.days.atStartOfDay()` would mislead
+        invoiceDate.plusDays(1).equals(invoiceDate);
+        label + invoiceDate.plusDays(30);                 // a concatenation that is not shown as a template
+        invoiceDate.plusDays(days + extra);               // a computed amount
         issuedAt.plus(timeout.plus(grace));               // the inner call is the amount: it stays, the outer one folds
         issuedAt.plus(days, unit);                        // a unit that is not a ChronoUnit constant
 ```
-A call wrapped in real parentheses folds: `(invoiceDate.plusDays(1)).isBefore(x)` shows as `(invoiceDate + 1.days).isBefore(x)`.
 
 Default: On
 Controlled by: `temporalArithmeticCollapse`

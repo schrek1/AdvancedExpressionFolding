@@ -5,6 +5,9 @@ import com.intellij.advancedExpressionFolding.expression.literal.DurationLiteral
 import com.intellij.advancedExpressionFolding.expression.math.basic.TemporalArithmetic
 import com.intellij.advancedExpressionFolding.processor.methodcall.AbstractMethodCall
 import com.intellij.advancedExpressionFolding.processor.methodcall.Context
+import com.intellij.advancedExpressionFolding.processor.core.BuildExpressionExt
+import com.intellij.advancedExpressionFolding.settings.State
+import com.intellij.psi.JavaTokenType
 import com.intellij.psi.PsiArrayAccessExpression
 import com.intellij.psi.PsiArrayInitializerExpression
 import com.intellij.psi.PsiAssignmentExpression
@@ -17,9 +20,12 @@ import com.intellij.psi.PsiLambdaExpression
 import com.intellij.psi.PsiLiteralExpression
 import com.intellij.psi.PsiMethodCallExpression
 import com.intellij.psi.PsiParenthesizedExpression
+import com.intellij.psi.PsiPolyadicExpression
+import com.intellij.psi.PsiPrefixExpression
 import com.intellij.psi.PsiReferenceExpression
 import com.intellij.psi.PsiReturnStatement
 import com.intellij.psi.PsiThisExpression
+import com.intellij.psi.PsiTypeCastExpression
 import com.intellij.psi.PsiVariable
 import com.intellij.psi.PsiYieldStatement
 import com.intellij.psi.util.InheritanceUtil
@@ -45,11 +51,17 @@ class TemporalArithmeticMethodCall : AbstractMethodCall() {
     ): Expression? {
         val receiver = context.qualifierExprNullable ?: return null
         val operation = foldableOperation(element) ?: return null
+        // a negative literal folds without its minus, which turns into the operator
+        val amount = if (operation.amount === expressions.first()) {
+            context.argumentExpressions.first()
+        } else {
+            BuildExpressionExt.getAnyExpression(operation.amount, context.document)
+        }
         return TemporalArithmetic(
             element,
             element.textRange,
             operation.operator,
-            listOf(receiver, context.argumentExpressions.first()),
+            listOf(receiver, amount),
             operation.unitSuffix,
         )
     }
@@ -83,13 +95,22 @@ class TemporalArithmeticMethodCall : AbstractMethodCall() {
 
                 unitName.isEmpty() && arguments.size == 2 -> {
                     val unit = chronoUnitWord(arguments[1]) ?: return null
-                    arguments[0].takeIf { it.isNumberOperand() }?.let { Operation(operator, it, ".$unit") }
+                    numberOperation(operator, arguments[0], ".$unit")
                 }
 
-                arguments.size == 1 -> UNITS[unitName]?.let { unit ->
-                    arguments[0].takeIf { it.isNumberOperand() }?.let { Operation(operator, it, ".$unit") }
-                }
+                arguments.size == 1 -> UNITS[unitName]?.let { unit -> numberOperation(operator, arguments[0], ".$unit") }
 
+                else -> null
+            }
+        }
+
+        // `plusDays(-1)` is `- 1.days`: the literal's minus swaps the operator
+        private fun numberOperation(operator: String, argument: PsiExpression, unitSuffix: String): Operation? {
+            val negated = (argument as? PsiPrefixExpression)?.takeIf { it.operationTokenType == JavaTokenType.MINUS }
+                ?.operand?.takeIf { it is PsiLiteralExpression && it.value is Number }
+            return when {
+                negated != null -> Operation(if (operator == "+") "-" else "+", negated, unitSuffix)
+                argument.isNumberOperand() -> Operation(operator, argument, unitSuffix)
                 else -> null
             }
         }
@@ -114,7 +135,8 @@ class TemporalArithmeticMethodCall : AbstractMethodCall() {
             return when {
                 parent is PsiReferenceExpression && parent.qualifierExpression === call -> {
                     val outer = parent.parent as? PsiMethodCallExpression
-                    outer != null && outer.methodExpression === parent && foldableOperation(outer) != null
+                    outer != null && outer.methodExpression === parent &&
+                        (foldableOperation(outer) != null || isFoldedComparison(outer))
                 }
 
                 parent is PsiExpressionList -> {
@@ -122,6 +144,8 @@ class TemporalArithmeticMethodCall : AbstractMethodCall() {
                     outer == null || operation(outer)?.amount !== call || foldableOperation(outer) == null
                 }
 
+                parent is PsiTypeCastExpression -> State()().castExpressionsCollapse
+                parent is PsiPolyadicExpression -> isInterpolatedOperand(parent)
                 parent is PsiConditionalExpression -> parent.condition !== call
                 parent is PsiAssignmentExpression -> parent.rExpression === call
                 else -> parent is PsiVariable || parent is PsiReturnStatement || parent is PsiYieldStatement ||
@@ -130,8 +154,20 @@ class TemporalArithmeticMethodCall : AbstractMethodCall() {
             }
         }
 
+        // `a + 1.days < b` is honest without parentheses, since `+` binds tighter than `<`
+        private fun isFoldedComparison(call: PsiMethodCallExpression) =
+            State()().comparingLocalDatesCollapse && call.methodExpression.referenceName in COMPARISONS &&
+                call.argumentList.expressionCount == 1
+
+        // inside a `"text ${a + 1.days}"` template the `+` is the arithmetic, not a concatenation
+        private fun isInterpolatedOperand(concatenation: PsiPolyadicExpression) =
+            State()().concatenationExpressionsCollapse && concatenation.operationTokenType == JavaTokenType.PLUS &&
+                concatenation.operands.any { it is PsiLiteralExpression && it.value is String }
+
         /// True when the call is shown as `receiver + amount`.
         fun isFolded(call: PsiMethodCallExpression): Boolean = foldableOperation(call) != null
+
+        private val COMPARISONS = setOf("isBefore", "isAfter", "before", "after")
 
         private const val TEMPORAL = "java.time.temporal.Temporal"
         private const val AMOUNT = "java.time.temporal.TemporalAmount"

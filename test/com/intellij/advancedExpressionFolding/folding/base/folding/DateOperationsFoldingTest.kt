@@ -30,6 +30,8 @@ interface DateOperationsFoldingTest : FoldingTestSection {
         foldingState()::temporalArithmeticCollapse,
         foldingState()::durationLiteralCollapse,
         foldingState()::comparingLocalDatesCollapse,
+        foldingState()::concatenationExpressionsCollapse,
+        foldingState()::castExpressionsCollapse,
     )
 }
 

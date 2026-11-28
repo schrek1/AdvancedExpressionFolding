@@ -68,20 +68,31 @@ public class TemporalArithmeticTestData {
         boolean due = (invoiceDate.plusDays(1)).isBefore(invoiceDate.plusDays(30));
     }
 
+    public void insideOtherFolds(LocalDate invoiceDate) {
+        boolean overdue = invoiceDate.plusDays(1).isBefore(invoiceDate);
+        boolean early = invoiceDate.isAfter(invoiceDate.minusDays(1));
+        String text = "due " + invoiceDate.plusDays(30);
+        Object boxed = (Object) invoiceDate.plusDays(1);
+    }
+
+    public void negativeLiterals(LocalDate invoiceDate, Instant issuedAt) {
+        LocalDate before = invoiceDate.plusDays(-1);
+        LocalDate after = invoiceDate.minusDays(-1);
+        Instant earlier = issuedAt.plus(-2, ChronoUnit.HOURS);
+    }
+
     public void amountIsACall(Instant issuedAt, Duration timeout, Duration grace) {
         Instant a = issuedAt.plus(timeout.plus(grace));
         Instant b = issuedAt.plus(Duration.ofMinutes(5).plusSeconds(30));
     }
 
-    public void staysUnfolded(LocalDate invoiceDate, Instant issuedAt, Duration timeout, Duration grace, int days, int extra, ChronoUnit unit) {
-        boolean overdue = invoiceDate.plusDays(1).isBefore(invoiceDate);
-        String text = "due " + invoiceDate.plusDays(30);
-        Object boxed = (Object) invoiceDate.plusDays(1);
-        LocalDate negative = invoiceDate.plusDays(-1);
+    public void staysUnfolded(LocalDate invoiceDate, Instant issuedAt, Duration timeout, Duration grace, int days, int extra, ChronoUnit unit, String label) {
         LocalDate sum = invoiceDate.plusDays(days + extra);
         Instant variableUnit = issuedAt.plus(days, unit);
         Instant halfDays = issuedAt.plus(days, ChronoUnit.HALF_DAYS);
         Instant conditionalAmount = issuedAt.plus(days > 1 ? timeout : grace);
+        boolean same = invoiceDate.plusDays(1).equals(invoiceDate);
+        String joined = label + invoiceDate.plusDays(30);
         LocalDate keepsCall = invoiceDate.plusDays(1).atStartOfDay().toLocalDate();
     }
 

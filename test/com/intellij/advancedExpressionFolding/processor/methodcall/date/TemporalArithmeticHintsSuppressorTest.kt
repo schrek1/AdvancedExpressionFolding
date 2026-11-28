@@ -56,12 +56,24 @@ class TemporalArithmeticHintsSuppressorTest : BaseTest() {
     }
 
     @Test
-    fun parameterHints_onPlusDaysThatStaysJava_stayVisible() {
-        // GIVEN - the call is the qualifier of `.isBefore`, so it is not folded
+    fun parameterHints_onFoldedNegativeLiteral_areHidden() {
+        // GIVEN - the call is shown as `invoiceDate - 1.days`
         state.temporalArithmeticCollapse = true
 
         // WHEN - the IDE asks for the parameter hints of the call
-        val hints = visibleHints("boolean late = invoiceDate.plusDays(30).isBefore(invoiceDate);", "plusDays")
+        val hints = visibleHints("LocalDate dueDate = invoiceDate.plusDays(-1);", "plusDays")
+
+        // THEN - no hint lands next to the amount
+        assertEquals(emptyList<String>(), hints)
+    }
+
+    @Test
+    fun parameterHints_onPlusDaysThatStaysJava_stayVisible() {
+        // GIVEN - the call is the qualifier of `.atStartOfDay()`, so it is not folded
+        state.temporalArithmeticCollapse = true
+
+        // WHEN - the IDE asks for the parameter hints of the call
+        val hints = visibleHints("Object start = invoiceDate.plusDays(30).atStartOfDay();", "plusDays")
 
         // THEN - the Java hint is still shown
         assertEquals(listOf("daysToAdd"), hints)
