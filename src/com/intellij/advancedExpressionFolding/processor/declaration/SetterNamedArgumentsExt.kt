@@ -1,6 +1,7 @@
 package com.intellij.advancedExpressionFolding.processor.declaration
 
 import com.intellij.advancedExpressionFolding.expression.Expression
+import com.intellij.advancedExpressionFolding.expression.semantic.NamedArgumentGroups
 import com.intellij.advancedExpressionFolding.expression.semantic.NamedArgumentsCall
 import com.intellij.advancedExpressionFolding.inlay.VirtualLines
 import com.intellij.advancedExpressionFolding.processor.core.BuildExpressionExt
@@ -113,10 +114,13 @@ object SetterNamedArgumentsExt : IExpressionCollapseState by State()() {
             parent: Expression?
         ): Array<FoldingDescriptor> {
             val name = NewObjectNamedArguments::class.java.name
-            val group = if (multiLine) {
-                VirtualLines.group(name, above = null, below = NamedArgumentsCall.CLOSE_LINE, indent = VirtualLines.Indent.AFTER_FIRST_LINE)
-            } else {
-                FoldingGroup.newGroup(name)
+            val runRange = TextRange(folds.minOf { (range, _) -> range.startOffset }, folds.maxOf { (range, _) -> range.endOffset })
+            val group = NamedArgumentGroups.groupFor(runRange, joinEnclosing = !multiLine) {
+                if (multiLine) {
+                    VirtualLines.group(name, above = null, below = NamedArgumentsCall.CLOSE_LINE, indent = VirtualLines.Indent.AFTER_FIRST_LINE)
+                } else {
+                    FoldingGroup.newGroup(name)
+                }
             }
             return folds.map { (range, text) -> FoldingDescriptor(element.node, range, group, text) }.toTypedArray()
         }

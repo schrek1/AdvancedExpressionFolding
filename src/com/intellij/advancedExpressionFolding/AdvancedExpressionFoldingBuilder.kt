@@ -3,6 +3,7 @@ package com.intellij.advancedExpressionFolding
 import com.google.common.collect.Lists
 import com.google.common.collect.Sets
 import com.intellij.advancedExpressionFolding.expression.Expression
+import com.intellij.advancedExpressionFolding.expression.semantic.NamedArgumentGroups
 import com.intellij.advancedExpressionFolding.processor.asInstance
 import com.intellij.advancedExpressionFolding.processor.cache.CacheExt.invalidateExpired
 import com.intellij.advancedExpressionFolding.processor.cache.Keys
@@ -112,7 +113,9 @@ class AdvancedExpressionFoldingBuilder : FoldingBuilderEx(), IConfig by State()(
     ): Array<FoldingDescriptor> {
         //TODO: default list size based on file size
         val allDescriptors = Lists.newArrayListWithCapacity<FoldingDescriptor>(1_000)
-        BuildExpressionExt.collectFoldRegionsRecursively(element, document, Sets.newIdentityHashSet(), allDescriptors)
+        NamedArgumentGroups.scope {
+            BuildExpressionExt.collectFoldRegionsRecursively(element, document, Sets.newIdentityHashSet(), allDescriptors)
+        }
         KotlinLambdaExt.addLambdaFolds(element, document, allDescriptors)
         // a placeholder equal to the text it covers changes nothing but greys out real code
         return allDescriptors.filterNot { it.placeholderText == document.getText(it.range) }.toTypedArray()
