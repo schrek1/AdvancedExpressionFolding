@@ -14,8 +14,6 @@ import com.intellij.openapi.editor.ex.FoldingModelEx
 import com.intellij.openapi.editor.ex.util.EditorUtil
 import com.intellij.openapi.util.Disposer
 import com.intellij.openapi.util.Key
-import java.util.Collections
-import java.util.WeakHashMap
 
 
 class FoldingEditorCreatedListener : EditorFactoryListener {
@@ -32,19 +30,25 @@ class FoldingEditorCreatedListener : EditorFactoryListener {
 
         // the platform adds a fold that arrives after the editor's first fold pass expanded, so each pass collapses the
         // plugin folds it brought (e.g. once indexing ends, or once a Lombok-generated method resolves). A fold the user
-        // opened is no new region in later passes and stays open; the user's first edit ends this, as folds that appear
+        // opened is no new fold in later passes and stays open; the user's first edit ends this, as folds that appear
         // while typing are expanded on purpose
+
+        // the platform recreates plugin regions on every pass, so a fold is told apart by where it sits, not by its object
+        private data class FoldKey(val start: Int, val end: Int, val placeholder: String) {
+            constructor(region: FoldRegion) : this(region.startOffset, region.endOffset, region.placeholderText)
+        }
+
         private fun collapseWhenFoldsFirstAppear(editor: Editor) {
             val foldingModel = editor.foldingModel as? FoldingModelEx ?: return
             val listenerLifetime = Disposer.newDisposable("AEF collapse new folds until first edit")
             EditorUtil.disposeWithEditor(editor, listenerLifetime)
             editor.putUserData(COLLAPSE_ON_FIRST_FOLDS, listenerLifetime)
-            val seenRegions = Collections.newSetFromMap(WeakHashMap<FoldRegion, Boolean>())
+            val seenFolds = mutableSetOf<FoldKey>()
             foldingModel.addListener(object : FoldingListener {
                 override fun onFoldProcessingEnd() {
                     val newRegions = foldingModel.allFoldRegions
                         .filter(FoldRegion::isAdvancedExpressionFoldingGroup)
-                        .filter(seenRegions::add)
+                        .filter { region -> seenFolds.add(FoldKey(region)) }
                     if (newRegions.isEmpty()) {
                         return
                     }
