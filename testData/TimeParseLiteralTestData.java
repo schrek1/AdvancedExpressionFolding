@@ -26,6 +26,7 @@ public class TimeParseLiteralTestData {
         Period retention = <fold text='' expand='false'>Period.parse("P</fold>30<fold text='.days' expand='false'>D")</fold>;
         Period contract = <fold text='' expand='false'>Period.parse("P</fold>1<fold text='.years + ' expand='false'>Y</fold>6<fold text='.months' expand='false'>M")</fold>;
         Period sprint = <fold text='' expand='false'>Period.parse("P</fold>2<fold text='.weeks' expand='false'>W")</fold>;
+        Period mixedPeriod = <fold text='' expand='false'>Period.parse("P</fold>1<fold text='.years + ' expand='false'>Y</fold>2<fold text='.months + ' expand='false'>M</fold>3<fold text='.weeks + ' expand='false'>W</fold>4<fold text='.days' expand='false'>D")</fold>;
         Instant qualified = <fold text='' expand='false'>java.time.Instant.parse("</fold>2020-07-10T10:29:41Z<fold text='' expand='false'>")</fold>;
     }</fold>
 
@@ -39,7 +40,6 @@ public class TimeParseLiteralTestData {
         Duration negativeComponent = Duration.parse("PT-5M");
         Duration lowerCase = Duration.parse("pt5m");
         Period negativePeriod = Period.parse("-P1Y");
-        Period mixedPeriod = <fold text='' expand='false'>Period.parse("P</fold>1<fold text='.years + ' expand='false'>Y</fold>2<fold text='.months + ' expand='false'>M</fold>3<fold text='.weeks + ' expand='false'>W</fold>4<fold text='.days' expand='false'>D")</fold>;
         Integer other = Integer.parseInt("2020");
     }</fold>
 

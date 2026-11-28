@@ -26,6 +26,7 @@ public class TimeParseLiteralTestData {
         Period retention = Period.parse("P30D");
         Period contract = Period.parse("P1Y6M");
         Period sprint = Period.parse("P2W");
+        Period mixedPeriod = Period.parse("P1Y2M3W4D");
         Instant qualified = java.time.Instant.parse("2020-07-10T10:29:41Z");
     }
 
@@ -39,7 +40,6 @@ public class TimeParseLiteralTestData {
         Duration negativeComponent = Duration.parse("PT-5M");
         Duration lowerCase = Duration.parse("pt5m");
         Period negativePeriod = Period.parse("-P1Y");
-        Period mixedPeriod = Period.parse("P1Y2M3W4D");
         Integer other = Integer.parseInt("2020");
     }
 

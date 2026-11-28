@@ -26,6 +26,7 @@ public class TimeParseLiteralTestData {
         <fold text='val' expand='false'>Period</fold> retention = <fold text='' expand='false'>Period.parse("P</fold>30<fold text='.days' expand='false'>D")</fold>;
         <fold text='val' expand='false'>Period</fold> contract = <fold text='' expand='false'>Period.parse("P</fold>1<fold text='.years + ' expand='false'>Y</fold>6<fold text='.months' expand='false'>M")</fold>;
         <fold text='val' expand='false'>Period</fold> sprint = <fold text='' expand='false'>Period.parse("P</fold>2<fold text='.weeks' expand='false'>W")</fold>;
+        <fold text='val' expand='false'>Period</fold> mixedPeriod = <fold text='' expand='false'>Period.parse("P</fold>1<fold text='.years + ' expand='false'>Y</fold>2<fold text='.months + ' expand='false'>M</fold>3<fold text='.weeks + ' expand='false'>W</fold>4<fold text='.days' expand='false'>D")</fold>;
         <fold text='val' expand='false'>Instant</fold> qualified = <fold text='' expand='false'>java.time.Instant.parse("</fold>2020-07-10T10:29:41Z<fold text='' expand='false'>")</fold>;
     }</fold>
 
@@ -39,7 +40,6 @@ public class TimeParseLiteralTestData {
         <fold text='val' expand='false'>Duration</fold> negativeComponent = Duration.parse("PT-5M");
         <fold text='val' expand='false'>Duration</fold> lowerCase = Duration.parse("pt5m");
         <fold text='val' expand='false'>Period</fold> negativePeriod = Period.parse("-P1Y");
-        <fold text='val' expand='false'>Period</fold> mixedPeriod = <fold text='' expand='false'>Period.parse("P</fold>1<fold text='.years + ' expand='false'>Y</fold>2<fold text='.months + ' expand='false'>M</fold>3<fold text='.weeks + ' expand='false'>W</fold>4<fold text='.days' expand='false'>D")</fold>;
         <fold text='val' expand='false'>Integer</fold> other = Integer.parseInt("2020");
     }</fold>
 
