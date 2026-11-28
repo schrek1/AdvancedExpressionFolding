@@ -70,6 +70,12 @@
                 key="editor.folding.advanced.expression.displayName"
                 bundle="Bundle"/>
 
+        <!-- timeParseLiteralCollapse: the folded ISO text of X.parse("...") is number-coloured, not string-coloured -->
+        <annotator language="JAVA"
+                   implementationClass="com.intellij.advancedExpressionFolding.highlighting.DateTimeLiteralAnnotator"/>
+        <colorSettingsPage
+                implementation="com.intellij.advancedExpressionFolding.highlighting.AefColorSettingsPage"/>
+
         <notificationGroup id="Advanced Expression Folding"
                            displayType="BALLOON"
                            isLogByDefault="true"/>
