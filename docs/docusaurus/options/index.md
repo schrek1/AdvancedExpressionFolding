@@ -38,6 +38,12 @@ Shows `Map.of(...)` as a `["key": value]` literal, empty lists and sets (`List.o
 - [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/MapAndEmptyCollectionLiteralsTestData.java)
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/MapAndEmptyCollectionLiteralsTestData-folded.java)
 
+## mapEntryLiterals
+### Map entries: Map.entry(k, v) as k: v, Map.ofEntries(...) as [k: v]
+Shows `Map.entry("cpu", 4)` as `"cpu": 4`, also after a static import of `entry`. A `Map.ofEntries(...)` of such entries reads like `Map.of`: `["cpu": 4, "ram": 16]`, and an empty one `[:]`. Only `Map.entry(`, the comma and `)` are folded; the key and the value stay real code. `Map.ofEntries(array)` stays as written.
+- [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/MapEntryLiteralsTestData.java)
+- [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/MapEntryLiteralsTestData-folded.java)
+
 ## concatenationExpressionsCollapse
 ### StringBuilder.append and Collection.add/remove expressions, interpolated Strings and Stream expressions
 Collapses various string and collection operations into more readable forms.

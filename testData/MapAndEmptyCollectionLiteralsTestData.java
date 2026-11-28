@@ -37,8 +37,6 @@ public class MapAndEmptyCollectionLiteralsTestData {
             }</fold>
         }</fold>;
         System.out.println(filled);
-        Map<String, Integer> entries = Map.ofEntries(Map.entry("cpu", 4));
-        System.out.println(entries);
         Map<String, Long> sorted = new TreeMap<>();
         System.out.println(sorted);
     }</fold>
