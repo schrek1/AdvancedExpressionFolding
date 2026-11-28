@@ -6,6 +6,7 @@ import org.springframework.util.ObjectUtils;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @SuppressWarnings("ALL")
 public class NullOrEmptyTestData {
@@ -45,6 +46,17 @@ public class NullOrEmptyTestData {
         return name.isNullOrEmpty() ? items.isNullOrEmpty() : force;
     }
 
+    public void negatedEmptiness(List<String> items, Map<String, Integer> stock, String name, Optional<String> maybe, boolean force) {
+        if (items.isNotEmpty()) {
+            System.out.println(items.get(0));
+        }
+        boolean hasStock = stock.isNotEmpty();
+        boolean hasName = name.isNotEmpty();
+        boolean hasTags = getTags().isNotEmpty() && force;
+        boolean noItems = items.isEmpty();
+        boolean maybePresent = !maybe.isEmpty();
+    }
+
     public void notFolded(String name, String other, List<String> items, NullOrEmptyTestData data) {
         boolean mixedVariables = name == null || other.isEmpty();
         boolean wrongOperator = name == null && name.isEmpty();
@@ -75,6 +87,10 @@ public class NullOrEmptyTestData {
         boolean blank = StringUtils.isBlank(name);
         boolean unrelatedClass = MapUtils.isEmpty(items);
         boolean concatenated = StringUtils.isEmpty(name + other);
+    }
+
+    public List<String> getTags() {
+        return tags;
     }
 
     public String getTitle() {

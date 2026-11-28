@@ -5,7 +5,8 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.util.ObjectUtils;
 
 import java.util.List;
-import java.util.Map;</fold>
+import java.util.Map;
+import java.util.Optional;</fold>
 
 @SuppressWarnings("ALL")
 public class NullOrEmptyTestData {
@@ -45,6 +46,17 @@ public class NullOrEmptyTestData {
         return <fold text='' expand='false'>name == null || </fold>name.<fold text='isNullOrEmpty' expand='false'>isEmpty</fold>() ? <fold text='' expand='false'>items == null || </fold>items.<fold text='isNullOrEmpty' expand='false'>isEmpty</fold>() : force;
     }</fold>
 
+    public void negatedEmptiness(List<String> items, Map<String, Integer> stock, String name, Optional<String> maybe, boolean force) <fold text='{...}' expand='true'>{
+        if (<fold text='' expand='false'>!</fold>items.<fold text='isNotEmpty' expand='false'>isEmpty</fold>()) <fold text='{...}' expand='true'>{
+            System.out.println(items.get(0));
+        }</fold>
+        boolean hasStock = <fold text='' expand='false'>!</fold>stock.<fold text='isNotEmpty' expand='false'>isEmpty</fold>();
+        boolean hasName = <fold text='' expand='false'>!</fold>name.<fold text='isNotEmpty' expand='false'>isEmpty</fold>();
+        boolean hasTags = <fold text='' expand='false'>!</fold>getTags().<fold text='isNotEmpty' expand='false'>isEmpty</fold>() && force;
+        boolean noItems = items.isEmpty();
+        boolean maybePresent = !maybe.isEmpty();
+    }</fold>
+
     public void notFolded(String name, String other, List<String> items, NullOrEmptyTestData data) <fold text='{...}' expand='true'>{
         boolean mixedVariables = name == null || other.isEmpty();
         boolean wrongOperator = name == null && name.isEmpty();
@@ -75,6 +87,10 @@ public class NullOrEmptyTestData {
         boolean blank = StringUtils.isBlank(name);
         boolean unrelatedClass = MapUtils.isEmpty(items);
         boolean concatenated = StringUtils.isEmpty(name + other);
+    }</fold>
+
+    public List<String> getTags()<fold text=' { ' expand='false'> {
+        </fold>return tags;<fold text=' }' expand='false'>
     }</fold>
 
     public String getTitle()<fold text=' { ' expand='false'> {
