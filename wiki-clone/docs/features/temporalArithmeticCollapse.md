@@ -25,13 +25,13 @@ folded/TemporalArithmeticTestData-folded.java:
         LocalDateTime checkedAt = createdAt + hours.hours;
 ```
 
-A call stays as it is where the folded text would read differently in its place:
+A call stays as it is where the folded text would read differently in its place (the inner call of `issuedAt.plus(timeout.plus(grace))` stays, the outer one folds):
 ```java
         invoiceDate.plusDays(1).isBefore(invoiceDate);   // a qualifier: `a + 1.days.isBefore(...)` would mislead
         "due " + invoiceDate.plusDays(30);                // an operand of a string concatenation
         invoiceDate.plusDays(-1);                         // a negative or computed amount
         invoiceDate.plusDays(days + extra);
-        issuedAt.plus(timeout.plus(grace));               // the amount of another plus/minus needs parentheses
+        issuedAt.plus(timeout.plus(grace));               // the inner call is the amount: it stays, the outer one folds
         issuedAt.plus(days, unit);                        // a unit that is not a ChronoUnit constant
 ```
 A call wrapped in real parentheses folds: `(invoiceDate.plusDays(1)).isBefore(x)` shows as `(invoiceDate + 1.days).isBefore(x)`.

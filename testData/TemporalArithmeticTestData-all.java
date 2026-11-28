@@ -65,7 +65,12 @@ public class TemporalArithmeticTestData {
         schedule(invoiceDate<fold text=' + ' expand='false'>.plusDays(</fold>1<fold text='.days' expand='false'>)</fold>, issuedAt<fold text=' + ' expand='false'>.plus(</fold><fold text='' expand='false'>Duration.ofSeconds(</fold>30<fold text='.seconds' expand='false'>)</fold><fold text='' expand='false'>)</fold>);
         <fold text='val' expand='false'>LocalDate</fold> next = true ? invoiceDate<fold text=' + ' expand='false'>.plusDays(</fold>1<fold text='.days' expand='false'>)</fold> : invoiceDate;
         <fold text='val' expand='false'>LocalDate</fold> parenthesized = (invoiceDate<fold text=' + ' expand='false'>.plusDays(</fold>1<fold text='.days' expand='false'>)</fold>);
-        <fold text='val' expand='false'>boolean</fold> due = (invoiceDate.plusDays(1)).isBefore(invoiceDate.plusDays(30));
+        <fold text='val' expand='false'>boolean</fold> due = <fold text='' expand='false'>(</fold>invoiceDate<fold text=' + ' expand='false'>.plusDays(</fold>1<fold text='.days' expand='false'>)</fold><fold text=' < ' expand='false'>).isBefore(</fold>invoiceDate<fold text=' + ' expand='false'>.plusDays(</fold>30<fold text='.days' expand='false'>)</fold><fold text='' expand='false'>)</fold>;
+    }</fold>
+
+    public void amountIsACall(Instant issuedAt, Duration timeout, Duration grace) <fold text='{...}' expand='true'>{
+        <fold text='val' expand='false'>Instant</fold> a = issuedAt<fold text=' + ' expand='false'>.plus(</fold>timeout.plus(grace)<fold text='' expand='false'>)</fold>;
+        <fold text='val' expand='false'>Instant</fold> b = issuedAt<fold text=' + ' expand='false'>.plus(</fold><fold text='' expand='false'>Duration.ofMinutes(</fold>5<fold text='.minutes' expand='false'>)</fold>.plusSeconds(30)<fold text='' expand='false'>)</fold>;
     }</fold>
 
     public void staysUnfolded(LocalDate invoiceDate, Instant issuedAt, Duration timeout, Duration grace, int days, int extra, ChronoUnit unit) <fold text='{...}' expand='true'>{
@@ -76,7 +81,6 @@ public class TemporalArithmeticTestData {
         <fold text='val' expand='false'>LocalDate</fold> sum = invoiceDate.plusDays(days + extra);
         <fold text='val' expand='false'>Instant</fold> variableUnit = issuedAt.plus(days, unit);
         <fold text='val' expand='false'>Instant</fold> halfDays = issuedAt.plus(days, ChronoUnit.HALF_DAYS);
-        <fold text='val' expand='false'>Instant</fold> rightOperand = issuedAt<fold text=' + ' expand='false'>.plus(</fold>timeout.plus(grace)<fold text='' expand='false'>)</fold>;
         <fold text='val' expand='false'>Instant</fold> conditionalAmount = issuedAt.plus(days > 1 ? timeout : grace);
         <fold text='val' expand='false'>LocalDate</fold> keepsCall = invoiceDate.plusDays(1).atStartOfDay().toLocalDate();
     }</fold>

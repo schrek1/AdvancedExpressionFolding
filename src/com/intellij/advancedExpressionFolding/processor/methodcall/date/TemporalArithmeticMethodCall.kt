@@ -54,82 +54,85 @@ class TemporalArithmeticMethodCall : AbstractMethodCall() {
         )
     }
 
-    private class Operation(val operator: String, val amount: PsiExpression, val unitSuffix: String)
-
-    private fun foldableOperation(call: PsiMethodCallExpression): Operation? =
-        operation(call)?.takeIf { isFoldableHere(call) }
-
-    private fun operation(call: PsiMethodCallExpression): Operation? {
-        val name = call.methodExpression.referenceName ?: return null
-        val receiver = call.methodExpression.qualifierExpression ?: return null
-        val declaringClass = call.resolveMethod()?.containingClass?.qualifiedName ?: return null
-        if (!declaringClass.startsWith("java.time.")) return null
-        val receiverType = receiver.type
-        if (!InheritanceUtil.isInheritor(receiverType, TEMPORAL) && !InheritanceUtil.isInheritor(receiverType, AMOUNT)) {
-            return null
-        }
-        val operator = when {
-            name.startsWith("plus") -> "+"
-            name.startsWith("minus") -> "-"
-            else -> return null
-        }
-        val arguments = call.argumentList.expressions
-        val unitName = name.removePrefix("plus").removePrefix("minus")
-        return when {
-            unitName.isEmpty() && arguments.size == 1 -> arguments[0]
-                .takeIf { it.isOperand() && InheritanceUtil.isInheritor(it.type, AMOUNT) }
-                ?.let { Operation(operator, it, "") }
-
-            unitName.isEmpty() && arguments.size == 2 -> {
-                val unit = chronoUnitWord(arguments[1]) ?: return null
-                arguments[0].takeIf { it.isNumberOperand() }?.let { Operation(operator, it, ".$unit") }
-            }
-
-            arguments.size == 1 -> UNITS[unitName]?.let { unit ->
-                arguments[0].takeIf { it.isNumberOperand() }?.let { Operation(operator, it, ".$unit") }
-            }
-
-            else -> null
-        }
-    }
-
-    private fun chronoUnitWord(argument: PsiExpression): String? {
-        val constant = (argument as? PsiReferenceExpression)?.resolve() as? PsiEnumConstant ?: return null
-        if (constant.containingClass?.qualifiedName != CHRONO_UNIT) return null
-        return CHRONO_UNITS[constant.name]
-    }
-
-    // `a + b.days` and `a + b` read as the folded text says only for a self-contained amount
-    private fun PsiExpression.isOperand() = this is PsiReferenceExpression || this is PsiMethodCallExpression ||
-        this is PsiParenthesizedExpression || this is PsiArrayAccessExpression || this is PsiThisExpression
-
-    private fun PsiExpression.isNumberOperand() = isOperand() || (this is PsiLiteralExpression && value is Number)
-
-    /// The folded `a + b` binds looser than a qualifier, a cast or a binary operator around it, so the call is
-    /// folded only where it is a whole value: an initializer, an argument, a return, a branch, or the receiver of
-    /// another call that folds (a chain). As the amount of a foldable call it needs parentheses, so it stays.
-    private fun isFoldableHere(call: PsiMethodCallExpression): Boolean {
-        val parent = call.parent
-        return when {
-            parent is PsiReferenceExpression && parent.qualifierExpression === call -> {
-                val outer = parent.parent as? PsiMethodCallExpression
-                outer != null && outer.methodExpression === parent && foldableOperation(outer) != null
-            }
-
-            parent is PsiExpressionList -> {
-                val outer = parent.parent as? PsiMethodCallExpression
-                outer == null || operation(outer)?.amount !== call || foldableOperation(outer) == null
-            }
-
-            parent is PsiConditionalExpression -> parent.condition !== call
-            parent is PsiAssignmentExpression -> parent.rExpression === call
-            else -> parent is PsiVariable || parent is PsiReturnStatement || parent is PsiYieldStatement ||
-                parent is PsiExpressionStatement || parent is PsiLambdaExpression ||
-                parent is PsiArrayInitializerExpression || parent is PsiParenthesizedExpression
-        }
-    }
-
     companion object {
+        private class Operation(val operator: String, val amount: PsiExpression, val unitSuffix: String)
+
+        private fun foldableOperation(call: PsiMethodCallExpression): Operation? =
+            operation(call)?.takeIf { isFoldableHere(call) }
+
+        private fun operation(call: PsiMethodCallExpression): Operation? {
+            val name = call.methodExpression.referenceName ?: return null
+            val receiver = call.methodExpression.qualifierExpression ?: return null
+            val declaringClass = call.resolveMethod()?.containingClass?.qualifiedName ?: return null
+            if (!declaringClass.startsWith("java.time.")) return null
+            val receiverType = receiver.type
+            if (!InheritanceUtil.isInheritor(receiverType, TEMPORAL) && !InheritanceUtil.isInheritor(receiverType, AMOUNT)) {
+                return null
+            }
+            val operator = when {
+                name.startsWith("plus") -> "+"
+                name.startsWith("minus") -> "-"
+                else -> return null
+            }
+            val arguments = call.argumentList.expressions
+            val unitName = name.removePrefix("plus").removePrefix("minus")
+            return when {
+                unitName.isEmpty() && arguments.size == 1 -> arguments[0]
+                    .takeIf { it.isOperand() && InheritanceUtil.isInheritor(it.type, AMOUNT) }
+                    ?.let { Operation(operator, it, "") }
+
+                unitName.isEmpty() && arguments.size == 2 -> {
+                    val unit = chronoUnitWord(arguments[1]) ?: return null
+                    arguments[0].takeIf { it.isNumberOperand() }?.let { Operation(operator, it, ".$unit") }
+                }
+
+                arguments.size == 1 -> UNITS[unitName]?.let { unit ->
+                    arguments[0].takeIf { it.isNumberOperand() }?.let { Operation(operator, it, ".$unit") }
+                }
+
+                else -> null
+            }
+        }
+
+        private fun chronoUnitWord(argument: PsiExpression): String? {
+            val constant = (argument as? PsiReferenceExpression)?.resolve() as? PsiEnumConstant ?: return null
+            if (constant.containingClass?.qualifiedName != CHRONO_UNIT) return null
+            return CHRONO_UNITS[constant.name]
+        }
+
+        // `a + b.days` and `a + b` read as the folded text says only for a self-contained amount
+        private fun PsiExpression.isOperand() = this is PsiReferenceExpression || this is PsiMethodCallExpression ||
+            this is PsiParenthesizedExpression || this is PsiArrayAccessExpression || this is PsiThisExpression
+
+        private fun PsiExpression.isNumberOperand() = isOperand() || (this is PsiLiteralExpression && value is Number)
+
+        /// The folded `a + b` binds looser than a qualifier, a cast or a binary operator around it, so the call is
+        /// folded only where it is a whole value: an initializer, an argument, a return, a branch, or the receiver of
+        /// another call that folds (a chain). As the amount of a foldable call it needs parentheses, so it stays.
+        private fun isFoldableHere(call: PsiMethodCallExpression): Boolean {
+            val parent = call.parent
+            return when {
+                parent is PsiReferenceExpression && parent.qualifierExpression === call -> {
+                    val outer = parent.parent as? PsiMethodCallExpression
+                    outer != null && outer.methodExpression === parent && foldableOperation(outer) != null
+                }
+
+                parent is PsiExpressionList -> {
+                    val outer = parent.parent as? PsiMethodCallExpression
+                    outer == null || operation(outer)?.amount !== call || foldableOperation(outer) == null
+                }
+
+                parent is PsiConditionalExpression -> parent.condition !== call
+                parent is PsiAssignmentExpression -> parent.rExpression === call
+                else -> parent is PsiVariable || parent is PsiReturnStatement || parent is PsiYieldStatement ||
+                    parent is PsiExpressionStatement || parent is PsiLambdaExpression ||
+                    parent is PsiArrayInitializerExpression || parent is PsiParenthesizedExpression
+            }
+        }
+
+        /// True when the call is shown as `receiver + amount`.
+        fun isFolded(call: PsiMethodCallExpression): Boolean = foldableOperation(call) != null
+
         private const val TEMPORAL = "java.time.temporal.Temporal"
         private const val AMOUNT = "java.time.temporal.TemporalAmount"
         private const val CHRONO_UNIT = "java.time.temporal.ChronoUnit"

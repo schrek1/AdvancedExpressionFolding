@@ -65,18 +65,22 @@ public class TemporalArithmeticTestData {
         schedule(invoiceDate<fold text=' + ' expand='false'>.plusDays(</fold>1<fold text='.days' expand='false'>)</fold>, issuedAt<fold text=' + ' expand='false'>.plus(</fold><fold text='' expand='false'>Duration.ofSeconds(</fold>30<fold text='.seconds' expand='false'>)</fold><fold text='' expand='false'>)</fold>);
         LocalDate next = true ? invoiceDate<fold text=' + ' expand='false'>.plusDays(</fold>1<fold text='.days' expand='false'>)</fold> : invoiceDate;
         LocalDate parenthesized = (invoiceDate<fold text=' + ' expand='false'>.plusDays(</fold>1<fold text='.days' expand='false'>)</fold>);
-        boolean due = (invoiceDate<fold text=' + ' expand='false'>.plusDays(</fold>1<fold text='.days' expand='false'>)</fold>).isBefore(invoiceDate<fold text=' + ' expand='false'>.plusDays(</fold>30<fold text='.days' expand='false'>)</fold>);
+        boolean due = (invoiceDate<fold text=' + ' expand='false'>.plusDays(</fold>1<fold text='.days' expand='false'>)</fold>)<fold text=' < ' expand='false'>.isBefore(</fold>invoiceDate<fold text=' + ' expand='false'>.plusDays(</fold>30<fold text='.days' expand='false'>)</fold><fold text='' expand='false'>)</fold>;
+    }</fold>
+
+    public void amountIsACall(Instant issuedAt, Duration timeout, Duration grace) <fold text='{...}' expand='true'>{
+        Instant a = issuedAt<fold text=' + ' expand='false'>.plus(</fold>timeout.plus(grace)<fold text='' expand='false'>)</fold>;
+        Instant b = issuedAt<fold text=' + ' expand='false'>.plus(</fold><fold text='' expand='false'>Duration.ofMinutes(</fold>5<fold text='.minutes' expand='false'>)</fold>.plusSeconds(30)<fold text='' expand='false'>)</fold>;
     }</fold>
 
     public void staysUnfolded(LocalDate invoiceDate, Instant issuedAt, Duration timeout, Duration grace, int days, int extra, ChronoUnit unit) <fold text='{...}' expand='true'>{
-        boolean overdue = invoiceDate.plusDays(1).isBefore(invoiceDate);
+        boolean overdue = invoiceDate.plusDays(1)<fold text=' < ' expand='false'>.isBefore(</fold>invoiceDate<fold text='' expand='false'>)</fold>;
         String text = "due " + invoiceDate.plusDays(30);
         Object boxed = (Object) invoiceDate.plusDays(1);
         LocalDate negative = invoiceDate.plusDays(-1);
         LocalDate sum = invoiceDate.plusDays(days + extra);
         Instant variableUnit = issuedAt.plus(days, unit);
         Instant halfDays = issuedAt.plus(days, ChronoUnit.HALF_DAYS);
-        Instant rightOperand = issuedAt<fold text=' + ' expand='false'>.plus(</fold>timeout.plus(grace)<fold text='' expand='false'>)</fold>;
         Instant conditionalAmount = issuedAt.plus(days > 1 ? timeout : grace);
         LocalDate keepsCall = invoiceDate.plusDays(1).atStartOfDay().toLocalDate();
     }</fold>

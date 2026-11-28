@@ -29,6 +29,7 @@ interface DateOperationsFoldingTest : FoldingTestSection {
     fun temporalArithmeticTestData() = testCase.runFoldingTest(
         foldingState()::temporalArithmeticCollapse,
         foldingState()::durationLiteralCollapse,
+        foldingState()::comparingLocalDatesCollapse,
     )
 }
 

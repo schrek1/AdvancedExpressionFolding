@@ -15,6 +15,11 @@ class TemporalArithmetic(
     operator: String,
     operands: List<Expression>,
     private val unitSuffix: String,
-) : Operation(element, textRange, operator, 10, operands) {
+) : Operation(element, textRange, operator, COMPARISON_PRIORITY, operands) {
     override fun suffixText(): String = unitSuffix
+
+    private companion object {
+        // an operand of `a.isBefore(b)` shown as `a < b` must not rank below the comparison, or that fold is dropped
+        const val COMPARISON_PRIORITY = 18
+    }
 }

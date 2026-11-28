@@ -63,18 +63,22 @@ public class TemporalArithmeticTestData {
         schedule(invoiceDate + 1.days, issuedAt + 30.seconds);
         LocalDate next = true ? invoiceDate + 1.days : invoiceDate;
         LocalDate parenthesized = (invoiceDate + 1.days);
-        boolean due = (invoiceDate + 1.days).isBefore(invoiceDate + 30.days);
+        boolean due = (invoiceDate + 1.days) < invoiceDate + 30.days;
+    }
+
+    public void amountIsACall(Instant issuedAt, Duration timeout, Duration grace) {
+        Instant a = issuedAt + timeout.plus(grace);
+        Instant b = issuedAt + 5.minutes.plusSeconds(30);
     }
 
     public void staysUnfolded(LocalDate invoiceDate, Instant issuedAt, Duration timeout, Duration grace, int days, int extra, ChronoUnit unit) {
-        boolean overdue = invoiceDate.plusDays(1).isBefore(invoiceDate);
+        boolean overdue = invoiceDate.plusDays(1) < invoiceDate;
         String text = "due " + invoiceDate.plusDays(30);
         Object boxed = (Object) invoiceDate.plusDays(1);
         LocalDate negative = invoiceDate.plusDays(-1);
         LocalDate sum = invoiceDate.plusDays(days + extra);
         Instant variableUnit = issuedAt.plus(days, unit);
         Instant halfDays = issuedAt.plus(days, ChronoUnit.HALF_DAYS);
-        Instant rightOperand = issuedAt + timeout.plus(grace);
         Instant conditionalAmount = issuedAt.plus(days > 1 ? timeout : grace);
         LocalDate keepsCall = invoiceDate.plusDays(1).atStartOfDay().toLocalDate();
     }
