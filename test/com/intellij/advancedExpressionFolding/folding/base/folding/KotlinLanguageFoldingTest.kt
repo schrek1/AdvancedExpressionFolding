@@ -25,6 +25,13 @@ interface KotlinLanguageFoldingTest : FoldingTestSection {
     )
 
     @Test
+    fun kotlinLambdaCollectorTestData() = testCase.runFoldingTest(
+        foldingState()::kotlinLambda,
+        foldingState()::getSetExpressionsCollapse,
+        foldingState()::concatenationExpressionsCollapse,
+    )
+
+    @Test
     fun ifNullSafeData() = testCase.runFoldingTest(
         foldingState()::checkExpressionsCollapse,
         foldingState()::getSetExpressionsCollapse,

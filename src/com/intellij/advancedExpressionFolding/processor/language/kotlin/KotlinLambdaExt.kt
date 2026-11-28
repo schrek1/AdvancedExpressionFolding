@@ -41,11 +41,26 @@ object KotlinLambdaExt : IKotlinLanguageState by State()() {
         // pre-order: an outer lambda is decided before the lambdas nested in it
         for (lambda in PsiTreeUtil.findChildrenOfType(root, PsiLambdaExpression::class.java)) {
             val implicitIt = usesImplicitIt(lambda, implicitItLambdas)
-            val folds = buildFolds(lambda, document, implicitIt) ?: continue
-            if (mergeInto(descriptors, folds, lambda) && implicitIt) {
+            val added = tryAddFolds(lambda, document, implicitIt, trailing = true, descriptors) ||
+                    // a trailing lambda needs the comma before it free; otherwise it stays an argument inside the
+                    // parentheses. A sole argument is left Java: its `(` belongs to a call another fold rewrites.
+                    ((trailingArgumentList(lambda, document)?.expressions?.size ?: 0) > 1 &&
+                            tryAddFolds(lambda, document, implicitIt, trailing = false, descriptors))
+            if (added && implicitIt) {
                 implicitItLambdas += lambda
             }
         }
+    }
+
+    private fun tryAddFolds(
+        lambda: PsiLambdaExpression,
+        document: Document,
+        implicitIt: Boolean,
+        trailing: Boolean,
+        descriptors: MutableList<FoldingDescriptor>,
+    ): Boolean {
+        val folds = buildFolds(lambda, document, implicitIt, trailing) ?: return false
+        return mergeInto(descriptors, folds, lambda)
     }
 
     private fun usesImplicitIt(lambda: PsiLambdaExpression, implicitItLambdas: Set<PsiLambdaExpression>): Boolean {
@@ -62,11 +77,16 @@ object KotlinLambdaExt : IKotlinLanguageState by State()() {
         }
     }
 
-    private fun buildFolds(lambda: PsiLambdaExpression, document: Document, implicitIt: Boolean): List<LambdaFold>? {
+    private fun buildFolds(
+        lambda: PsiLambdaExpression,
+        document: Document,
+        implicitIt: Boolean,
+        trailing: Boolean,
+    ): List<LambdaFold>? {
         val body = lambda.body ?: return null
         val blockBody = body as? PsiCodeBlock
         val parameters = lambda.parameterList.parameters
-        val argumentList = trailingArgumentList(lambda, document)
+        val argumentList = if (trailing) trailingArgumentList(lambda, document) else null
 
         val folds = mutableListOf<LambdaFold>()
         var openingStart = lambda.textRange.startOffset
