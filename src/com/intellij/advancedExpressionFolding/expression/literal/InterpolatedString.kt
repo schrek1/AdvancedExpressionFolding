@@ -236,6 +236,27 @@ class InterpolatedString(
         return (if (last.isPlainName()) "" else "}") + "\""
     }
 
+    /// What a hidden `blank` right before this string must show: the opening quote the string would otherwise
+    /// borrow the blank for. Null when the string opens itself (a literal, or an operand fold carries the quote).
+    fun openingForHiddenBlank(document: Document, blank: TextRange): String? {
+        val first = operands.first()
+        val start = first.textRange.startOffset
+        if (first is CharSequenceLiteral || first.isQuoteCharacter() || start == 0 ||
+            blank != TextRange.create(start - 1, start)
+        ) {
+            return null
+        }
+        val firstHost = if (first.supportsFoldRegions(document, this)) {
+            first.buildFoldRegions(first.element, document, this).toList().hostAt(document, start, atStart = true)
+        } else {
+            null
+        }
+        if (firstHost != null || !OVERFLOW_CHARACTERS.contains(document.getText(blank))) {
+            return null
+        }
+        return if (first.isPlainName()) "\"${'$'}" else "\"${'$'}{"
+    }
+
     /// The operand's own fold that starts (or ends) exactly at `offset` and changes its text, the widest one.
     private fun List<FoldingDescriptor>.hostAt(document: Document, offset: Int, atStart: Boolean): FoldingDescriptor? =
         filter { if (atStart) it.range.startOffset == offset else it.range.endOffset == offset }

@@ -11,6 +11,8 @@ public class TemplateInExpressionFunctionTestData {
 
     String prefixed(String name) { name is here" }
 
+    String typeAndId(String type, int id) { type $id" }
+
     String trimmed(String name) { "Name: ${name.trim()}" }
 
     String trimmedOrEmpty(String name) { if (name == null) "none" else "Name: ${name.trim()}" }

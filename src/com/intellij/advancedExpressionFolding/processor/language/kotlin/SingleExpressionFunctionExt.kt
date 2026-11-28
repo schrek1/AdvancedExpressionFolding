@@ -82,7 +82,8 @@ object SingleExpressionFunctionExt : BaseExtension() {
             if (returnedTernary is IfElseConditionalExpression) {
                 keywordNextWhitespace?.expr("if (")
             } else {
-                keywordNextWhitespace.exprHide()
+                val opening = keywordNextWhitespace?.let { openingQuoteInBlank(statement.returnValue, it, document) }
+                if (opening != null) keywordNextWhitespace.expr(opening) else keywordNextWhitespace.exprHide()
             }
         )
         val semicolonText = (returnedTernary as? ElvisExpression)?.tailBehindValue(document)
@@ -98,6 +99,11 @@ object SingleExpressionFunctionExt : BaseExtension() {
         }
         return exprList.exprWrap(method, group())
     }
+
+    /** The blank hidden after `return` is the character a template at the start of the value takes for its opening quote. */
+    private fun openingQuoteInBlank(value: PsiExpression?, blank: PsiElement, document: Document): String? =
+        value?.let { getAnyExpression(it, document) }.asInstance<InterpolatedString>()
+            ?.openingForHiddenBlank(document, blank.textRange)
 
     /** The `;` hidden here is the character a template at the end of the value takes for its closing quote. */
     private fun closingQuoteBehindValue(value: PsiExpression?, document: Document): String? {
