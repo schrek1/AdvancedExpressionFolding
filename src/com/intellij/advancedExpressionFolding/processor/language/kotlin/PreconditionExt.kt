@@ -128,7 +128,7 @@ object PreconditionExt : IKotlinLanguageState by State()() {
         val thrown = preconditionThrow(element)?.takeIf { it.exceptionType == ILLEGAL_STATE } ?: return null
         val message = thrown.message ?: return null
         val enclosingIf = PsiTreeUtil.getParentOfType(element, PsiIfStatement::class.java)
-        if (enclosingIf != null && guardThrow(enclosingIf) == element) {
+        if (enclosingIf != null && guardThrow(enclosingIf) == element && !NullCheckJumpExt.folds(enclosingIf)) {
             return null
         }
         val exception = element.exception as? PsiNewExpression ?: return null

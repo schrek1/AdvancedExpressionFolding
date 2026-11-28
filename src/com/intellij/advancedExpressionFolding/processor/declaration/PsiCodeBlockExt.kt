@@ -9,6 +9,7 @@ import com.intellij.advancedExpressionFolding.expression.controlflow.GuardIfOneL
 import com.intellij.advancedExpressionFolding.expression.controlflow.GuardReturnWhenExpression
 import com.intellij.advancedExpressionFolding.expression.controlflow.IfExpression
 import com.intellij.advancedExpressionFolding.expression.controlflow.InstanceofSwitchExpression
+import com.intellij.advancedExpressionFolding.processor.language.kotlin.NullCheckJumpExt
 import com.intellij.advancedExpressionFolding.processor.language.kotlin.ScopeLetExt
 import com.intellij.advancedExpressionFolding.settings.State
 import com.intellij.advancedExpressionFolding.settings.state.IControlFlowState
@@ -38,6 +39,9 @@ object PsiCodeBlockExt : IControlFlowState by State()() {
             return null
         }
         if ((parent?.parent as? PsiIfStatement)?.let(GuardReturnWhenExpression::foldsAsWhen) == true) {
+            return null
+        }
+        if ((parent?.parent as? PsiIfStatement)?.let(NullCheckJumpExt::folds) == true) {
             return null
         }
         guardReturn(element, parent)?.let { return GuardIfOneLinerExpression(element, it) }

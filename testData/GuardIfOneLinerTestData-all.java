@@ -8,8 +8,8 @@ import java.util.Optional;</fold>
 public class GuardIfOneLinerTestData {
 
     String nullGuard(String name) <fold text='{...}' expand='true'>{
-        if <fold text='' expand='false'>(</fold>name == null<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
-            </fold>return null;<fold text='' expand='false'>
+        <fold text='' expand='false'>if (</fold>name<fold text=' ?: ' expand='false'> == null) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return null<fold text='' expand='false'>;
         }</fold></fold>
         return name.trim();
     }</fold>
@@ -39,42 +39,42 @@ public class GuardIfOneLinerTestData {
     }</fold>
 
     String variableGuard(String name, String fallback) <fold text='{...}' expand='true'>{
-        if <fold text='' expand='false'>(</fold>name == null<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
-            </fold>return fallback;<fold text='' expand='false'>
+        <fold text='' expand='false'>if (</fold>name<fold text=' ?: ' expand='false'> == null) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return fallback<fold text='' expand='false'>;
         }</fold></fold>
         return name;
     }</fold>
 
     List<String> emptyListGuard(List<String> items) <fold text='{...}' expand='true'>{
-        if <fold text='' expand='false'>(</fold>items == null<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
-            </fold>return <fold text='[]' expand='false'>List.of()</fold>;<fold text='' expand='false'>
+        <fold text='' expand='false'>if (</fold>items<fold text=' ?: ' expand='false'> == null) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return <fold text='[]' expand='false'>List.of()</fold><fold text='' expand='false'>;
         }</fold></fold>
         return items;
     }</fold>
 
     Map<String, Integer> emptyMapGuard(Map<String, Integer> counts) <fold text='{...}' expand='true'>{
-        if <fold text='' expand='false'>(</fold>counts == null<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
-            </fold>return <fold text='[:]' expand='false'>Collections.emptyMap()</fold>;<fold text='' expand='false'>
+        <fold text='' expand='false'>if (</fold>counts<fold text=' ?: ' expand='false'> == null) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return <fold text='[:]' expand='false'>Collections.emptyMap()</fold><fold text='' expand='false'>;
         }</fold></fold>
         return counts;
     }</fold>
 
     Optional<String> optionalGuard(String name) <fold text='{...}' expand='true'>{
-        if <fold text='' expand='false'>(</fold>name == null<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
-            </fold>return Optional.empty();<fold text='' expand='false'>
+        <fold text='' expand='false'>if (</fold>name<fold text=' ?: ' expand='false'> == null) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return Optional.empty()<fold text='' expand='false'>;
         }</fold></fold>
         return <fold text='' expand='false'>Optional.of(</fold>name<fold text='!!' expand='false'>)</fold>;
     }</fold>
 
     void voidGuard(String name) <fold text='{...}' expand='true'>{
-        if <fold text='' expand='false'>(</fold>name == null<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
-            </fold>return;<fold text='' expand='false'>
+        <fold text='' expand='false'>if (</fold>name<fold text=' ?: ' expand='false'> == null) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return<fold text='' expand='false'>;
         }</fold></fold>
         <fold text='' expand='false'>System.out.</fold>println(name);
     }</fold>
 
     String braceOnSameLine(String name) <fold text='{...}' expand='true'>{
-        if <fold text='' expand='false'>(</fold>name == null<fold text='' expand='false'>)</fold> <fold text='' expand='false'>{</fold>return null;<fold text='' expand='false'>}</fold>
+        <fold text='' expand='false'>if (</fold>name<fold text=' ?: ' expand='false'> == null) </fold><fold text='' expand='false'>{</fold>return null<fold text='' expand='false'>;}</fold>
         return name;
     }</fold>
 
@@ -119,9 +119,9 @@ public class GuardIfOneLinerTestData {
     }</fold>
 
     String qualifiedValue(String name) <fold text='{...}' expand='true'>{
-        if <fold text='' expand='false'>(</fold>name == null<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            return this.fallbackName;
-        }</fold>
+        <fold text='' expand='false'>if (</fold>name<fold text=' ?: ' expand='false'> == null) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return this.fallbackName<fold text='' expand='false'>;
+        }</fold></fold>
         return name;
     }</fold>
 

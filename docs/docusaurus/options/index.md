@@ -170,6 +170,12 @@ Implements a quick return syntax similar to Kotlin.
 - [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/LetReturnIt.java)
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/LetReturnIt-folded.java)
 
+## kotlinElvisJump
+### Null guard as x ?: return / throw / continue / break
+Shows a null guard whose whole body is one jump as Kotlin's Elvis: `Order order = repository.find(id); if (order == null) return;` as `val order = repository.find(id) ?: return`, also with `return value`, `throw`, `continue` and `break`; a guard with nothing declared right above it shows as `order ?: return`. Only the line breaks, `if (order == null)` and the `;` fold, the jump keeps its own tokens. An extra statement, an `else`, a comment or a longer condition keep the plain `if`. `return null` after a method call stays with Kotlin quick return.
+- [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/NullCheckJumpTestData.java)
+- [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/NullCheckJumpTestData-folded.java)
+
 ## kotlinWithLock
 ### Lock, try, finally unlock as Kotlin withLock
 Shows `lock.lock(); try { ... } finally { lock.unlock(); }` the way Kotlin writes it: `withLock(lock) { ... }`. Folds only when the `lock()` call stands right before the `try`, the `finally` block holds nothing but the `unlock()` of the same lock, and the `try` has no `catch` and no resources.

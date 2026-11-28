@@ -182,6 +182,13 @@ Implements a quick return syntax similar to Kotlin.
 - [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/LetReturnIt.java)
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/LetReturnIt-folded.java)
 
+## kotlinElvisJump
+### Null guard as x ?: return / throw / continue / break
+Shows a null guard whose whole body is one jump as Kotlin's Elvis: `Order order = repository.find(id); if (order == null) return;` as `val order = repository.find(id) ?: return`, also with `return value`, `throw`, `continue` and `break`; a guard with nothing declared right above it shows as `order ?: return`. Only the line breaks, `if (order == null)` and the `;` fold, the jump keeps its own tokens. An extra statement, an `else`, a comment or a longer condition keep the plain `if`. `return null` after a method call stays with Kotlin quick return.
+- [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/NullCheckJumpTestData.java)
+- [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/NullCheckJumpTestData-folded.java)
+- [Documentation](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki/docs/features/kotlinElvisJump)
+
 ## scopeLet
 ### Null-guarded single statement as ?.let
 Shows `if (email != null) { contact.setEmail(email); }` as `email?.let { contact.setEmail(it) }` and `body != null ? toBytes(body) : null` as `body?.let { toBytes(it) }`, in the source order.

@@ -66,8 +66,8 @@ public class GuardReturnWhenTestData {
     }</fold>
 
     String singleGuard(String name) <fold text='{...}' expand='true'>{
-        if <fold text='' expand='false'>(</fold>name == null<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
-            </fold>return "unknown";<fold text='' expand='false'>
+        <fold text='' expand='false'>if (</fold>name<fold text=' ?: ' expand='false'> == null) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return "unknown"<fold text='' expand='false'>;
         }</fold></fold>
         return name;
     }</fold>

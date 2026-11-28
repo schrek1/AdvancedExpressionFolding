@@ -19,6 +19,7 @@ import com.intellij.advancedExpressionFolding.processor.isNull
 import com.intellij.advancedExpressionFolding.processor.language.kotlin.IfNullSafeExt
 import com.intellij.advancedExpressionFolding.processor.language.kotlin.IfNullSafePrintlnExt
 import com.intellij.advancedExpressionFolding.processor.language.kotlin.LetReturnExt
+import com.intellij.advancedExpressionFolding.processor.language.kotlin.NullCheckJumpExt
 import com.intellij.advancedExpressionFolding.processor.language.kotlin.NullOrEmptyExt
 import com.intellij.advancedExpressionFolding.processor.language.kotlin.PreconditionExt
 import com.intellij.advancedExpressionFolding.processor.language.kotlin.ScopeLetExt
@@ -64,6 +65,7 @@ object IfExt :
     }
 
     fun getIfExpression(element: PsiIfStatement, document: Document): Expression? {
+        NullCheckJumpExt.getIfExpression(element)?.let { return it }
         PreconditionExt.getIfExpression(element, document)?.let { return it }
         InstanceofSwitchExpression.create(element)?.let { return it }
         GuardReturnWhenExpression.create(element)?.let { return it }

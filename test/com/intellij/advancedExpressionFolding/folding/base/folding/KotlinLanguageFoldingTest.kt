@@ -13,6 +13,15 @@ interface KotlinLanguageFoldingTest : FoldingTestSection {
     )
 
     @Test
+    fun nullCheckJumpTestData() = testCase.runFoldingTest(
+        foldingState()::kotlinElvisJump,
+        foldingState()::varExpressionsCollapse,
+        foldingState()::kotlinQuickReturn,
+        foldingState()::kotlinPreconditions,
+        foldingState()::guardIfOneLiner,
+    )
+
+    @Test
     fun kotlinPreconditionsTestData() = testCase.runFoldingTest(foldingState()::kotlinPreconditions)
 
     @Test
