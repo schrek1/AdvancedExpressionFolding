@@ -1,5 +1,6 @@
 package com.intellij.advancedExpressionFolding.folding.base.folding
 
+import com.intellij.advancedExpressionFolding.folding.util.GUAVA_COLLECTION_STUBS
 import com.intellij.advancedExpressionFolding.folding.util.OBJECT_EQUALITY_STUBS
 import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.Test
@@ -47,6 +48,12 @@ interface ExpressionCollapseFoldingTest : FoldingTestSection {
 
     @Test
     fun mapEntryLiteralsTestData() = testCase.runFoldingTest(foldingState()::mapEntryLiterals)
+
+    @Test
+    fun emptyCollectionImplementationsTestData() {
+        testCase.addLibraryStubs(*GUAVA_COLLECTION_STUBS)
+        testCase.runFoldingTest(foldingState()::mapAndEmptyCollectionLiterals)
+    }
 
     @Test
     fun listOfLiteralTestData() = testCase.runFoldingTest(

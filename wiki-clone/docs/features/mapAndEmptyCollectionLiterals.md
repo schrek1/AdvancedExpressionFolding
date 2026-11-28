@@ -24,11 +24,18 @@ folded/MapAndEmptyCollectionLiteralsTestData-folded.java:
 
 Folds:
 - `Map.of(k1, v1, ...)` → `[k1: v1, ...]`
-- `[:]`: `Map.of()`, `Collections.emptyMap()`, `new HashMap<>()`
-- `[]`: `List.of()`, `Set.of()`, `Collections.emptyList()`, `Collections.emptySet()`, `new ArrayList<>()`, `new HashSet<>()`
+- `List.of(a, b)` and `Set.of(a, b)` → `[a, b]` (a set reads like a list); `Set.of(array)` → `[*array]`
+- `[:]`: `Map.of()`, `Collections.emptyMap()`, `new HashMap<>()`, `new LinkedHashMap<>()`, `new TreeMap<>()`,
+  `new ConcurrentHashMap<>()`, `new EnumMap<>(Key.class)` and the other map implementations, Guava
+  `Maps.newHashMap()`, `Maps.newLinkedHashMap()`, ...
+- `[]`: `List.of()`, `Set.of()`, `Collections.emptyList()`, `Collections.emptySet()`, `new ArrayList<>()`,
+  `new HashSet<>()`, `new LinkedHashSet<>()`, `new TreeSet<>()`, `new LinkedList<>()`,
+  `new CopyOnWriteArrayList<>()`, `new ArrayDeque<>()` and the like, Guava `Lists.newArrayList()`,
+  `Sets.newHashSet()`, ...
 
-Stays as written: constructors with arguments (`new HashMap<>(other)`), double-brace subclasses
-(`new HashMap<>() {{ ... }}`), `Map.ofEntries(...)` and other map or list types (`TreeMap`, `LinkedList`, ...).
+Stays as written: constructors and factories with arguments (`new HashMap<>(other)`, `new TreeMap<>(comparator)`,
+`new LinkedHashMap<>(16)`, `Lists.newArrayList(a, b)`), double-brace subclasses (`new HashMap<>() {{ ... }}`) and
+`Map.ofEntries(...)`.
 
 Default: On
 Controlled by: `mapAndEmptyCollectionLiterals`

@@ -23,6 +23,7 @@ import com.intellij.openapi.util.TextRange
 import com.intellij.psi.PsiAnonymousClass
 import com.intellij.psi.PsiArrayInitializerExpression
 import com.intellij.psi.PsiArrayType
+import com.intellij.psi.PsiClassObjectAccessExpression
 import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiExpression
 import com.intellij.psi.PsiExpressionList
@@ -50,6 +51,7 @@ object NewExpressionExt :
             val argumentList = element.argumentList
             handleConstructorArguments(element, document, erasedType, argumentList)?.let { return it }
         }
+        emptyImplementationLiteral(element, erasedType)?.let { return it }
         val arrayInitializer = element.arrayInitializer
         if (type is PsiArrayType && arrayInitializer != null && getExpressionsCollapse) {
             return createArrayLiteral(element, document, type, arrayInitializer)
@@ -121,6 +123,23 @@ object NewExpressionExt :
             } else {
                 null
             }
+            else -> null
+        }
+    }
+
+    // `new TreeMap<>()` and the other implementations read as empty as `new HashMap<>()`; an argument such as a
+    // comparator or a capacity is configuration the literal would hide, except the key class of an EnumMap
+    private fun emptyImplementationLiteral(element: PsiNewExpression, erasedType: String?): Expression? {
+        if (!emptyCollectionLiteralApplies(element)) {
+            return null
+        }
+        val arguments = element.argumentList?.expressions ?: return null
+        val noConfiguration = arguments.isEmpty() ||
+            (erasedType == "java.util.EnumMap" && arguments.singleOrNull() is PsiClassObjectAccessExpression)
+        return when {
+            !noConfiguration -> null
+            erasedType in EMPTY_MAP_TYPES -> MapLiteral(element, element.textRange, emptyList())
+            erasedType in EMPTY_LIST_TYPES && arguments.isEmpty() -> ListLiteral(element, element.textRange, emptyList())
             else -> null
         }
     }
@@ -224,6 +243,28 @@ object NewExpressionExt :
             else -> null
         }
     }
+
+    private val EMPTY_MAP_TYPES = setOf(
+        "java.util.LinkedHashMap",
+        "java.util.TreeMap",
+        "java.util.EnumMap",
+        "java.util.IdentityHashMap",
+        "java.util.WeakHashMap",
+        "java.util.Hashtable",
+        "java.util.concurrent.ConcurrentHashMap",
+        "java.util.concurrent.ConcurrentSkipListMap",
+    )
+
+    private val EMPTY_LIST_TYPES = setOf(
+        "java.util.LinkedHashSet",
+        "java.util.TreeSet",
+        "java.util.LinkedList",
+        "java.util.ArrayDeque",
+        "java.util.Vector",
+        "java.util.concurrent.CopyOnWriteArrayList",
+        "java.util.concurrent.CopyOnWriteArraySet",
+        "java.util.concurrent.ConcurrentSkipListSet",
+    )
 
     private val VALUE_WRAPPING_TYPES = setOf(
         "java.lang.Long",

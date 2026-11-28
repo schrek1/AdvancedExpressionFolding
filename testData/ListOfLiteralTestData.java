@@ -36,12 +36,12 @@ public class ListOfLiteralTestData {
 
         System.out.println(checkout("best", "sold out"));
 
-        Set<String> ids = <fold text='setOf' expand='false'>Set.of</fold>("a", "b");
+        Set<String> ids = <fold text='[' expand='false'>Set.of(</fold>"a", "b"<fold text=']' expand='false'>)</fold>;
         System.out.println(ids);
         String[] names = {"x", "y"};
         List<String> fromArray = <fold text='[*' expand='false'>List.of(</fold>names<fold text=']' expand='false'>)</fold>;
         System.out.println(fromArray);
-        Set<String> idsFromArray = <fold text='setOf(*' expand='false'>Set.of(</fold>names);
+        Set<String> idsFromArray = <fold text='[*' expand='false'>Set.of(</fold>names<fold text=']' expand='false'>)</fold>;
         System.out.println(idsFromArray);
         List<String> copy = <fold text='[*' expand='false'>new ArrayList<>(List.of(</fold>names<fold text=']' expand='false'>))</fold>;
         System.out.println(copy);
