@@ -19,7 +19,13 @@ public class TimeParseLiteralTestData {
         LocalDate birthday = LocalDate.parse("2020-07-10");
         LocalTime opensAt = LocalTime.parse("10:29:41");
         Duration timeout = Duration.parse("PT15M");
+        Duration sessionLength = Duration.parse("PT1H30M");
+        Duration halfSecond = Duration.parse("PT0.5S");
+        Duration tick = Duration.parse("PT10S");
+        Duration cacheTtl = Duration.parse("P2DT3H");
         Period retention = Period.parse("P30D");
+        Period contract = Period.parse("P1Y6M");
+        Period sprint = Period.parse("P2W");
         Instant qualified = java.time.Instant.parse("2020-07-10T10:29:41Z");
     }
 
@@ -29,6 +35,11 @@ public class TimeParseLiteralTestData {
         OffsetDateTime withFormatter = OffsetDateTime.parse("2020-07-10T10:29:41Z", formatter);
         LocalDate notIso = LocalDate.parse("10 July 2020");
         Duration notDuration = Duration.parse("soon");
+        Duration negative = Duration.parse("-PT5M");
+        Duration negativeComponent = Duration.parse("PT-5M");
+        Duration lowerCase = Duration.parse("pt5m");
+        Period negativePeriod = Period.parse("-P1Y");
+        Period mixedPeriod = Period.parse("P1Y2M3W4D");
         Integer other = Integer.parseInt("2020");
     }
 

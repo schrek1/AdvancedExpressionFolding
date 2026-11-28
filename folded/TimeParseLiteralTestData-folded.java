@@ -18,8 +18,14 @@ public class TimeParseLiteralTestData {
         LocalDateTime startsAt = 2020-07-10T10:29:41;
         LocalDate birthday = 2020-07-10;
         LocalTime opensAt = 10:29:41;
-        Duration timeout = PT15M;
-        Period retention = P30D;
+        Duration timeout = 15.minutes;
+        Duration sessionLength = 1.hours + 30.minutes;
+        Duration halfSecond = 0.5.seconds;
+        Duration tick = 10.seconds;
+        Duration cacheTtl = 2.days + 3.hours;
+        Period retention = 30.days;
+        Period contract = 1.years + 6.months;
+        Period sprint = 2.weeks;
         Instant qualified = 2020-07-10T10:29:41Z;
     }
 
@@ -29,13 +35,18 @@ public class TimeParseLiteralTestData {
         OffsetDateTime withFormatter = OffsetDateTime.parse("2020-07-10T10:29:41Z", formatter);
         LocalDate notIso = LocalDate.parse("10 July 2020");
         Duration notDuration = Duration.parse("soon");
+        Duration negative = Duration.parse("-PT5M");
+        Duration negativeComponent = Duration.parse("PT-5M");
+        Duration lowerCase = Duration.parse("pt5m");
+        Period negativePeriod = Period.parse("-P1Y");
+        Period mixedPeriod = 1.years + 2.months + 3.weeks + 4.days;
         Integer other = Integer.parseInt("2020");
     }
 
     public void insideBuilder() {
         Event event = Event(
             createdAt = 2020-07-10T10:29:41Z,
-            timeout = PT15M
+            timeout = 15.minutes
         )
     }
 

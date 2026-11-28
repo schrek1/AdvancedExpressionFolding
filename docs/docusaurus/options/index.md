@@ -88,7 +88,7 @@ Shows `Duration.ofSeconds(30)` as `30.seconds` and `TimeUnit.MILLISECONDS.sleep(
 
 ## timeParseLiteralCollapse
 ### Time parse literals (e.g. 2020-07-10T10:29:41Z)
-Shows `OffsetDateTime.parse("2020-07-10T10:29:41Z")` as `2020-07-10T10:29:41Z`, also for `Instant`, `ZonedDateTime`, `LocalDateTime`, `LocalDate`, `LocalTime`, `Duration` and `Period`. Only a one-argument call with a string literal that java.time parses folds; a variable, a concatenation, a formatter overload and an invalid text stay as they are.
+Shows `OffsetDateTime.parse("2020-07-10T10:29:41Z")` as `2020-07-10T10:29:41Z`, also for `Instant`, `ZonedDateTime`, `LocalDateTime`, `LocalDate` and `LocalTime`. `Duration.parse("PT1H30M")` shows as `1.hours + 30.minutes` and `Period.parse("P1Y6M")` as `1.years + 6.months`, with the unit words of the duration literal. Only a one-argument call with a string literal that java.time parses folds; a variable, a concatenation, a formatter overload and an invalid text stay as they are.
 - [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/TimeParseLiteralTestData.java)
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/TimeParseLiteralTestData-folded.java)
 
