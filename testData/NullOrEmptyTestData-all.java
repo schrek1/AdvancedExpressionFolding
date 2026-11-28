@@ -84,7 +84,7 @@ import java.util.Optional;</fold>
     }</fold>
 
     public void utilityChecksNotFolded(String name, List<String> items, String other) <fold text='{...}' expand='true'>{
-        <fold text='val' expand='false'>boolean</fold> blank = StringUtils.isBlank(name);
+        <fold text='val' expand='false'>boolean</fold> blank = <fold text='' expand='false'>StringUtils.isBlank(</fold>name<fold text='.isNullOrBlank()' expand='false'>)</fold>;
         <fold text='val' expand='false'>boolean</fold> unrelatedClass = MapUtils.isEmpty(items);
         <fold text='val' expand='false'>boolean</fold> concatenated = StringUtils.isEmpty(name + other);
     }</fold><fold text='' expand='false'>

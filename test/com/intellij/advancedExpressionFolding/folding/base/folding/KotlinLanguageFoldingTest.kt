@@ -62,6 +62,13 @@ interface KotlinLanguageFoldingTest : FoldingTestSection {
 
     @Test
     fun kotlinMathTestData() = testCase.runFoldingTest(foldingState()::kotlinMathFunctions)
+    fun nullOrBlankTestData() {
+        testCase.addLibraryStubs(*NULL_OR_EMPTY_UTILITY_STUBS)
+        testCase.runFoldingTest(
+            foldingState()::nullOrEmpty,
+            foldingState()::getSetExpressionsCollapse,
+        )
+    }
 
     @Test
     fun kotlinStdlibTestData() = testCase.runFoldingTest(foldingState()::kotlinStdlibExtensions)
