@@ -101,7 +101,7 @@ public class ConditionalAsIfElseTestData {
 
     // H2 - long ternary without a string branch
     long retryDelayMillis(int attempt, long baseDelayMillis, long maxDelayMillis) <fold text='{...}' expand='true'>{<fold text=' ' expand='true'>
-        </fold><fold text='' expand='true'>return</fold><fold text='if (' expand='true'> </fold>attempt > 5<fold text=')' expand='false'> ?</fold> Math.min(maxDelayMillis, baseDelayMillis * attempt * attempt) <fold text='else' expand='false'>:</fold> baseDelayMillis * attempt<fold text='' expand='true'>;</fold><fold text=' ' expand='true'>
+        </fold><fold text='' expand='true'>return</fold><fold text='if (' expand='true'> </fold>attempt > 5<fold text=')' expand='false'> ?</fold> <fold text='minOf' expand='false'>Math.min</fold>(maxDelayMillis, baseDelayMillis * attempt * attempt) <fold text='else' expand='false'>:</fold> baseDelayMillis * attempt<fold text='' expand='true'>;</fold><fold text=' ' expand='true'>
     </fold>}</fold>
 
     // H3 - string branch in an assignment

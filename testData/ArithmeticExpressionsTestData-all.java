@@ -210,19 +210,19 @@ public class ArithmeticExpressionsTestData {
         public void minMath() <fold text='{...}' expand='true'>{
             <fold text='val' expand='false'>double</fold> a = 10.0;
             <fold text='val' expand='false'>double</fold> b = 5.0;
-            blackhole = Math.min(a, b);
+            blackhole = <fold text='minOf' expand='false'>Math.min</fold>(a, b);
         }</fold>
 
         public void maxMath() <fold text='{...}' expand='true'>{
             <fold text='val' expand='false'>double</fold> a = 10.0;
             <fold text='val' expand='false'>double</fold> b = 5.0;
-            blackhole = Math.max(a, b);
+            blackhole = <fold text='maxOf' expand='false'>Math.max</fold>(a, b);
         }</fold>
 
         public void powMath() <fold text='{...}' expand='true'>{
             <fold text='val' expand='false'>double</fold> a = 10.0;
             <fold text='val' expand='false'>double</fold> b = 2.0;
-            blackhole = Math.pow(a, b);
+            blackhole = <fold text='' expand='false'>Math.pow(</fold>a<fold text='.pow(' expand='false'>, </fold>b);
         }</fold>
 
         public void acosMath() <fold text='{...}' expand='true'>{
@@ -232,7 +232,7 @@ public class ArithmeticExpressionsTestData {
 
         public void absMath() <fold text='{...}' expand='true'>{
             <fold text='val' expand='false'>double</fold> a = 0.5;
-            blackhole = Math.abs(a);
+            blackhole = <fold text='' expand='false'>Math.</fold>abs(a);
         }</fold>
 
         public void asinMath() <fold text='{...}' expand='true'>{
@@ -258,7 +258,7 @@ public class ArithmeticExpressionsTestData {
 
         public void ceilMath() <fold text='{...}' expand='true'>{
             <fold text='val' expand='false'>double</fold> a = 8.5;
-            blackhole = Math.ceil(a);
+            blackhole = <fold text='' expand='false'>Math.</fold>ceil(a);
         }</fold>
 
         public void cosMath() <fold text='{...}' expand='true'>{
@@ -273,7 +273,7 @@ public class ArithmeticExpressionsTestData {
 
         public void floorMath() <fold text='{...}' expand='true'>{
             <fold text='val' expand='false'>double</fold> a = 8.5;
-            blackhole = Math.floor(a);
+            blackhole = <fold text='' expand='false'>Math.</fold>floor(a);
         }</fold>
 
         public void logMath() <fold text='{...}' expand='true'>{
@@ -297,7 +297,7 @@ public class ArithmeticExpressionsTestData {
 
         public void roundMath() <fold text='{...}' expand='true'>{
             <fold text='val' expand='false'>float</fold> a = 8.5f;
-            blackhole = Math.round(a);
+            blackhole = <fold text='' expand='false'>Math.round(</fold>a<fold text='.roundToInt()' expand='false'>)</fold>;
         }</fold>
 
         public void sinMath() <fold text='{...}' expand='true'>{
@@ -312,7 +312,7 @@ public class ArithmeticExpressionsTestData {
 
         public void sqrtMath() <fold text='{...}' expand='true'>{
             <fold text='val' expand='false'>double</fold> a = 4;
-            blackhole = Math.sqrt(a);
+            blackhole = <fold text='' expand='false'>Math.</fold>sqrt(a);
         }</fold>
 
         public void tanMath() <fold text='{...}' expand='true'>{

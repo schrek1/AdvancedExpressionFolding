@@ -31,6 +31,7 @@ interface IKotlinLanguageState {
     var kotlinConstructorCall: Boolean
     var guardReturnWhen: Boolean
     var scopeWith: Boolean
+    var kotlinMathFunctions: Boolean
 }
 
 data class KotlinLanguageState(
@@ -64,4 +65,5 @@ data class KotlinLanguageState(
     override var kotlinConstructorCall: Boolean = false,
     override var guardReturnWhen: Boolean = false,
     override var scopeWith: Boolean = true,
+    override var kotlinMathFunctions: Boolean = true,
 ) : IKotlinLanguageState
