@@ -1,7 +1,13 @@
 package data;
 
-import <fold text='...' expand='false'>java.util.List;
-import java.util.Set;</fold>
+import <fold text='...' expand='false'>java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+
+import org.springframework.util.ObjectUtils;
+
+import static com.google.common.base.Objects.equal;</fold>
 
 public class EqualsCompareTestData implements Comparable<EqualsCompareTestData> {
     public static void main(String[] args) <fold text='{...}' expand='true'>{
@@ -36,6 +42,20 @@ public class EqualsCompareTestData implements Comparable<EqualsCompareTestData> 
         System.out.println(m<fold text=' ≡ ' expand='false'>.equals(</fold>n<fold text='' expand='false'>)</fold>);
         System.out.println(<fold text='' expand='false'>!</fold>m<fold text=' ≢ ' expand='false'>.equals(</fold>n<fold text='' expand='false'>)</fold>);
         System.out.println(s.equals(t)); // equals(Shape) does not override Object.equals: stays unfolded
+    }</fold>
+
+    static void nullSafeEquals(Order current, Order patched, String name, String other, int[] first, int[] second, boolean force) <fold text='{...}' expand='true'>{
+        System.out.println(<fold text='' expand='false'>Objects.equals(</fold>current.getTags()<fold text=' ≡ ' expand='false'>, </fold>patched.getTags()<fold text='' expand='false'>)</fold>);
+        System.out.println(<fold text='' expand='false'>!Objects.equals(</fold>name<fold text=' ≢ ' expand='false'>, </fold>other<fold text='' expand='false'>)</fold>);
+        System.out.println(force || <fold text='' expand='false'>Objects.equals(</fold>name<fold text=' ≡ ' expand='false'>, </fold>other<fold text='' expand='false'>)</fold>);
+        System.out.println(<fold text='' expand='false'>com.google.common.base.Objects.equal(</fold>name<fold text=' ≡ ' expand='false'>, </fold>other<fold text='' expand='false'>)</fold>);
+        System.out.println(<fold text='' expand='false'>equal(</fold>name<fold text=' ≡ ' expand='false'>, </fold>other<fold text='' expand='false'>)</fold>);
+        System.out.println(<fold text='' expand='false'>ObjectUtils.nullSafeEquals(</fold>name<fold text=' ≡ ' expand='false'>, </fold>other<fold text='' expand='false'>)</fold>);
+        System.out.println(Objects.deepEquals(first, second));
+        System.out.println(Arrays.equals(first, second));
+        System.out.println(Objects.equals(force ? name : other, name));
+        System.out.println(Objects.equals(name + other, name));
+        System.out.println(force == Objects.equals(name, other));
     }</fold>
 
     record Point(int x, int y) <fold text='{...}' expand='true'>{

@@ -1,7 +1,13 @@
 package data;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
+
+import org.springframework.util.ObjectUtils;
+
+import static com.google.common.base.Objects.equal;
 
 public class EqualsCompareTestData implements Comparable<EqualsCompareTestData> {
     public static void main(String[] args) {
@@ -36,6 +42,20 @@ public class EqualsCompareTestData implements Comparable<EqualsCompareTestData> 
         System.out.println(m ≡ n);
         System.out.println(m ≢ n);
         System.out.println(s.equals(t)); // equals(Shape) does not override Object.equals: stays unfolded
+    }
+
+    static void nullSafeEquals(Order current, Order patched, String name, String other, int[] first, int[] second, boolean force) {
+        System.out.println(current.getTags() ≡ patched.getTags());
+        System.out.println(name ≢ other);
+        System.out.println(force || name ≡ other);
+        System.out.println(name ≡ other);
+        System.out.println(name ≡ other);
+        System.out.println(name ≡ other);
+        System.out.println(Objects.deepEquals(first, second));
+        System.out.println(Arrays.equals(first, second));
+        System.out.println(Objects.equals(force ? name : other, name));
+        System.out.println(Objects.equals(name + other, name));
+        System.out.println(force == Objects.equals(name, other));
     }
 
     record Point(int x, int y) {
