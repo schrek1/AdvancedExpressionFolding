@@ -584,8 +584,8 @@ Related features: (none)
 
 **After**
 ```java
-        o = dataNull ?: this::orElseGetReturn;
-        o = dataNull ?: () -> data.getData().getData();
+        o = dataNull ?: orElseGetReturn();
+        o = dataNull ?: data.getData().getData();
 ```
 
 
@@ -667,7 +667,7 @@ Related features: (none)
 
 **After**
 ```java
-        data!!.flatMap(this::ofNullable).map(data::getDataMethod) ?: () -> getOutsideData(data);
+        data!!.flatMap(this::ofNullable).map(data::getDataMethod) ?: getOutsideData(data);
 ```
 
 

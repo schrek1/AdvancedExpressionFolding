@@ -18,8 +18,8 @@ public class OptionalTestData {
         o = <fold text='' expand='false'>Optional.ofNullable(</fold>dataNull<fold text='' expand='false'>)</fold>;
         o = <fold text='' expand='false'>Optional.of(</fold>data<fold text='!!' expand='false'>)</fold>;
 
-        o = <fold text='' expand='false'>Optional.ofNullable(</fold>dataNull<fold text='' expand='false'>)</fold><fold text=' ?: ' expand='false'>.orElseGet(</fold>this::orElseGetReturn<fold text='' expand='false'>)</fold>;
-        o = <fold text='' expand='false'>Optional.ofNullable(</fold>dataNull<fold text='' expand='false'>)</fold><fold text=' ?: ' expand='false'>.orElseGet(</fold>() -> data.getData().getData()<fold text='' expand='false'>)</fold>;
+        o = <fold text='' expand='false'>Optional.ofNullable(</fold>dataNull<fold text='' expand='false'>)</fold><fold text=' ?: ' expand='false'>.orElseGet(this::</fold>orElseGetReturn<fold text='()' expand='false'>)</fold>;
+        o = <fold text='' expand='false'>Optional.ofNullable(</fold>dataNull<fold text='' expand='false'>)</fold><fold text=' ?: ' expand='false'>.orElseGet(() -> </fold>data.getData().getData()<fold text='' expand='false'>)</fold>;
 
         o = <fold text='' expand='false'>Optional.of(</fold>data<fold text='!!' expand='false'>)</fold><fold text='.' expand='false'>.map(</fold><fold text='data' expand='false'>Data::getData</fold><fold text='' expand='false'>)</fold><fold text=' ?: ' expand='false'>.orElse(</fold>null<fold text='' expand='false'>)</fold>;
         o = <fold text='' expand='false'>Optional.ofNullable(</fold>dataNull<fold text='' expand='false'>)</fold>.map(OptionalTestData::getOutsideData)<fold text='!!' expand='false'>.get()</fold>;
@@ -38,7 +38,14 @@ public class OptionalTestData {
 
         o = <fold text='' expand='false'>Optional.of(</fold>data.getData()<fold text='!!' expand='false'>)</fold>.map(OptionalTestData::getOutsideData)<fold text='?.' expand='false'>.map(</fold><fold text='string' expand='false'>Data::getString</fold><fold text='' expand='false'>)</fold><fold text=' ?: ' expand='false'>.orElse(</fold>data.getString()<fold text='' expand='false'>)</fold>;
 
-        <fold text='' expand='false'>Optional.of(</fold>data<fold text='!!' expand='false'>)</fold>.flatMap(this::ofNullable).map(data::getDataMethod)<fold text=' ?: ' expand='false'>.orElseGet(</fold>() -> getOutsideData(data)<fold text='' expand='false'>)</fold>;
+        <fold text='' expand='false'>Optional.of(</fold>data<fold text='!!' expand='false'>)</fold>.flatMap(this::ofNullable).map(data::getDataMethod)<fold text=' ?: ' expand='false'>.orElseGet(() -> </fold>getOutsideData(data)<fold text='' expand='false'>)</fold>;
+
+        o = opt<fold text=' ?: ' expand='false'>.orElseGet(</fold>OptionalTestData<fold text='.' expand='false'>::</fold>fallbackData<fold text='()' expand='false'>)</fold>;
+        o = opt<fold text=' ?: ' expand='false'>.orElseGet(</fold>data<fold text='.' expand='false'>::</fold>getData<fold text='()' expand='false'>)</fold>;
+        o = Optional.<fold text='<~>' expand='false'><StringBuilder></fold>empty()<fold text=' ?: ' expand='false'>.orElseGet(</fold>StringBuilder<fold text='()' expand='false'>::new)</fold>;
+        o = opt.orElseGet(() -> <fold text='{...}' expand='true'>{
+            return data;
+        }</fold>);
 
         o =<fold text=' listOfNotNull(' expand='false'> </fold>Optional.<fold text='<~>' expand='false'><Data></fold>empty()<fold text='?.' expand='false'>.map(</fold><fold text='data' expand='false'>Data::getData</fold><fold text='' expand='false'>)</fold><fold text=')' expand='false'>.stream()</fold><fold text='*.' expand='false'>.map(</fold><fold text='data()' expand='false'>Data::getData</fold><fold text='' expand='false'>)</fold><fold text='.filterNotNull()' expand='false'>.filter(Objects::nonNull</fold><fold text='' expand='false'>)</fold>.findAny()<fold text='?.' expand='false'>.map(</fold><fold text='string' expand='false'>Data::getString</fold><fold text='' expand='false'>)</fold><fold text='!!' expand='false'>.get()</fold>;
 
@@ -72,6 +79,10 @@ public class OptionalTestData {
     }</fold>
 
     private static Data getOutsideData(Data data)<fold text=' { ' expand='false'> {
+        </fold>return null;<fold text=' }' expand='false'>
+    }</fold>
+
+    private static Data fallbackData()<fold text=' { ' expand='false'> {
         </fold>return null;<fold text=' }' expand='false'>
     }</fold>
 

@@ -1,7 +1,7 @@
 package com.intellij.advancedExpressionFolding.processor.methodcall.optional
 
 import com.intellij.advancedExpressionFolding.expression.Expression
-import com.intellij.advancedExpressionFolding.expression.operation.optional.OptionalOrElseThrowElvis
+import com.intellij.advancedExpressionFolding.expression.operation.optional.OptionalGapElvis
 import com.intellij.advancedExpressionFolding.processor.core.BuildExpressionExt.getAnyExpression
 import com.intellij.advancedExpressionFolding.processor.end
 import com.intellij.advancedExpressionFolding.processor.methodcall.Context
@@ -38,8 +38,7 @@ class OptionalOrElseThrowMethodCall : AbstractOptionalMethodCall() {
     ): Expression? {
         val dot = element.methodExpression.node.findChildByType(JavaTokenType.DOT)?.psi ?: return null
         val document = context.document
-        // The receiver may end a line; then the line break stays and needs no space before `?:`.
-        val space = if (dot.start() > 0 && document.charsSequence[dot.start() - 1].isWhitespace()) "" else " "
+        val space = spaceBeforeElvis(dot, document)
         val gaps = mutableListOf<Pair<TextRange, String>>()
         val children = mutableListOf(context.qualifierExpr)
         when (argument) {
@@ -78,7 +77,7 @@ class OptionalOrElseThrowMethodCall : AbstractOptionalMethodCall() {
 
             else -> return null
         }
-        return OptionalOrElseThrowElvis(element, gaps, children)
+        return OptionalGapElvis(element, gaps, children)
     }
 
     /** `{ return new X(...); }`; a comment would end up inside a hidden span, so it keeps the block as Java. */

@@ -8,12 +8,11 @@ import com.intellij.openapi.util.TextRange
 import com.intellij.psi.PsiElement
 
 /**
- * `opt.orElseThrow(() -> new X(args))` shown as `opt ?: throw X(args)` (or `?: error(msg)`).
+ * `opt.orElseThrow(() -> new X(args))` shown as `opt ?: throw X(args)`, `opt.orElseGet(() -> expr)` as `opt ?: expr`.
  *
- * Only the [gaps] are folded; the receiver, the exception class and the arguments stay real text
- * and fold on their own as [children].
+ * Only the [gaps] are folded; the receiver and the shown operand stay real text and fold on their own as [children].
  */
-class OptionalOrElseThrowElvis(
+class OptionalGapElvis(
     element: PsiElement,
     private val gaps: List<Pair<TextRange, String>>,
     private val children: List<Expression>,
@@ -26,7 +25,7 @@ class OptionalOrElseThrowElvis(
         document: Document,
         parent: Expression?
     ): Array<FoldingDescriptor> {
-        val group = OptionalOrElseThrowElvis::class.group()
+        val group = OptionalGapElvis::class.group()
         val descriptors = gaps.mapTo(mutableListOf()) { (range, text) ->
             FoldingDescriptor(element.node, range, group, text)
         }
