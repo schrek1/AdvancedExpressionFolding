@@ -92,6 +92,12 @@ Shows `OffsetDateTime.parse("2020-07-10T10:29:41Z")` as `2020-07-10T10:29:41Z`, 
 - [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/TimeParseLiteralTestData.java)
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/TimeParseLiteralTestData-folded.java)
 
+## temporalArithmeticCollapse
+### Date/time arithmetic as operators (e.g. issuedAt + 15.minutes)
+Shows `issuedAt.plus(Duration.ofMinutes(15))` as `issuedAt + 15.minutes`, `invoiceDate.plusDays(30)` as `invoiceDate + 30.days`, `now.minusMonths(6).minusDays(1)` as `now - 6.months - 1.days` and `start.plus(timeout)` as `start + timeout`. It covers every `java.time` type that implements `Temporal` or `TemporalAmount` (`Instant`, `OffsetDateTime`, `ZonedDateTime`, `LocalDateTime`, `LocalDate`, `LocalTime`, `Year`, `YearMonth`, `Duration`, `Period`, ...), also `plus(n, ChronoUnit.HOURS)` as `+ n.hours`. A call stays as it is where the folded form would read differently, e.g. `.plusDays(1).isBefore(x)`, an operand of a string concatenation, a negative or computed amount.
+- [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/TemporalArithmeticTestData.java)
+- [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/TemporalArithmeticTestData-folded.java)
+
 ## castExpressionsCollapse
 ### Type cast expressions
 Simplifies type casting operations.
