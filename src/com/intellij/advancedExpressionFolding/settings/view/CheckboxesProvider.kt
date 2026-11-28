@@ -491,6 +491,10 @@ abstract class CheckboxesProvider {
             example(GuardReturnWhenTestData::class)
             link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#guardreturnwhen")
         }
+        registerCheckbox(state::timeParseLiteralCollapse, "Time parse literals (e.g. 2020-07-10T10:29:41Z)") {
+            example(TimeParseLiteralTestData::class)
+            link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#timeparseliteralcollapse")
+        }
         // NEW OPTION
         registerCheckbox(state::memoryImprovement, "Memory improvements")
         registerCheckbox(state::experimental, "Experimental features") {

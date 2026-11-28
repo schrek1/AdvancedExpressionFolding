@@ -18,6 +18,12 @@ interface DateOperationsFoldingTest : FoldingTestSection {
 
     @Test
     fun durationLiteralTestData() = testCase.runFoldingTest(foldingState()::durationLiteralCollapse)
+
+    @Test
+    fun timeParseLiteralTestData() = testCase.runFoldingTest(
+        foldingState()::timeParseLiteralCollapse,
+        foldingState()::builderNamedArguments,
+    )
 }
 
 @Disabled("Split from FoldingTest")

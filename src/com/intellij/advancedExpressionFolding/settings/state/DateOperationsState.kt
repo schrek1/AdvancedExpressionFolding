@@ -5,6 +5,7 @@ interface IDateOperationsState {
     var localDateLiteralCollapse: Boolean
     var localDateLiteralPostfixCollapse: Boolean
     var durationLiteralCollapse: Boolean
+    var timeParseLiteralCollapse: Boolean
 }
 
 data class DateOperationsState(
@@ -12,4 +13,5 @@ data class DateOperationsState(
     override var localDateLiteralCollapse: Boolean = false,
     override var localDateLiteralPostfixCollapse: Boolean = false,
     override var durationLiteralCollapse: Boolean = true,
+    override var timeParseLiteralCollapse: Boolean = true,
 ) : IDateOperationsState
