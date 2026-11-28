@@ -18,8 +18,8 @@ public class OptionalTestData {
         o = dataNull;
         o = data!!;
 
-        o = dataNull ?: this::orElseGetReturn;
-        o = dataNull ?: () -> data.getData().getData();
+        o = dataNull ?: orElseGetReturn();
+        o = dataNull ?: data.getData().getData();
 
         o = data!!.data ?: null;
         o = dataNull.map(OptionalTestData::getOutsideData)!!;
@@ -37,7 +37,14 @@ public class OptionalTestData {
 
         o = data.getData()!!.map(OptionalTestData::getOutsideData)?.string ?: data.getString();
 
-        data!!.flatMap(this::ofNullable).map(data::getDataMethod) ?: () -> getOutsideData(data);
+        data!!.flatMap(this::ofNullable).map(data::getDataMethod) ?: getOutsideData(data);
+
+        o = opt ?: OptionalTestData.fallbackData();
+        o = opt ?: data.getData();
+        o = Optional.<StringBuilder>empty() ?: StringBuilder();
+        o = opt.orElseGet(() -> {
+            return data;
+        });
 
         o = listOfNotNull(Optional.<Data>empty()?.data)*.data().filterNotNull().findAny()?.string!!;
 
@@ -66,7 +73,15 @@ public class OptionalTestData {
         return Optional.empty();
     }
 
+    private Stream<Data> streamOf(Optional<Data> opt) {
+        return listOfNotNull(opt);
+    }
+
     private static Data getOutsideData(Data data) {
+        return null;
+    }
+
+    private static Data fallbackData() {
         return null;
     }
 

@@ -40,6 +40,13 @@ public class OptionalTestData {
 
         Optional.of(data).flatMap(this::ofNullable).map(data::getDataMethod).orElseGet(() -> getOutsideData(data));
 
+        o = opt.orElseGet(OptionalTestData::fallbackData);
+        o = opt.orElseGet(data::getData);
+        o = Optional.<StringBuilder>empty().orElseGet(StringBuilder::new);
+        o = opt.orElseGet(() -> {
+            return data;
+        });
+
         o = Optional.<Data>empty().map(Data::getData).stream().map(Data::getData).filter(Objects::nonNull).findAny().map(Data::getString).get();
 
         o = opt.map(Data::getData).orElse(null);
@@ -72,6 +79,10 @@ public class OptionalTestData {
     }
 
     private static Data getOutsideData(Data data) {
+        return null;
+    }
+
+    private static Data fallbackData() {
         return null;
     }
 
