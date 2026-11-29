@@ -5,11 +5,12 @@ import com.intellij.advancedExpressionFolding.expression.semantic.kotlin.ElvisRe
 import com.intellij.advancedExpressionFolding.expression.semantic.kotlin.LetReturnIt
 import com.intellij.advancedExpressionFolding.processor.*
 import com.intellij.advancedExpressionFolding.settings.State
+import com.intellij.advancedExpressionFolding.settings.state.IExpressionCollapseState
 import com.intellij.advancedExpressionFolding.settings.state.IKotlinLanguageState
 import com.intellij.psi.*
 
 
-object LetReturnExt : IKotlinLanguageState by State()() {
+object LetReturnExt : IKotlinLanguageState by State()(), IExpressionCollapseState by State()() {
 
     @JvmStatic
     fun getIfExpression(element: PsiIfStatement): Expression? {
@@ -113,11 +114,10 @@ object LetReturnExt : IKotlinLanguageState by State()() {
         } else {
             ElvisReturnNull(
                 element, element.textRange,
-                declarationRange, letRange, foldVariable
+                declarationRange, letRange, foldVariable, varKeywordColour
             )
         }
     }
-
     private fun isLocalVariableUsed(block: PsiCodeBlock, variable: PsiLocalVariable, afterIndex: Int): Boolean {
         var used = false
         var startChecking = false

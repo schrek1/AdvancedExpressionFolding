@@ -36,7 +36,8 @@ data class VirtualLine(val segments: List<Pair<String, TextAttributesKey>>)
  * collapsed groups.
  *
  * A group made by [colouredGroup] draws its placeholder in the colour of a text attributes key instead of the grey of
- * folded text, through a highlighter that exists only while the group is collapsed.
+ * folded text, through a highlighter that exists only while the group is collapsed. Only a placeholder made of
+ * words alone is coloured; one that carries punctuation (`val (`) would paint it in the keyword colour too.
  */
 object VirtualLines {
 
@@ -163,6 +164,10 @@ object VirtualLines {
         }
     }
 
+    /** Words only (`val`, `return null`): a placeholder with punctuation (`val (`, ` ?: `) stays grey. */
+    private fun isBareKeywords(placeholder: String): Boolean =
+        placeholder.isNotBlank() && placeholder.all { it.isLetter() || it == ' ' }
+
     /** The renderers the collapsed groups need; renderers are data classes, so equal ones mean an inlay can stay. */
     private fun wanted(editor: Editor): Set<Any> {
         val document = editor.document
@@ -174,7 +179,8 @@ object VirtualLines {
             .forEach { (group, regions) ->
                 val spec = specs[group] ?: return@forEach
                 spec.placeholderColour?.let { colour ->
-                    regions.forEach { wanted += PlaceholderColour(it.startOffset, it.endOffset, colour) }
+                    regions.filter { isBareKeywords(it.placeholderText) }
+                        .forEach { wanted += PlaceholderColour(it.startOffset, it.endOffset, colour) }
                 }
                 val firstLine = document.getLineNumber(regions.minOf { it.startOffset })
                 val lastLine = minOf(

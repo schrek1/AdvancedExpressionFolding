@@ -22,7 +22,7 @@ Collapses variable declarations into more concise forms.
 
 ## varKeywordColour
 ### Draw var/val in the keyword colour, not the grey of folded text
-Draws the `val` / `var` that stands in for a folded declaration (`final String x` as `val x`, `String x` as `var x`) in the keyword colour of the editor scheme, like Java's own `var`, instead of the grey of folded text. Nothing is added to the text: the editor takes the placeholder's colour from a highlighter over the folded region, which exists only while the fold is collapsed. Needs "Variable declarations (var/val)" on and the registry key `editor.highlight.foldings` (on by default).
+Draws the `val` / `var` that stands in for a folded declaration (`final String x` as `val x`, `String x` as `var x`) in the keyword colour of the editor scheme, like Java's own `var`, instead of the grey of folded text. Nothing is added to the text: the editor takes the placeholder's colour from a highlighter over the folded region, which exists only while the fold is collapsed. The `return null` of a null guard folded as `x ?: return null` is drawn the same way, while `?:` stays grey; a placeholder with punctuation is never coloured. Needs "Variable declarations (var/val)" on and the registry key `editor.highlight.foldings` (on by default).
 - [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/VarTestData.java)
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/VarTestData-folded.java)
 

@@ -2,7 +2,7 @@ package com.intellij.advancedExpressionFolding.expression
 
 import com.intellij.advancedExpressionFolding.inlay.VirtualLines
 import com.intellij.lang.folding.FoldingDescriptor
-import com.intellij.openapi.editor.DefaultLanguageHighlighterColors
+import com.intellij.ide.highlighter.JavaHighlightingColors
 import com.intellij.openapi.editor.Document
 import com.intellij.openapi.editor.FoldingGroup
 import com.intellij.openapi.util.TextRange
@@ -24,7 +24,7 @@ class VariableDeclarationImpl(
     ): Array<FoldingDescriptor> {
         val name = VariableDeclarationImpl::class.java.name
         val group = if (keywordColour) {
-            VirtualLines.colouredGroup(name, DefaultLanguageHighlighterColors.KEYWORD)
+            VirtualLines.colouredGroup(name, JavaHighlightingColors.KEYWORD)
         } else {
             FoldingGroup.newGroup(name)
         }
