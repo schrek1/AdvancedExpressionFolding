@@ -47,6 +47,7 @@ object MethodCallExpressionExt :
         val qualifier = referenceExpression.qualifierExpression
 
         ToBuilderCopyExt.createExpression(element, document)?.let { return it }
+        ToBuilderCopyExt.createNestedExpression(element, document)?.let { return it }
         BuilderNamedArgumentsExt.createExpression(element, document)?.let { return it }
         if (SetterNamedArgumentsExt.isInSetterRun(element, document) ||
             BuilderNamedArgumentsExt.isInFoldedChain(element, document)

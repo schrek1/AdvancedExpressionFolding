@@ -110,6 +110,9 @@ interface ExpressionCollapseFoldingTest : FoldingTestSection {
     fun toBuilderCopyTestData() = testCase.runFoldingTest(foldingState()::toBuilderCopy)
 
     @Test
+    fun toBuilderCopyHandWrittenTestData() = testCase.runFoldingTest(foldingState()::toBuilderCopy)
+
+    @Test
     fun builderNamedArgumentsTestData() = testCase.runFoldingTest(foldingState()::builderNamedArguments)
 
     @Test

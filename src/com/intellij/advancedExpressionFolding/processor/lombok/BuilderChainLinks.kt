@@ -79,8 +79,18 @@ internal object BuilderChainLinks {
         return isSame(owner) || isInheritor(owner, true)
     }
 
-    private fun PsiMethodCallExpression.isPropertySetterOf(targetClass: PsiClass) =
-        isSetter(name()) && targetClass.findFieldByName(guessPropertyName(name()), true) != null
+    /**
+     * `setName(…)` of a property the target class has. A `setNameBuilder(…)` link that takes a nested builder counts
+     * when the target has `name`: the target holds the built value, the builder only carries it.
+     */
+    private fun PsiMethodCallExpression.isPropertySetterOf(targetClass: PsiClass): Boolean {
+        if (!isSetter(name())) {
+            return false
+        }
+        val property = guessPropertyName(name())
+        return targetClass.findFieldByName(property, true) != null ||
+            property.removeSuffix("Builder").let { it != property && it.isNotEmpty() && targetClass.findFieldByName(it, true) != null }
+    }
 }
 
 internal fun PsiMethodCallExpression.name() = methodExpression.referenceName.orEmpty()
