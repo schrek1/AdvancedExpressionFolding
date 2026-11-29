@@ -154,18 +154,18 @@ class TernaryChainWhenExpression private constructor(
                     folds += TextRange(continuationStart, continuationStart + surplus) to ""
                 }
             }
-            return Plan(shownPrefix(statement, start, chars), folds)
+            return Plan(shownPrefix(statement, start, chars, document), folds)
         }
 
         private fun indentOf(chars: CharSequence, lineStart: Int): Int =
             (lineStart until chars.length).takeWhile { chars[it] == ' ' || chars[it] == '	' }.size
 
         /** The prefix as the editor shows it: a declaration's type is already folded to `val` / `var`. */
-        private fun shownPrefix(statement: PsiElement, ternaryStart: Int, chars: CharSequence): String {
+        private fun shownPrefix(statement: PsiElement, ternaryStart: Int, chars: CharSequence, document: Document): String {
             val statementStart = statement.textRange.startOffset
             val text = chars.subSequence(statementStart, ternaryStart).toString()
             val variable = (statement as? PsiDeclarationStatement)?.declaredElements?.singleOrNull() as? PsiLocalVariable
-            val fold = variable?.let(PsiVariableExt::getVariableDeclaration) ?: return text
+            val fold = variable?.let { PsiVariableExt.getVariableDeclaration(it, document) } ?: return text
             return (if (fold.isFinal) "val" else "var") + text.substring(fold.textRange.endOffset - statementStart)
         }
 
