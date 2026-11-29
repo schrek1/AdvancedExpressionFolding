@@ -399,6 +399,49 @@ class VirtualLinesTest : BaseTest() {
     }
 
     @Test
+    fun sync_setterRunAfterConstructorWithArguments_closingBraceLineAndIndentedSetters() {
+        runInEdtAndWait {
+            // GIVEN - a constructor with an argument followed by two setters
+            @Language("JAVA")
+            val source = """
+                class Holder {
+                    void build(String url) {
+                        var client = new Client(url);
+                        client.setRetries(3);
+                        client.setName("main");
+                    }
+
+                    static class Client {
+                        Client(String url) {
+                        }
+
+                        public void setRetries(int retries) {
+                        }
+
+                        public void setName(String name) {
+                        }
+                    }
+                }
+            """.trimIndent()
+            val editor = foldedEditor(source) { assignState(state::setterApplyBlock) }
+
+            // WHEN - the virtual lines are synced with the collapsed folds
+            VirtualLines.sync(editor)
+
+            // THEN - the setters sit one level in under `.apply {` and a `}` line closes the block
+            assertEquals(
+                """
+                        var client = new Client(url);
+                       >> client.setRetries(3);
+                       >> client.setName("main");
+                [}]
+                """.trimIndent(),
+                dump(editor).lines().drop(2).take(4).joinToString("\n"),
+            )
+        }
+    }
+
+    @Test
     fun sync_multiLineNamedArguments_closingParenthesisInTheStatementColumn() {
         runInEdtAndWait {
             // GIVEN - a builder chain and a setter run over several lines

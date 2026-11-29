@@ -245,6 +245,11 @@ abstract class CheckboxesProvider {
             link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#setternamedarguments")
         }
 
+        registerCheckbox(state::setterApplyBlock, "Setters after a constructor with arguments as Client(url).apply { ... }") {
+            example(SetterApplyBlockTestData::class)
+            link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#setterapplyblock")
+        }
+
         registerCheckbox(state::destructuring, "Destructuring assignment for array & list") {
             example(DestructuringAssignmentArrayTestData::class, "array")
             example(DestructuringAssignmentListTestData::class, "list")

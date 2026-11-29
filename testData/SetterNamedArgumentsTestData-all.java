@@ -26,8 +26,8 @@ public class SetterNamedArgumentsTestData {
     }</fold>
 
     public void notFolded(Person source) <fold text='{...}' expand='true'>{
-        <fold text='val' expand='false'>var</fold> withArguments = <fold text='' expand='false'>new </fold>Person("Dave");
-        withArguments.<fold text='a' expand='false'>setA</fold>ge<fold text=' = ' expand='false'>(</fold>40<fold text='' expand='false'>)</fold>;
+        <fold text='val' expand='false'>var</fold> withArguments = <fold text='' expand='false'>new </fold>Person("Dave")<fold text='.apply {' expand='false'>;</fold>
+        <fold text='a' expand='false'>withArguments.setA</fold>ge<fold text=' = ' expand='false'>(</fold>40<fold text='' expand='false'>);</fold>
 
         <fold text='val' expand='false'>var</fold> commented = <fold text='' expand='false'>new </fold>Person();
         // a comment keeps the setters as they are

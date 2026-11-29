@@ -3,6 +3,7 @@ package com.intellij.advancedExpressionFolding.processor.declaration
 import com.intellij.advancedExpressionFolding.expression.Expression
 import com.intellij.advancedExpressionFolding.expression.semantic.NamedArgumentGroups
 import com.intellij.advancedExpressionFolding.expression.semantic.NamedArgumentsCall
+import com.intellij.advancedExpressionFolding.inlay.VirtualLine
 import com.intellij.advancedExpressionFolding.inlay.VirtualLines
 import com.intellij.advancedExpressionFolding.processor.core.BuildExpressionExt
 import com.intellij.advancedExpressionFolding.processor.util.Helper
@@ -11,9 +12,12 @@ import com.intellij.advancedExpressionFolding.settings.State
 import com.intellij.advancedExpressionFolding.settings.state.IExpressionCollapseState
 import com.intellij.lang.folding.FoldingDescriptor
 import com.intellij.openapi.editor.Document
+import com.intellij.openapi.editor.HighlighterColors
 import com.intellij.openapi.editor.FoldingGroup
 import com.intellij.openapi.util.TextRange
+import com.intellij.psi.JavaTokenType
 import com.intellij.psi.PsiDeclarationStatement
+import com.intellij.psi.PsiJavaToken
 import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiExpressionStatement
 import com.intellij.psi.PsiLocalVariable
@@ -34,13 +38,13 @@ import com.intellij.psi.util.PsiTreeUtil
 object SetterNamedArgumentsExt : IExpressionCollapseState by State()() {
 
     fun createExpression(declaration: PsiDeclarationStatement, document: Document): Expression? {
-        if (!setterNamedArguments) {
-            return null
-        }
         val variable = declaration.newObjectVariable() ?: return null
         val newExpression = variable.initializer as PsiNewExpression
         val classReference = newExpression.classReference ?: return null
         val setters = setterRun(declaration, variable, document).ifEmpty { return null }
+        if (newExpression.hasArguments()) {
+            return createApplyExpression(declaration, newExpression, classReference, setters, document)
+        }
         val folds = mutableListOf(
             TextRange(newExpression.textRange.startOffset, classReference.textRange.startOffset) to "",
         )
@@ -74,6 +78,48 @@ object SetterNamedArgumentsExt : IExpressionCollapseState by State()() {
     }
 
     /**
+     * `val c = HttpClient(url).apply {` over the setters, which read `timeout = 5` (`this.timeout = timeout` when the
+     * value is an identifier of the property's own name). Folds only the changed tokens; the constructor arguments and
+     * the setter values stay real text.
+     */
+    private fun createApplyExpression(
+        declaration: PsiDeclarationStatement,
+        newExpression: PsiNewExpression,
+        classReference: PsiElement,
+        setters: List<PsiMethodCallExpression>,
+        document: Document
+    ): Expression? {
+        val semicolon = declaration.declaredElements.single().lastChild as? PsiJavaToken ?: return null
+        if (semicolon.tokenType != JavaTokenType.SEMICOLON || !isMultiLine(declaration, setters, document)) {
+            return null
+        }
+        val folds = mutableListOf(
+            TextRange(newExpression.textRange.startOffset, classReference.textRange.startOffset) to "",
+            semicolon.textRange to ".apply {",
+        )
+        setters.forEachIndexed { index, setter ->
+            val value = setter.argumentList.expressions.single()
+            val nameRange = setter.methodExpression.referenceNameElement!!.textRange
+            val propertyName = guessPropertyName(setter.methodExpression.referenceName!!)
+            val (hiddenEnd, shownName) = propertyNameFold(setter.methodExpression.referenceName!!, propertyName, nameRange)
+            val sameNamedValue = (value as? PsiReferenceExpression)?.let {
+                it.qualifierExpression == null && it.referenceName == propertyName
+            } == true
+            folds += TextRange(setter.parent.textRange.startOffset, hiddenEnd) to
+                (if (sameNamedValue) "this.$shownName" else shownName)
+            folds += TextRange(nameRange.endOffset, value.textRange.startOffset) to " = "
+            val nextOnSameLine = setters.getOrNull(index + 1)?.let {
+                document.getLineNumber(it.textRange.startOffset) == document.getLineNumber(setter.textRange.startOffset)
+            } == true
+            folds += TextRange(value.textRange.endOffset, setter.parent.textRange.endOffset) to
+                (if (nextOnSameLine) ";" else "")
+        }
+        return NewObjectNamedArguments(declaration, folds, multiLine = true, closeLine = APPLY_CLOSE_LINE)
+    }
+
+    private val APPLY_CLOSE_LINE = VirtualLine(listOf("}" to HighlighterColors.TEXT))
+
+    /**
      * Where the hidden accessor prefix of a method name ends and what replaces it, so the rest of the name stays real
      * text: `setCustomer` hides `setC` behind `c`, `setURL` hides only `set`; the same for `get` and `is`.
      */
@@ -101,6 +147,7 @@ object SetterNamedArgumentsExt : IExpressionCollapseState by State()() {
         declaration: PsiDeclarationStatement,
         private val folds: List<Pair<TextRange, String>>,
         private val multiLine: Boolean,
+        private val closeLine: VirtualLine = NamedArgumentsCall.CLOSE_LINE,
     ) : Expression(declaration, declaration.textRange) {
 
         override fun supportsFoldRegions(document: Document, parent: Expression?): Boolean = true
@@ -117,7 +164,7 @@ object SetterNamedArgumentsExt : IExpressionCollapseState by State()() {
             val runRange = TextRange(folds.minOf { (range, _) -> range.startOffset }, folds.maxOf { (range, _) -> range.endOffset })
             val group = NamedArgumentGroups.groupFor(runRange, joinEnclosing = !multiLine) {
                 if (multiLine) {
-                    VirtualLines.group(name, above = null, below = NamedArgumentsCall.CLOSE_LINE, indent = VirtualLines.Indent.AFTER_FIRST_LINE)
+                    VirtualLines.group(name, above = null, below = closeLine, indent = VirtualLines.Indent.AFTER_FIRST_LINE)
                 } else {
                     FoldingGroup.newGroup(name)
                 }
@@ -140,8 +187,21 @@ object SetterNamedArgumentsExt : IExpressionCollapseState by State()() {
         val setters = setterRunOf(call, document)?.takeIf { it.contains(call) } ?: return false
         val declaration = (call.methodExpression.qualifierExpression as PsiReferenceExpression)
             .resolve()?.parent as PsiDeclarationStatement
-        val classReference = (declaration.newObjectVariable()!!.initializer as PsiNewExpression).classReference!!
-        return isMultiLine(setters, document, classReference.textRange.endOffset)
+        return isMultiLine(declaration, setters, document)
+    }
+
+    private fun isMultiLine(
+        declaration: PsiDeclarationStatement,
+        setters: List<PsiMethodCallExpression>,
+        document: Document
+    ): Boolean {
+        val newExpression = declaration.newObjectVariable()!!.initializer as PsiNewExpression
+        if (newExpression.hasArguments()) {
+            // the closing `}` is always a line of its own, so a single setter counts too
+            return document.getLineNumber(setters.last().textRange.startOffset) !=
+                document.getLineNumber(declaration.textRange.endOffset)
+        }
+        return isMultiLine(setters, document, newExpression.classReference!!.textRange.endOffset)
     }
 
     private fun isMultiLine(setters: List<PsiMethodCallExpression>, document: Document, openOffset: Int) =
@@ -149,7 +209,7 @@ object SetterNamedArgumentsExt : IExpressionCollapseState by State()() {
             document.getLineNumber(setters.last().textRange.startOffset) != document.getLineNumber(openOffset)
 
     private fun setterRunOf(call: PsiMethodCallExpression, document: Document): List<PsiMethodCallExpression>? {
-        if (!setterNamedArguments || !Helper.isSetter(call.methodExpression.referenceName ?: return null)) {
+        if (!Helper.isSetter(call.methodExpression.referenceName ?: return null)) {
             return null
         }
         val qualifier = call.methodExpression.qualifierExpression as? PsiReferenceExpression ?: return null
@@ -160,9 +220,6 @@ object SetterNamedArgumentsExt : IExpressionCollapseState by State()() {
 
     /** Whether `creation` opens a setter run, whose fold already hides its `new`. */
     fun opensSetterRun(creation: PsiNewExpression, document: Document): Boolean {
-        if (!setterNamedArguments) {
-            return false
-        }
         val variable = creation.parent as? PsiLocalVariable ?: return false
         val declaration = variable.parent as? PsiDeclarationStatement ?: return false
         return declaration.newObjectVariable() == variable && setterRun(declaration, variable, document).isNotEmpty()
@@ -185,8 +242,11 @@ object SetterNamedArgumentsExt : IExpressionCollapseState by State()() {
     private fun PsiDeclarationStatement.newObjectVariable(): PsiLocalVariable? {
         val variable = declaredElements.singleOrNull() as? PsiLocalVariable ?: return null
         val newExpression = variable.initializer as? PsiNewExpression ?: return null
-        return variable.takeIf { newExpression.argumentList?.isEmpty == true && newExpression.anonymousClass == null }
+        val enabled = if (newExpression.hasArguments()) setterApplyBlock else setterNamedArguments
+        return variable.takeIf { enabled && newExpression.argumentList != null && newExpression.anonymousClass == null }
     }
+
+    private fun PsiNewExpression.hasArguments() = argumentList?.isEmpty == false
 
     private fun PsiStatement.setterCallOn(variable: PsiLocalVariable, document: Document): PsiMethodCallExpression? {
         val call = (this as? PsiExpressionStatement)?.expression as? PsiMethodCallExpression ?: return null
