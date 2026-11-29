@@ -16,7 +16,7 @@ public class NullableAnnotationCheckNotNullFieldShiftTestData {
         public void main1(String args, Object o, Long l, Preconditions z) {
             this.args = <<!!;
             this.l = <<!!;
-            this.data = z.<<!!;
+            this.data = z.data!!;
             this.o = <<!!;
             new HashMap<String, String>().put("a", "b");
             printStatus();
@@ -25,7 +25,7 @@ public class NullableAnnotationCheckNotNullFieldShiftTestData {
         public void mainMsgs(String args, Object o, Long l, Preconditions z) {
             this.args = <<!!;
             this.l = <<!!;
-            this.data = z.<<!!;
+            this.data = z.data!!;
             this.o = <<!!;
             new HashMap<String, String>().put("a", "b");
             printStatus();
@@ -34,7 +34,7 @@ public class NullableAnnotationCheckNotNullFieldShiftTestData {
         public void mainNullable(String? args, Object? o, Long? l, Preconditions? z) {
             this.args = <<!!;
             this.l = <<!!;
-            this.data = z.<<!!;
+            this.data = z.data!!;
             this.o = <<!!;
             new HashMap<String, String>().put("a", "b");
             printStatus();
