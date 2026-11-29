@@ -97,6 +97,11 @@ Shows `OffsetDateTime.parse("2020-07-10T10:29:41Z")` as `2020-07-10T10:29:41Z`, 
 Shows `issuedAt.plus(Duration.ofMinutes(15))` as `issuedAt + 15.minutes`, `invoiceDate.plusDays(30)` as `invoiceDate + 30.days`, `now.minusMonths(6).minusDays(1)` as `now - 6.months - 1.days` and `start.plus(timeout)` as `start + timeout`. It covers every `java.time` type that implements `Temporal` or `TemporalAmount` (`Instant`, `OffsetDateTime`, `ZonedDateTime`, `LocalDateTime`, `LocalDate`, `LocalTime`, `Year`, `YearMonth`, `Duration`, `Period`, ...), also `plus(n, ChronoUnit.HOURS)` as `+ n.hours`. It also works inside the comparison, string template and cast folds (`a + 1.days < b`, `"due ${a + 30.days}"`), and a negative literal turns into the operator (`plusDays(-1)` as `- 1.days`). A call stays as it is where the folded form would read differently, e.g. a qualifier such as `.plusDays(1).atStartOfDay()` or a computed amount.
 - [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/TemporalArithmeticTestData.java)
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/TemporalArithmeticTestData-folded.java)
+## kotlinMathFunctions
+### Math calls as Kotlin functions (maxOf, abs, a.pow(b))
+Shows `Math.max(a, b)` as `maxOf(a, b)`, `Math.abs(x)` as `abs(x)`, `Math.sqrt(x)` as `sqrt(x)`, `Math.pow(a, b)` as `a.pow(b)`, `Math.floor(x)` / `Math.ceil(x)` as `floor(x)` / `ceil(x)` and `Math.round(x)` as `x.roundToLong()`. Only the call syntax is folded, the operands stay real code, and a call folds only where Kotlin accepts the same types.
+- [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/KotlinMathTestData.java)
+- [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/KotlinMathTestData-folded.java)
 
 ## castExpressionsCollapse
 ### Type cast expressions

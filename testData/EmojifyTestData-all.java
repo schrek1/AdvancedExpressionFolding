@@ -286,7 +286,7 @@ public class EmojifyTestData {
 
     public class StaticImportUsage <fold text='{...}' expand='true'>{
         public void useStaticImport()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
-            </fold></fold><fold text='val' expand='false'>int</fold> max = java.lang.Math.max(5, 10);<fold text=' ' expand='true'><fold text=' }' expand='false'>
+            </fold></fold><fold text='val' expand='false'>int</fold> max = <fold text='maxOf' expand='false'>java.lang.Math.max</fold>(5, 10);<fold text=' ' expand='true'><fold text=' }' expand='false'>
         </fold>}</fold>
     }</fold>
 

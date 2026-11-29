@@ -105,6 +105,12 @@ Shows `issuedAt.plus(Duration.ofMinutes(15))` as `issuedAt + 15.minutes`, `invoi
 - [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/TemporalArithmeticTestData.java)
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/TemporalArithmeticTestData-folded.java)
 - [Documentation](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki/docs/features/temporalArithmeticCollapse)
+## kotlinMathFunctions
+### Math calls as Kotlin functions (maxOf, abs, a.pow(b))
+Shows `Math.max(a, b)` as `maxOf(a, b)`, `Math.abs(x)` as `abs(x)`, `Math.sqrt(x)` as `sqrt(x)`, `Math.pow(a, b)` as `a.pow(b)`, `Math.floor(x)` / `Math.ceil(x)` as `floor(x)` / `ceil(x)` and `Math.round(x)` as `x.roundToLong()`. Only the call syntax is folded, the operands stay real code, and a call folds only where Kotlin accepts the same types.
+- [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/KotlinMathTestData.java)
+- [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/KotlinMathTestData-folded.java)
+- [Documentation](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki/docs/features/kotlinMathFunctions)
 
 ## castExpressionsCollapse
 ### Type cast expressions

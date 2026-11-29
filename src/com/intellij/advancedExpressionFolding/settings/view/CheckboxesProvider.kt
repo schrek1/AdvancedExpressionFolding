@@ -499,6 +499,10 @@ abstract class CheckboxesProvider {
             example(TemporalArithmeticTestData::class)
             link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#temporalarithmeticcollapse")
         }
+        registerCheckbox(state::kotlinMathFunctions, "Math calls as Kotlin functions (maxOf, abs, a.pow(b))") {
+            example(KotlinMathTestData::class)
+            link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#kotlinmathfunctions")
+        }
         // NEW OPTION
         registerCheckbox(state::memoryImprovement, "Memory improvements")
         registerCheckbox(state::experimental, "Experimental features") {
