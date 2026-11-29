@@ -32,47 +32,70 @@ class IndexLoopRenderedTextTest : BaseTest() {
     fun restoreSettings() = AdvancedExpressionFoldingSettings.getInstance().restoreDefaults()
 
     @Test
-    fun render_indexLoopReadingElementOnFirstLine_showsForEachHeader() {
-        // GIVEN - a loop over indices whose first statement reads the element and whose index is used once
-        val source = """
-            class Sample {
-                void run(String[] args) {
-                    for (int i = 0; i < args.length; i++) {
-                        String arg = args[i];
-                        System.out.println(arg);
-                    }
-                }
-            }
-        """.trimIndent()
+    fun render_indexLoopReadingElementOnFirstLine_compactOn_showsCompactForEachHeader() {
+        // GIVEN - compact control flow on, a loop over indices whose first statement reads the element
+        state.compactControlFlowSyntaxCollapse = true
 
         // WHEN - the file is opened with the collapsed folds applied
-        val rendered = render(source)
+        val rendered = render(singleUseIndexLoop)
 
-        // THEN - the header reads as a compact for-each over the elements, with nothing of the old header left
-        assertTrue("for val arg : args {" in rendered && "i = 0" !in rendered, rendered)
+        // THEN - the header reads as a for-each over the elements, nothing of the old header left
+        assertHeader(rendered, "for val arg : args {")
     }
 
     @Test
-    fun render_indexLoopWithIndexUsedInBody_showsIndexedForEachHeader() {
-        // GIVEN - the same loop, but the index is also used in the body
-        val source = """
-            class Sample {
-                void run(String[] args) {
-                    for (int i = 0; i < args.length; i++) {
-                        String arg = args[i];
-                        System.out.println(arg);
-                        i++;
-                    }
-                }
-            }
-        """.trimIndent()
+    fun render_indexLoopReadingElementOnFirstLine_compactOff_showsForEachHeader() {
+        // GIVEN - compact control flow off, the same loop
+        state.compactControlFlowSyntaxCollapse = false
 
         // WHEN - the file is opened with the collapsed folds applied
-        val rendered = render(source)
+        val rendered = render(singleUseIndexLoop)
 
-        // THEN - the header reads as an indexed for-each
-        assertTrue("for var (i, arg : args) {" in rendered && "i = 0" !in rendered, rendered)
+        // THEN - the header keeps its parentheses
+        assertHeader(rendered, "for (val arg : args) {")
     }
+
+    @Test
+    fun render_indexLoopWithIndexUsedInBody_compactOn_showsDestructuringHeader() {
+        // GIVEN - compact control flow on, the index is also used in the body
+        state.compactControlFlowSyntaxCollapse = true
+
+        // WHEN - the file is opened with the collapsed folds applied
+        val rendered = render(indexUsedInBodyLoop)
+
+        // THEN - index and element are destructured, only the outer parentheses are dropped
+        assertHeader(rendered, "for (i, arg) : args {")
+    }
+
+    @Test
+    fun render_indexLoopWithIndexUsedInBody_compactOff_showsDestructuringHeader() {
+        // GIVEN - compact control flow off, the same loop
+        state.compactControlFlowSyntaxCollapse = false
+
+        // WHEN - the file is opened with the collapsed folds applied
+        val rendered = render(indexUsedInBodyLoop)
+
+        // THEN - index and element are destructured inside the for-each parentheses
+        assertHeader(rendered, "for ((i, arg) : args) {")
+    }
+
+    private fun assertHeader(rendered: String, expectedHeader: String) =
+        assertTrue(expectedHeader in rendered && "i = 0" !in rendered, rendered)
+
+    private val singleUseIndexLoop = loop(body = "")
+    private val indexUsedInBodyLoop = loop(body = "i++;")
+
+    private fun loop(body: String) = """
+        class Sample {
+            void run(String[] args) {
+                for (int i = 0; i < args.length; i++) {
+                    String arg = args[i];
+                    System.out.println(arg);
+                    $body
+                }
+            }
+        }
+    """.trimIndent()
 
     private fun render(source: String): String {
         fixture.configureByText("Sample.java", source)

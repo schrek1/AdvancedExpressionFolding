@@ -18,7 +18,6 @@ class ForEachIndexedStatement(
     private val variableTextRange: TextRange,
     private val arrayTextRange: TextRange,
     private val varSyntax: Boolean,
-    private val isFinal: Boolean,
 ) : Expression(statement, textRange), IControlFlowState by State()() {
 
     override fun supportsFoldRegions(document: Document, parent: Expression?): Boolean = true
@@ -42,7 +41,7 @@ class ForEachIndexedStatement(
                 element.node,
                 TextRange.create(textRange.startOffset, indexTextRange.startOffset),
                 group,
-                prefix + (if (isFinal) "val" else "var") + " ("
+                prefix + "("
             )
             descriptors += FoldingDescriptor(
                 element.node,
@@ -71,7 +70,8 @@ class ForEachIndexedStatement(
                 ""
             )
         }
-        val middlePlaceholder = if (compactControlFlowSyntaxCollapse) " : " else ") : "
+        // the destructuring `(i, arg)` closes before the colon; compact mode drops only the outer parentheses
+        val middlePlaceholder = if (compactControlFlowSyntaxCollapse && !varSyntax) " : " else ") : "
         descriptors += FoldingDescriptor(
             element.node,
             TextRange.create(variableTextRange.endOffset, arrayTextRange.startOffset),
@@ -82,7 +82,7 @@ class ForEachIndexedStatement(
             element.node,
             TextRange.create(arrayTextRange.endOffset, declarationTextRange.endOffset),
             group,
-            ") {\n"
+            if (compactControlFlowSyntaxCollapse && varSyntax) " {\n" else ") {\n"
         )
         return descriptors.toTypedArray()
     }

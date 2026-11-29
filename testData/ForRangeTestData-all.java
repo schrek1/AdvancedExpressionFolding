@@ -5,8 +5,8 @@ import java.util.List;</fold>
 
 public class ForRangeTestData {
         public static void main(String[] args) <fold text='{...}' expand='true'>{
-                for <fold text='val (' expand='false'>(int </fold>i<fold text=',' expand='false'> = 0; i < args.length; i++) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
-                        String</fold> arg<fold text=' : ' expand='false'> = </fold>args<fold text=') {
+                for <fold text='(' expand='false'>(int </fold>i<fold text=',' expand='false'> = 0; i < args.length; i++) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
+                        String</fold> arg<fold text=') : ' expand='false'> = </fold>args<fold text=' {
 ' expand='false'>
                                 [i];</fold>
                 <fold text='' expand='false'>System.out.</fold>println(arg);
@@ -31,8 +31,8 @@ public class ForRangeTestData {
                                 .get(</fold>i<fold text=']' expand='false'>)</fold>;</fold>
                 <fold text='' expand='false'>System.out.</fold>println(a);
         }</fold>
-                for <fold text='val (' expand='false'>(int </fold>i<fold text=',' expand='false'> = 0; i < list.size(); i++) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
-                        String</fold> a<fold text=' : ' expand='false'> = </fold>list<fold text=') {
+                for <fold text='(' expand='false'>(int </fold>i<fold text=',' expand='false'> = 0; i < list.size(); i++) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
+                        String</fold> a<fold text=') : ' expand='false'> = </fold>list<fold text=' {
 ' expand='false'><fold text='[' expand='false'>
                                 .get(</fold>i<fold text=']' expand='false'>)</fold>;</fold>
                 <fold text='' expand='false'>System.out.</fold>println(a);
