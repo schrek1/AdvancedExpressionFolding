@@ -523,6 +523,11 @@ abstract class CheckboxesProvider {
             example(KotlinStdlibTestData::class)
             link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#kotlinstdlibextensions")
         }
+
+        registerCheckbox(state::ternaryChainAsWhen, "Nested ternary chain as when") {
+            example(TernaryChainWhenTestData::class)
+            link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#ternarychainaswhen")
+        }
         // NEW OPTION
         registerCheckbox(state::memoryImprovement, "Memory improvements")
         registerCheckbox(state::experimental, "Experimental features") {

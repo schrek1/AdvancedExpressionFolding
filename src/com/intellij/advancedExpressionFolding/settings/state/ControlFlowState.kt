@@ -9,6 +9,7 @@ interface IControlFlowState {
     var switchArrow: Boolean
     var conditionalAsIfElse: Boolean
     var conditionalAsIfElseAlways: Boolean
+    var ternaryChainAsWhen: Boolean
 }
 
 data class ControlFlowState(
@@ -20,4 +21,5 @@ data class ControlFlowState(
     override var switchArrow: Boolean = true,
     override var conditionalAsIfElse: Boolean = true,
     override var conditionalAsIfElseAlways: Boolean = false,
+    override var ternaryChainAsWhen: Boolean = true,
 ): IControlFlowState
