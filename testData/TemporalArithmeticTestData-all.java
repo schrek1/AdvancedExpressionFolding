@@ -91,9 +91,9 @@ public class TemporalArithmeticTestData {
         <fold text='val' expand='false'>Instant</fold> variableUnit = issuedAt.plus(days, unit);
         <fold text='val' expand='false'>Instant</fold> halfDays = issuedAt.plus(days, ChronoUnit.HALF_DAYS);
         <fold text='val' expand='false'>Instant</fold> conditionalAmount = issuedAt.plus(days > 1 ? timeout : grace);
-        <fold text='val' expand='false'>boolean</fold> same = invoiceDate.plusDays(1)<fold text=' ≡ ' expand='false'>.equals(</fold>invoiceDate<fold text='' expand='false'>)</fold>;
+        <fold text='val' expand='false'>boolean</fold> same = <fold text='(i' expand='false'>i</fold>nvoiceDate<fold text=' + ' expand='false'>.plusDays(</fold>1<fold text='.days)' expand='false'>)</fold><fold text=' ≡ ' expand='false'>.equals(</fold>invoiceDate<fold text='' expand='false'>)</fold>;
         <fold text='val' expand='false'>String</fold> joined = label + invoiceDate.plusDays(30);
-        <fold text='val' expand='false'>LocalDate</fold> keepsCall = invoiceDate.plusDays(1).atStartOfDay().toLocalDate();
+        <fold text='val' expand='false'>LocalDate</fold> keepsCall = <fold text='(i' expand='false'>i</fold>nvoiceDate<fold text=' + ' expand='false'>.plusDays(</fold>1<fold text='.days)' expand='false'>)</fold>.atStartOfDay().toLocalDate();
     }</fold>
 
     public void legacyDateIsNotTemporal(Date date, Calendar calendar, Instant issuedAt) <fold text='{...}' expand='true'>{

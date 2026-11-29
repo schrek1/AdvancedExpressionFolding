@@ -69,11 +69,11 @@ class TemporalArithmeticHintsSuppressorTest : BaseTest() {
 
     @Test
     fun parameterHints_onPlusDaysThatStaysJava_stayVisible() {
-        // GIVEN - the call is the qualifier of `.atStartOfDay()`, so it is not folded
+        // GIVEN - the call is an operand of a string concatenation, so it is not folded
         state.temporalArithmeticCollapse = true
 
         // WHEN - the IDE asks for the parameter hints of the call
-        val hints = visibleHints("Object start = invoiceDate.plusDays(30).atStartOfDay();", "plusDays")
+        val hints = visibleHints("Object text = \"due \" + invoiceDate.plusDays(30);", "plusDays")
 
         // THEN - the Java hint is still shown
         assertEquals(listOf("daysToAdd"), hints)
