@@ -3,11 +3,11 @@ package data;
 import java.util.List;
 
 <fold text='@NoArgsConstructor @Getter p' expand='false'>p</fold>ublic class FieldShiftSetters {
-    <fold text='@Setter @Setter p' expand='false'>p</fold>rivate String username;
-    <fold text='@Setter @With p' expand='false'>p</fold>rivate boolean active;
-    <fold text='@Setter @With p' expand='false'>p</fold>rivate String userIdentifier;
-    <fold text='@Setter p' expand='false'>p</fold>rivate FieldShiftSetters child;
-    <fold text='@Setter p' expand='false'>p</fold>rivate List<String> list;<fold text='' expand='false'>
+   <fold text=' @Setter @Setter ' expand='false'> </fold>private String username;
+   <fold text=' @Setter @With ' expand='false'> </fold>private boolean active;
+   <fold text=' @Setter @With ' expand='false'> </fold>private String userIdentifier;
+   <fold text=' @Setter ' expand='false'> </fold>private FieldShiftSetters child;
+   <fold text=' @Setter ' expand='false'> </fold>private List<String> list;<fold text='' expand='false'>
 
     </fold><fold text='' expand='false'>public FieldShiftSetters() <fold text='{}' expand='true'>{
     }</fold></fold><fold text='' expand='false'>
@@ -132,7 +132,7 @@ import java.util.List;
         </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>this.child<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
     </fold>}</fold></fold>
 
-    <fold text='@NoArgsConstructor @Getter @Setter p' expand='false'>p</fold>ublic static class UserData2 <fold text='{...}' expand='true'>{
+   <fold text=' @NoArgsConstructor @Getter @Setter ' expand='false'> </fold>public static class UserData2 <fold text='{...}' expand='true'>{
         private String username;
         private boolean active;
         private String userIdentifier;<fold text='' expand='false'>

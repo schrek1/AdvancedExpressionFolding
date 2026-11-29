@@ -9,7 +9,7 @@ public class LombokSneakyThrowsTestData {
 
     private String json = "{}";
 
-    <fold text='@SneakyThrows v' expand='true'>v</fold>oid save(Path file) <fold text='{...}' expand='true'>{
+   <fold text=' @SneakyThrows ' expand='true'> </fold>void save(Path file) <fold text='{...}' expand='true'>{
         <fold text='' expand='true'>try </fold><fold text='' expand='true'><fold text='{...}' expand='true'>{</fold><fold text='' expand='true'>
             </fold>Files.writeString(file, json);<fold text='' expand='true'>
         </fold><fold text='' expand='true'>}</fold></fold><fold text='' expand='true'> catch <fold text='' expand='false'>(</fold>IOException e<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
@@ -17,7 +17,7 @@ public class LombokSneakyThrowsTestData {
         }</fold></fold>
     }</fold>
 
-    <fold text='@SneakyThrows p' expand='true'>p</fold>ublic String load(Path file) <fold text='{...}' expand='true'>{
+   <fold text=' @SneakyThrows ' expand='true'> </fold>public String load(Path file) <fold text='{...}' expand='true'>{
         <fold text='' expand='true'>try </fold><fold text='' expand='true'><fold text='{...}' expand='true'>{</fold><fold text='' expand='true'>
             </fold><fold text='val' expand='false'>String</fold> content = Files.readString(file);
         <fold text='' expand='true'>    </fold>if <fold text='' expand='false'>(</fold>content.<fold text='b' expand='false'>isB</fold>lank<fold text='' expand='false'>()</fold><fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
@@ -29,7 +29,7 @@ public class LombokSneakyThrowsTestData {
         }</fold></fold>
     }</fold>
 
-    <fold text='@SneakyThrows p' expand='true'>p</fold>ublic void copy(Path from, Path to) <fold text='{...}' expand='true'>{
+   <fold text=' @SneakyThrows ' expand='true'> </fold>public void copy(Path from, Path to) <fold text='{...}' expand='true'>{
         <fold text='' expand='true'>try </fold><fold text='' expand='true'><fold text='{...}' expand='true'>{</fold><fold text='' expand='true'>
             </fold>Files.copy(from, to);<fold text='' expand='true'>
         </fold><fold text='' expand='true'>}</fold></fold><fold text='' expand='true'> catch <fold text='' expand='false'>(</fold>IOException | SecurityException e<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
@@ -37,7 +37,7 @@ public class LombokSneakyThrowsTestData {
         }</fold></fold>
     }</fold>
 
-    <fold text='@SneakyThrows(UncheckedIOException) p' expand='true'>p</fold>ublic void delete(Path file) <fold text='{...}' expand='true'>{
+   <fold text=' @SneakyThrows(UncheckedIOException) ' expand='true'> </fold>public void delete(Path file) <fold text='{...}' expand='true'>{
         <fold text='' expand='true'>try </fold><fold text='' expand='true'><fold text='{...}' expand='true'>{</fold><fold text='' expand='true'>
             </fold>Files.delete(file);<fold text='' expand='true'>
         </fold><fold text='' expand='true'>}</fold></fold><fold text='' expand='true'> catch <fold text='' expand='false'>(</fold>IOException e<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{

@@ -77,7 +77,7 @@ public class RequireNonNullElseElvisTestData {
         </fold>}</fold>
     }</fold>
 
-    <fold text='@Getter s' expand='false'>s</fold>tatic class Order <fold text='{...}' expand='true'>{
+   <fold text=' @Getter ' expand='false'> </fold>static class Order <fold text='{...}' expand='true'>{
         private Theme theme;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>Theme getTheme()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
@@ -85,7 +85,7 @@ public class RequireNonNullElseElvisTestData {
         </fold>}</fold></fold>
     }</fold>
 
-    <fold text='@Getter s' expand='false'>s</fold>tatic class Patch <fold text='{...}' expand='true'>{
+   <fold text=' @Getter ' expand='false'> </fold>static class Patch <fold text='{...}' expand='true'>{
         private Maybe<List<String>> tags;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>Maybe<List<String>> getTags()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>

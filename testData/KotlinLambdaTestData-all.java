@@ -14,7 +14,7 @@ import java.util.function.Supplier;</fold>
 public class KotlinLambdaTestData {
     enum Direction <fold text='{...}' expand='true'>{ IN, OUT }</fold>
 
-    <fold text='@LightValue s' expand='false'>s</fold>tatic class Item <fold text='{...}' expand='true'>{
+   <fold text=' @LightValue ' expand='false'> </fold>static class Item <fold text='{...}' expand='true'>{
         private final Direction direction;
         private final int price;
         private final List<Item> parts;<fold text='' expand='false'>

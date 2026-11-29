@@ -58,7 +58,7 @@ public class MapEntryDestructuringTestData {
     void audit(Map.Entry<String, Integer> entry) <fold text='{}' expand='true'>{
     }</fold>
 
-    <fold text='@Getter s' expand='false'>s</fold>tatic class Warehouse <fold text='{...}' expand='true'>{
+   <fold text=' @Getter ' expand='false'> </fold>static class Warehouse <fold text='{...}' expand='true'>{
         Map<String, Integer> stock;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public Map<String, Integer> getStock()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>

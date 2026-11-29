@@ -74,7 +74,7 @@ public class ListOfLiteralTestData {
         );
     }</fold>
 
-    <fold text='@Setter s' expand='false'>s</fold>tatic class PriceBook <fold text='{...}' expand='true'>{
+   <fold text=' @Setter ' expand='false'> </fold>static class PriceBook <fold text='{...}' expand='true'>{
         private List<String> asks;
         private List<String> bids;<fold text='' expand='false'>
 

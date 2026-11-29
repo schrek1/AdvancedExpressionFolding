@@ -44,8 +44,8 @@ public class SetterNamedArgumentsTestData {
         <fold text='' expand='false'>System.out.</fold>println(empty);
     }</fold>
 
-    <fold text='@NoArgsConstructor(default) @Getter @Setter s' expand='false'>s</fold>tatic class Person <fold text='{...}' expand='true'>{
-        <fold text='@Constructor(default) p' expand='false'>p</fold>rivate String name;
+   <fold text=' @NoArgsConstructor(default) @Getter @Setter ' expand='false'> </fold>static class Person <fold text='{...}' expand='true'>{
+       <fold text=' @Constructor(default) ' expand='false'> </fold>private String name;
         private int age;
         private boolean active;<fold text='' expand='false'>
 

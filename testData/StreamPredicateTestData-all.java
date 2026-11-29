@@ -40,7 +40,7 @@ public class StreamPredicateTestData {
         </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>false<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
     </fold>}</fold>
 
-    <fold text='@Getter s' expand='false'>s</fold>tatic class User <fold text='{...}' expand='true'>{
+   <fold text=' @Getter ' expand='false'> </fold>static class User <fold text='{...}' expand='true'>{
         boolean admin;
         String name;<fold text='' expand='false'>
 
@@ -53,7 +53,7 @@ public class StreamPredicateTestData {
         </fold>}</fold></fold>
     }</fold>
 
-    <fold text='@Getter s' expand='false'>s</fold>tatic class Order <fold text='{...}' expand='true'>{
+   <fold text=' @Getter ' expand='false'> </fold>static class Order <fold text='{...}' expand='true'>{
         boolean paid;
         User owner;<fold text='' expand='false'>
 

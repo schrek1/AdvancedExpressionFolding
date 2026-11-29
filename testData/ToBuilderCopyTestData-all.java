@@ -46,7 +46,7 @@ public class ToBuilderCopyTestData {
         <fold text='val' expand='false'>Order</fold> tracked = order.toBuilder().setTracking("T-1").build();
     }</fold>
 
-    <fold text='@HasBuilder @LightValue s' expand='false'>s</fold>tatic class Person <fold text='{...}' expand='true'>{
+   <fold text=' @HasBuilder @LightValue ' expand='false'> </fold>static class Person <fold text='{...}' expand='true'>{
         private final String name;
         private final int age;<fold text='' expand='false'>
 
@@ -104,7 +104,7 @@ public class ToBuilderCopyTestData {
         NEW, SHIPPED, CANCELLED
     }</fold>
 
-    <fold text='@HasBuilder @RequiredArgsConstructor(default) s' expand='false'>s</fold>tatic class Order <fold text='{...}' expand='true'>{
+   <fold text=' @HasBuilder @RequiredArgsConstructor(default) ' expand='false'> </fold>static class Order <fold text='{...}' expand='true'>{
         private final Status status;
         private final String note;<fold text='' expand='false'>
 

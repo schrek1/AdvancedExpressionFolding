@@ -51,10 +51,10 @@ public class SetterApplyBlockTestData {
         noArguments.setR</fold>etries<fold text=' = ' expand='false'>(</fold>4);
     }</fold>
 
-    <fold text='@NoArgsConstructor(default) @Getter s' expand='false'>s</fold>tatic class Client <fold text='{...}' expand='true'>{
-        <fold text='@Constructor(default) p' expand='false'>p</fold>rivate String name;
-        <fold text='@Setter p' expand='false'>p</fold>rivate int timeout;
-        <fold text='@Setter p' expand='false'>p</fold>rivate int retries;<fold text='' expand='false'>
+   <fold text=' @NoArgsConstructor(default) @Getter ' expand='false'> </fold>static class Client <fold text='{...}' expand='true'>{
+       <fold text=' @Constructor(default) ' expand='false'> </fold>private String name;
+       <fold text=' @Setter ' expand='false'> </fold>private int timeout;
+       <fold text=' @Setter ' expand='false'> </fold>private int retries;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>Client() <fold text='{}' expand='true'>{
         }</fold></fold><fold text='' expand='false'>

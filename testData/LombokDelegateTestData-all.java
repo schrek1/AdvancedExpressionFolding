@@ -8,7 +8,7 @@ import java.util.Map;</fold>
 public class LombokDelegateTestData {
 
     public static class Cart <fold text='{...}' expand='true'>{
-        <fold text='@Delegate p' expand='false'>p</fold>rivate final List<String> items = <fold text='[]' expand='false'>new ArrayList<>()</fold>;<fold text='' expand='false'>
+       <fold text=' @Delegate ' expand='false'> </fold>private final List<String> items = <fold text='[]' expand='false'>new ArrayList<>()</fold>;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public int size()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
             </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>items.size()<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
@@ -28,8 +28,8 @@ public class LombokDelegateTestData {
     }</fold>
 
     public static class Shop <fold text='{...}' expand='true'>{
-        <fold text='@Delegate p' expand='false'>p</fold>rivate final Map<String, Integer> stock = <fold text='[:]' expand='false'>new HashMap<>()</fold>;
-        <fold text='@Getter @Delegate p' expand='false'>p</fold>rivate final List<String> orders = <fold text='[]' expand='false'>new ArrayList<>()</fold>;<fold text='' expand='false'>
+       <fold text=' @Delegate ' expand='false'> </fold>private final Map<String, Integer> stock = <fold text='[:]' expand='false'>new HashMap<>()</fold>;
+       <fold text=' @Getter @Delegate ' expand='false'> </fold>private final List<String> orders = <fold text='[]' expand='false'>new ArrayList<>()</fold>;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public Integer put(String product, Integer quantity)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
             </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>stock<fold text='[' expand='false'>.put(</fold>product<fold text='] = ' expand='false'>, </fold>quantity<fold text='' expand='false'>)</fold><fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>

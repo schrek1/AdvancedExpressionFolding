@@ -61,10 +61,10 @@ public class ScopeLetTestData {
     </fold>}</fold>
 
     static class Contact <fold text='{...}' expand='true'>{
-        <fold text='@Setter p' expand='false'>p</fold>rivate String email;
-        <fold text='@Setter p' expand='false'>p</fold>rivate String backupEmail;
-        <fold text='@Setter p' expand='false'>p</fold>rivate String phone;
-        <fold text='@Getter p' expand='false'>p</fold>rivate String nickname;<fold text='' expand='false'>
+       <fold text=' @Setter ' expand='false'> </fold>private String email;
+       <fold text=' @Setter ' expand='false'> </fold>private String backupEmail;
+       <fold text=' @Setter ' expand='false'> </fold>private String phone;
+       <fold text=' @Getter ' expand='false'> </fold>private String nickname;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public void setEmail(String email)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
             </fold></fold>this.email = <fold text='<<' expand='false'>email</fold><fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>

@@ -2,7 +2,7 @@ package data;
 
 public class DynamicTestData {
 
-    <fold text='@Getter s' expand='false'>s</fold>tatic class Data <fold text='{...}' expand='true'>{
+   <fold text=' @Getter ' expand='false'> </fold>static class Data <fold text='{...}' expand='true'>{
         String data;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public String getData()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>

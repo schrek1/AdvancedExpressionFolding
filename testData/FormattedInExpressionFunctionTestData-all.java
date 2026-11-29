@@ -1,7 +1,7 @@
 package data;
 
 public class FormattedInExpressionFunctionTestData {
-    <fold text='@Getter s' expand='false'>s</fold>tatic class Device <fold text='{...}' expand='true'>{
+   <fold text=' @Getter ' expand='false'> </fold>static class Device <fold text='{...}' expand='true'>{
         private String name;
         private String platform;<fold text='' expand='false'>
 
