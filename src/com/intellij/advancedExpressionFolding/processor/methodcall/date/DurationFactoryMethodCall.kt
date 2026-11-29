@@ -11,12 +11,13 @@ import com.intellij.psi.PsiExpression
 import com.intellij.psi.PsiLiteralExpression
 import com.intellij.psi.PsiMethodCallExpression
 
+/// Shows `Duration.ofMinutes(15)` as `15.minutes` and `Period.ofMonths(1)` as `1.months`.
 class DurationFactoryMethodCall : AbstractMethodCall() {
     override fun canExecute() = durationLiteralCollapse
 
     override val methodNames by lazy { UNITS.keys.toList() }
 
-    override val classNames by lazy { listOf("java.time.Duration") }
+    override val classNames by lazy { listOf("java.time.Duration", "java.time.Period") }
 
     override fun onSingleArgument(
         element: PsiMethodCallExpression,
@@ -44,6 +45,9 @@ class DurationFactoryMethodCall : AbstractMethodCall() {
             "ofMinutes" to DurationLiteral.MINUTES,
             "ofHours" to DurationLiteral.HOURS,
             "ofDays" to DurationLiteral.DAYS,
+            "ofWeeks" to DurationLiteral.WEEKS,
+            "ofMonths" to DurationLiteral.MONTHS,
+            "ofYears" to DurationLiteral.YEARS,
         )
     }
 }

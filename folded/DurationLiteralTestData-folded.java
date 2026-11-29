@@ -1,6 +1,8 @@
 package data;
 
 import java.time.Duration;
+import java.time.LocalDate;
+import java.time.Period;
 import java.util.concurrent.TimeUnit;
 
 import static java.util.concurrent.TimeUnit.SECONDS;
@@ -19,6 +21,21 @@ public class DurationLiteralTestData {
         sleep(100.nanoseconds);
         sleep(1.minutes);
         sleep(2.seconds);
+    }
+
+    public void periods(LocalDate invoiceDate) {
+        Period grace = 3.days;
+        Period sprint = 2.weeks;
+        Period term = 1.months;
+        Period contract = 2.years;
+        LocalDate due = invoiceDate.plus(1.months);
+        LocalDate earlier = invoiceDate.minus(2.weeks);
+    }
+
+    public void periodsStayUnfolded(int days) {
+        Period variable = Period.ofDays(days);
+        Period mixed = Period.of(1, 2, 3);
+        Period negative = Period.ofMonths(-1);
     }
 
     public void staysUnfolded(OrderClient client, long seconds, TimeUnit unit) throws InterruptedException {

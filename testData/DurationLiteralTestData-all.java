@@ -1,6 +1,8 @@
 package data;
 
 import <fold text='...' expand='false'>java.time.Duration;
+import java.time.LocalDate;
+import java.time.Period;
 import java.util.concurrent.TimeUnit;
 
 import static java.util.concurrent.TimeUnit.SECONDS;</fold>
@@ -19,6 +21,21 @@ public class DurationLiteralTestData {
         <fold text='' expand='false'>TimeUnit.NANOSECONDS.</fold>sleep(100<fold text='.nanoseconds)' expand='false'>)</fold>;
         <fold text='' expand='false'>TimeUnit.MINUTES.</fold>sleep(1<fold text='.minutes)' expand='false'>)</fold>;
         <fold text='' expand='false'>SECONDS.</fold>sleep(2<fold text='.seconds)' expand='false'>)</fold>;
+    }</fold>
+
+    public void periods(LocalDate invoiceDate) <fold text='{...}' expand='true'>{
+        <fold text='val' expand='false'>Period</fold> grace = <fold text='' expand='false'>Period.ofDays(</fold>3<fold text='.days' expand='false'>)</fold>;
+        <fold text='val' expand='false'>Period</fold> sprint = <fold text='' expand='false'>Period.ofWeeks(</fold>2<fold text='.weeks' expand='false'>)</fold>;
+        <fold text='val' expand='false'>Period</fold> term = <fold text='' expand='false'>Period.ofMonths(</fold>1<fold text='.months' expand='false'>)</fold>;
+        <fold text='val' expand='false'>Period</fold> contract = <fold text='' expand='false'>Period.ofYears(</fold>2<fold text='.years' expand='false'>)</fold>;
+        <fold text='val' expand='false'>LocalDate</fold> due = invoiceDate<fold text=' + ' expand='false'>.plus(</fold><fold text='' expand='false'>Period.ofMonths(</fold>1<fold text='.months' expand='false'>)</fold><fold text='' expand='false'>)</fold>;
+        <fold text='val' expand='false'>LocalDate</fold> earlier = invoiceDate<fold text=' - ' expand='false'>.minus(</fold><fold text='' expand='false'>Period.ofWeeks(</fold>2<fold text='.weeks' expand='false'>)</fold><fold text='' expand='false'>)</fold>;
+    }</fold>
+
+    public void periodsStayUnfolded(int days) <fold text='{...}' expand='true'>{
+        <fold text='val' expand='false'>Period</fold> variable = Period.ofDays(days);
+        <fold text='val' expand='false'>Period</fold> mixed = Period.of(1, 2, 3);
+        <fold text='val' expand='false'>Period</fold> negative = Period.ofMonths(-1);
     }</fold>
 
     public void staysUnfolded(OrderClient client, long seconds, TimeUnit unit) throws InterruptedException <fold text='{...}' expand='true'>{

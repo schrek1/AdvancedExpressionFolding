@@ -50,13 +50,13 @@ public class TemporalArithmeticTestData {
         Duration e = timeout + grace;
         Duration f = timeout + 5.minutes;
         Period g = contract + 6.months;
-        Period h = contract - Period.ofDays(2);
+        Period h = contract - 2.days;
     }
 
     public void chains(LocalDate invoiceDate, Duration timeout) {
         LocalDate a = invoiceDate + 1.months - 1.days + 2.weeks;
         LocalDate b = invoiceDate + 1.months - 1.days;
-        LocalDate c = invoiceDate + Period.ofDays(7) + 1.days;
+        LocalDate c = invoiceDate + 7.days + 1.days;
         Instant d = Instant.now() + timeout + 1.seconds;
     }
 
