@@ -23,6 +23,15 @@ public class SetterApplyBlockTestData {
         renamed.setRetries(2);
     }
 
+    public void readsOwnProperty(String baseUrl) {
+        var counted = new Client(baseUrl);
+        counted.setRetries(counted.getRetries() + 1);
+
+        var ended = new Client(baseUrl);
+        ended.setRetries(ended.hashCode());
+        ended.setTimeout(5);
+    }
+
     public void notFolded(String baseUrl, Client source) {
         var commented = new Client(baseUrl);
         // a comment keeps the setters as they are

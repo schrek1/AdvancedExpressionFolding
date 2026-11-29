@@ -168,7 +168,8 @@ object MethodCallExpressionExt :
                 TextRange.create(identifier.textRange.startOffset, element.textRange.endOffset),
                 identifier.text,
                 expression,
-                guessPropertyName(identifier.text)
+                guessPropertyName(identifier.text),
+                SetterNamedArgumentsExt.implicitReceiver(element, document)
             )
         }
         if (experimental && qualifier != null && isNamelessGetter(identifier.text, element, resolvedMethod)) {

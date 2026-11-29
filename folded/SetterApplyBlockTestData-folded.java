@@ -11,16 +11,25 @@ public class SetterApplyBlockTestData {
         retries = 5
 
         val copy = Client(source.name).apply {
-        timeout = source.timeout + 1
+        this.timeout = source.timeout + 1
         System.out.println(copy);
 
         val partial = Client(baseUrl).apply {
         retries = 1
-        partial.timeout = partial.timeout + 1;
+        this.timeout = this.timeout + 1
 
         val renamed = Client(baseUrl).apply {
         retries = 1
         retries = 2
+    }
+
+    public void readsOwnProperty(String baseUrl) {
+        val counted = Client(baseUrl).apply {
+        retries = retries + 1
+
+        val ended = new Client(baseUrl);
+        ended.retries = ended.hashCode();
+        ended.timeout = 5;
     }
 
     public void notFolded(String baseUrl, Client source) {

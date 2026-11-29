@@ -15,6 +15,7 @@ import com.intellij.openapi.editor.Document
 import com.intellij.openapi.editor.HighlighterColors
 import com.intellij.openapi.editor.FoldingGroup
 import com.intellij.openapi.util.TextRange
+import com.intellij.psi.JavaPsiFacade
 import com.intellij.psi.JavaTokenType
 import com.intellij.psi.PsiDeclarationStatement
 import com.intellij.psi.PsiJavaToken
@@ -23,6 +24,7 @@ import com.intellij.psi.PsiExpressionStatement
 import com.intellij.psi.PsiLocalVariable
 import com.intellij.psi.PsiMethodCallExpression
 import com.intellij.psi.PsiNewExpression
+import com.intellij.psi.PsiParameter
 import com.intellij.psi.PsiReferenceExpression
 import com.intellij.psi.PsiStatement
 import com.intellij.psi.PsiWhiteSpace
@@ -105,8 +107,10 @@ object SetterNamedArgumentsExt : IExpressionCollapseState by State()() {
             val sameNamedValue = (value as? PsiReferenceExpression)?.let {
                 it.qualifierExpression == null && it.referenceName == propertyName
             } == true
+            // a bare name inside `apply` would resolve to a visible local or parameter first
+            val needsThis = sameNamedValue || shadowsProperty(propertyName, setter)
             folds += TextRange(setter.parent.textRange.startOffset, hiddenEnd) to
-                (if (sameNamedValue) "this.$shownName" else shownName)
+                (if (needsThis) "this.$shownName" else shownName)
             folds += TextRange(nameRange.endOffset, value.textRange.startOffset) to " = "
             val nextOnSameLine = setters.getOrNull(index + 1)?.let {
                 document.getLineNumber(it.textRange.startOffset) == document.getLineNumber(setter.textRange.startOffset)
@@ -115,6 +119,43 @@ object SetterNamedArgumentsExt : IExpressionCollapseState by State()() {
                 (if (nextOnSameLine) ";" else "")
         }
         return NewObjectNamedArguments(declaration, folds, multiLine = true, closeLine = APPLY_CLOSE_LINE)
+    }
+
+    private fun shadowsProperty(propertyName: String, context: PsiElement): Boolean =
+        JavaPsiFacade.getInstance(context.project).resolveHelper
+            .resolveAccessibleReferencedVariable(propertyName, context)
+            .let { it is PsiLocalVariable || it is PsiParameter }
+
+    /** Where a getter call on the apply variable starts once its qualifier is hidden, and what the name gets in front. */
+    class ImplicitReceiver(val startOffset: Int, val prefix: String)
+
+    private val computingRun = ThreadLocal.withInitial { false }
+
+    /**
+     * For `partial.getTimeout()` inside a setter of the apply block of `partial`: in `apply` the receiver is implicit,
+     * so the qualifier folds away together with the accessor prefix.
+     */
+    fun implicitReceiver(call: PsiMethodCallExpression, document: Document): ImplicitReceiver? {
+        if (!setterApplyBlock) {
+            return null
+        }
+        val qualifier = call.methodExpression.qualifierExpression as? PsiReferenceExpression ?: return null
+        val variable = qualifier.resolve() as? PsiLocalVariable ?: return null
+        val statementCall = PsiTreeUtil.getParentOfType(call, PsiExpressionStatement::class.java)?.expression
+            as? PsiMethodCallExpression ?: return null
+        val isSetterOnVariable = (statementCall.methodExpression.qualifierExpression as? PsiReferenceExpression)
+            ?.isReferenceTo(variable) == true && Helper.isSetter(statementCall.methodExpression.referenceName ?: "")
+        // while the run itself is being measured the setter is taken as part of it, so the cached expression is final
+        if (!isSetterOnVariable || !computingRun.get() && setterRunOf(statementCall, document)?.contains(statementCall) != true) {
+            return null
+        }
+        val declaration = variable.parent as? PsiDeclarationStatement ?: return null
+        val isApply = (declaration.newObjectVariable()?.initializer as? PsiNewExpression)?.hasArguments() == true
+        if (!isApply) {
+            return null
+        }
+        val propertyName = guessPropertyName(call.methodExpression.referenceName ?: return null)
+        return ImplicitReceiver(qualifier.textRange.startOffset, if (shadowsProperty(propertyName, call)) "this." else "")
     }
 
     private val APPLY_CLOSE_LINE = VirtualLine(listOf("}" to HighlighterColors.TEXT))
@@ -234,11 +275,16 @@ object SetterNamedArgumentsExt : IExpressionCollapseState by State()() {
         // a property set twice would be a duplicate named argument, so its second setter ends the run; in an apply
         // block the repeat is plain code and stays in
         val isApply = (variable.initializer as? PsiNewExpression)?.hasArguments() == true
-        return generateSequence(declaration.nextStatement()) { it.nextStatement() }
-            .map { it.setterCallOn(variable, document) }
-            .takeWhile { it != null && (isApply || propertyNames.add(it.methodExpression.referenceName!!)) }
-            .filterNotNull()
-            .toList()
+        computingRun.set(true)
+        try {
+            return generateSequence(declaration.nextStatement()) { it.nextStatement() }
+                .map { it.setterCallOn(variable, document, isApply) }
+                .takeWhile { it != null && (isApply || propertyNames.add(it.methodExpression.referenceName!!)) }
+                .filterNotNull()
+                .toList()
+        } finally {
+            computingRun.set(false)
+        }
     }
 
     private fun PsiDeclarationStatement.newObjectVariable(): PsiLocalVariable? {
@@ -250,7 +296,11 @@ object SetterNamedArgumentsExt : IExpressionCollapseState by State()() {
 
     private fun PsiNewExpression.hasArguments() = argumentList?.isEmpty == false
 
-    private fun PsiStatement.setterCallOn(variable: PsiLocalVariable, document: Document): PsiMethodCallExpression? {
+    private fun PsiStatement.setterCallOn(
+        variable: PsiLocalVariable,
+        document: Document,
+        isApply: Boolean
+    ): PsiMethodCallExpression? {
         val call = (this as? PsiExpressionStatement)?.expression as? PsiMethodCallExpression ?: return null
         val qualifier = call.methodExpression.qualifierExpression as? PsiReferenceExpression ?: return null
         val value = call.argumentList.expressions.singleOrNull() ?: return null
@@ -258,10 +308,19 @@ object SetterNamedArgumentsExt : IExpressionCollapseState by State()() {
             qualifier.qualifierExpression == null &&
             qualifier.isReferenceTo(variable) &&
             call.resolveMethod()?.parameterList?.parametersCount == 1 &&
-            PsiTreeUtil.processElements(value) { !(it is PsiReferenceExpression && it.isReferenceTo(variable)) } &&
+            PsiTreeUtil.processElements(value) {
+                !(it is PsiReferenceExpression && it.isReferenceTo(variable)) || isApply && it.isGetterReceiver()
+            } &&
             // shortcut: a concatenation folded into "…$x" also folds the call's parentheses, so it ends the run
             !BuildExpressionExt.getAnyExpression(value, document).isOverflow()
         return call.takeIf { isSetter }
+    }
+
+    // inside `apply` a read of the receiver through a getter turns into the implicit `this`
+    private fun PsiElement.isGetterReceiver(): Boolean {
+        val call = parent?.parent as? PsiMethodCallExpression ?: return false
+        return getSetExpressionsCollapse && (parent as? PsiReferenceExpression)?.qualifierExpression == this &&
+            call.argumentList.isEmpty && Helper.isGetter(call.methodExpression.referenceName ?: return false)
     }
 
     private fun PsiStatement.nextStatement(): PsiStatement? {

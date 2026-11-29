@@ -11,16 +11,25 @@ public class SetterApplyBlockTestData {
         <fold text='r' expand='false'>single.setR</fold>etries<fold text=' = ' expand='false'>(</fold>5<fold text='' expand='false'>);</fold>
 
         <fold text='val' expand='false'>var</fold> copy = <fold text='' expand='false'>new </fold>Client(source.<fold text='n' expand='false'>getN</fold>ame<fold text='' expand='false'>()</fold>)<fold text='.apply {' expand='false'>;</fold>
-        <fold text='t' expand='false'>copy.setT</fold>imeout<fold text=' = ' expand='false'>(</fold>source.<fold text='t' expand='false'>getT</fold>imeout<fold text='' expand='false'>()</fold> + 1<fold text='' expand='false'>);</fold>
+        <fold text='this.t' expand='false'>copy.setT</fold>imeout<fold text=' = ' expand='false'>(</fold>source.<fold text='t' expand='false'>getT</fold>imeout<fold text='' expand='false'>()</fold> + 1<fold text='' expand='false'>);</fold>
         System.out.println(copy);
 
         <fold text='val' expand='false'>var</fold> partial = <fold text='' expand='false'>new </fold>Client(baseUrl)<fold text='.apply {' expand='false'>;</fold>
         <fold text='r' expand='false'>partial.setR</fold>etries<fold text=' = ' expand='false'>(</fold>1<fold text='' expand='false'>);</fold>
-        partial.<fold text='t' expand='false'>setT</fold>imeout<fold text=' = ' expand='false'>(</fold>partial.<fold text='t' expand='false'>getT</fold>imeout<fold text='' expand='false'>()</fold> + 1<fold text='' expand='false'>)</fold>;
+        <fold text='this.t' expand='false'>partial.setT</fold>imeout<fold text=' = ' expand='false'>(</fold><fold text='this.t' expand='false'>partial.getT</fold>imeout<fold text='' expand='false'>()</fold> + 1<fold text='' expand='false'>);</fold>
 
         <fold text='val' expand='false'>var</fold> renamed = <fold text='' expand='false'>new </fold>Client(baseUrl)<fold text='.apply {' expand='false'>;</fold>
         <fold text='r' expand='false'>renamed.setR</fold>etries<fold text=' = ' expand='false'>(</fold>1<fold text='' expand='false'>);</fold>
         <fold text='r' expand='false'>renamed.setR</fold>etries<fold text=' = ' expand='false'>(</fold>2<fold text='' expand='false'>);</fold>
+    }</fold>
+
+    public void readsOwnProperty(String baseUrl) <fold text='{...}' expand='true'>{
+        <fold text='val' expand='false'>var</fold> counted = <fold text='' expand='false'>new </fold>Client(baseUrl)<fold text='.apply {' expand='false'>;</fold>
+        <fold text='r' expand='false'>counted.setR</fold>etries<fold text=' = ' expand='false'>(</fold><fold text='r' expand='false'>counted.getR</fold>etries<fold text='' expand='false'>()</fold> + 1<fold text='' expand='false'>);</fold>
+
+        <fold text='val' expand='false'>var</fold> ended = new Client(baseUrl);
+        ended.<fold text='r' expand='false'>setR</fold>etries<fold text=' = ' expand='false'>(</fold>ended.hashCode()<fold text='' expand='false'>)</fold>;
+        ended.<fold text='t' expand='false'>setT</fold>imeout<fold text=' = ' expand='false'>(</fold>5<fold text='' expand='false'>)</fold>;
     }</fold>
 
     public void notFolded(String baseUrl, Client source) <fold text='{...}' expand='true'>{
