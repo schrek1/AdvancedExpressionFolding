@@ -50,7 +50,7 @@ public class TemporalArithmeticTestData {
         Duration e = timeout<fold text=' + ' expand='false'>.plus(</fold>grace<fold text='' expand='false'>)</fold>;
         Duration f = timeout<fold text=' + ' expand='false'>.plusMinutes(</fold>5<fold text='.minutes' expand='false'>)</fold>;
         Period g = contract<fold text=' + ' expand='false'>.plusMonths(</fold>6<fold text='.months' expand='false'>)</fold>;
-        Period h = contract<fold text=' - ' expand='false'>.minus(</fold>Period.ofDays(2)<fold text='' expand='false'>)</fold>;
+        Period h = contract<fold text=' - ' expand='false'>.minus(</fold><fold text='' expand='false'>Period.ofDays(</fold>2<fold text='.days' expand='false'>)</fold><fold text='' expand='false'>)</fold>;
     }</fold>
 
     public void chains(LocalDate invoiceDate, Duration timeout) <fold text='{...}' expand='true'>{
@@ -58,7 +58,7 @@ public class TemporalArithmeticTestData {
         LocalDate b = invoiceDate<fold text=' + ' expand='false'>
             .plusMonths(</fold>1<fold text='.months' expand='false'>)</fold><fold text=' - ' expand='false'>
             .minusDays(</fold>1<fold text='.days' expand='false'>)</fold>;
-        LocalDate c = invoiceDate<fold text=' + ' expand='false'>.plus(</fold>Period.ofDays(7)<fold text='' expand='false'>)</fold><fold text=' + ' expand='false'>.plusDays(</fold>1<fold text='.days' expand='false'>)</fold>;
+        LocalDate c = invoiceDate<fold text=' + ' expand='false'>.plus(</fold><fold text='' expand='false'>Period.ofDays(</fold>7<fold text='.days' expand='false'>)</fold><fold text='' expand='false'>)</fold><fold text=' + ' expand='false'>.plusDays(</fold>1<fold text='.days' expand='false'>)</fold>;
         Instant d = Instant.now()<fold text=' + ' expand='false'>.plus(</fold>timeout<fold text='' expand='false'>)</fold><fold text=' + ' expand='false'>.plusSeconds(</fold>1<fold text='.seconds' expand='false'>)</fold>;
     }</fold>
 
