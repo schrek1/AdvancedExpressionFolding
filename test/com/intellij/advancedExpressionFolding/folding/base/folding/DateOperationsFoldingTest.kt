@@ -24,6 +24,15 @@ interface DateOperationsFoldingTest : FoldingTestSection {
         foldingState()::timeParseLiteralCollapse,
         foldingState()::builderNamedArguments,
     )
+
+    @Test
+    fun temporalArithmeticTestData() = testCase.runFoldingTest(
+        foldingState()::temporalArithmeticCollapse,
+        foldingState()::durationLiteralCollapse,
+        foldingState()::comparingLocalDatesCollapse,
+        foldingState()::concatenationExpressionsCollapse,
+        foldingState()::castExpressionsCollapse,
+    )
 }
 
 @Disabled("Split from FoldingTest")

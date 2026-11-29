@@ -495,6 +495,10 @@ abstract class CheckboxesProvider {
             example(TimeParseLiteralTestData::class)
             link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#timeparseliteralcollapse")
         }
+        registerCheckbox(state::temporalArithmeticCollapse, "Date/time arithmetic as operators (e.g. issuedAt + 15.minutes)") {
+            example(TemporalArithmeticTestData::class)
+            link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#temporalarithmeticcollapse")
+        }
         // NEW OPTION
         registerCheckbox(state::memoryImprovement, "Memory improvements")
         registerCheckbox(state::experimental, "Experimental features") {

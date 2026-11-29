@@ -41,6 +41,9 @@
         <!-- Hides parameter name hints inside a folded `value ?: fallback` -->
         <codeInsight.parameterNameHintsSuppressor
                 implementation="com.intellij.advancedExpressionFolding.processor.methodcall.basic.RequireNonNullElseHintsSuppressor"/>
+        <!-- Hides parameter name hints inside a folded `date + 30.days` -->
+        <codeInsight.parameterNameHintsSuppressor
+                implementation="com.intellij.advancedExpressionFolding.processor.methodcall.date.TemporalArithmeticHintsSuppressor"/>
 
         <!-- Submits plugin errors to JetBrains Marketplace for diagnostics -->
         <errorHandler implementation="com.intellij.diagnostic.JetBrainsMarketplaceErrorReportSubmitter"/>
@@ -221,6 +224,7 @@
         <methodCallFolding implementation="com.intellij.advancedExpressionFolding.processor.methodcall.date.CreateDateFactoryMethodCall"/>
         <methodCallFolding implementation="com.intellij.advancedExpressionFolding.processor.methodcall.date.DurationFactoryMethodCall"/>
         <methodCallFolding implementation="com.intellij.advancedExpressionFolding.processor.methodcall.date.TimeParseMethodCall"/>
+        <methodCallFolding implementation="com.intellij.advancedExpressionFolding.processor.methodcall.date.TemporalArithmeticMethodCall"/>
         <methodCallFolding implementation="com.intellij.advancedExpressionFolding.processor.methodcall.date.TimeUnitSleepMethodCall"/>
 
         <!-- Nullable Method Calls -->
