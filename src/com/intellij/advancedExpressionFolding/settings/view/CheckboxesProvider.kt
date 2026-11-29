@@ -508,6 +508,11 @@ abstract class CheckboxesProvider {
             example(MapEntryLiteralsTestData::class)
             link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#mapentryliterals")
         }
+
+        registerCheckbox(state::kotlinElvisJump, "Null guard as x ?: return / throw / continue / break") {
+            example(NullCheckJumpTestData::class)
+            link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#kotlinelvisjump")
+        }
         // NEW OPTION
         registerCheckbox(state::memoryImprovement, "Memory improvements")
         registerCheckbox(state::experimental, "Experimental features") {
