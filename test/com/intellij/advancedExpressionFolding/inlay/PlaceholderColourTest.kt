@@ -5,6 +5,7 @@ import com.intellij.ide.highlighter.JavaHighlightingColors
 import com.intellij.openapi.editor.Editor
 import com.intellij.openapi.editor.FoldRegion
 import com.intellij.openapi.editor.colors.EditorColors
+import com.intellij.openapi.editor.colors.TextAttributesKey
 import com.intellij.openapi.editor.ex.FoldingModelEx
 import com.intellij.openapi.editor.ex.RangeHighlighterEx
 import com.intellij.openapi.editor.markup.TextAttributes
@@ -217,6 +218,82 @@ class PlaceholderColourTest : BaseTest() {
             changedColours.forEach { painted ->
                 assertTrue(painted.near(changedKeyword.rgb) > painted.near(schemeKeyword.rgb), "changed scheme colour missing: $painted")
             }
+        }
+    }
+
+    @Test
+    fun sync_wordFolds_highlighterGetsEachSchemeKeyAttributesBoldIncluded() {
+        runInEdtAndWait {
+            // GIVEN - a scheme with distinct attributes for the keyword, function, infix and parameter keys, and four collapsed word folds
+            assignState(state::foldedWordColours)
+            fixture.configureByText("Shop.java", listOf("aaaaaaaa", "bbbbbbbb", "cccccccc", "dddddddd").joinToString(separator = "\n"))
+            val editor = fixture.editor
+            val kotlinFunctionKey = TextAttributesKey.find("KOTLIN_EXTENSION_FUNCTION_CALL")
+            val infixKey = TextAttributesKey.find("CUSTOM_KOTLIN_INFIX_FUN")
+            val parameterKey = TextAttributesKey.find("KOTLIN_CLOSURE_DEFAULT_PARAMETER")
+            val expected = mapOf(
+                "in" to (JavaHighlightingColors.KEYWORD to TextAttributes(Color(0xcc, 0x78, 0x32), null, null, null, Font.BOLD)),
+                "let" to (kotlinFunctionKey to TextAttributes(Color(0x21, 0x9e, 0x5c), null, null, null, Font.PLAIN)),
+                "step" to (infixKey to TextAttributes(Color(0xff, 0xc6, 0x6d), null, null, null, Font.PLAIN)),
+                "it" to (parameterKey to TextAttributes(Color(0x9d, 0x4e, 0xdd), null, null, null, Font.ITALIC)),
+            )
+            expected.values.forEach { (key, attributes) -> editor.colorsScheme.setAttributes(key, attributes) }
+            val foldingModel = editor.foldingModel as FoldingModelEx
+            foldingModel.runBatchFoldingOperation {
+                expected.keys.forEachIndexed { line, word ->
+                    val start = editor.document.getLineStartOffset(line)
+                    foldingModel.createFoldRegion(start, start + 5, word, null, false)!!.isExpanded = false
+                }
+            }
+
+            // WHEN - the highlighters are synced and the editor is painted
+            VirtualLines.sync(editor)
+            val folds = foldingModel.allFoldRegions.sortedBy { it.startOffset }
+            val painted = folds.associate { fold -> fold.placeholderText to pixelCounts(editor, fold) }
+
+            // THEN - each placeholder's highlighter resolves the attributes of its key, bold or italic included, and the colour is painted
+            folds.forEach { fold ->
+                val (key, attributes) = expected.getValue(fold.placeholderText)
+                val highlighter = editor.markupModel.allHighlighters.filterIsInstance<RangeHighlighterEx>()
+                    .single { it.isVisibleIfFolded && it.startOffset == fold.startOffset }
+                assertEquals(key, highlighter.textAttributesKey, fold.placeholderText)
+                val resolved = highlighter.getTextAttributes(editor.colorsScheme)!!
+                assertEquals(attributes.foregroundColor, resolved.foregroundColor, fold.placeholderText)
+                assertEquals(attributes.fontType, resolved.fontType, fold.placeholderText)
+                assertTrue((painted.getValue(fold.placeholderText)[attributes.foregroundColor.rgb and 0xffffff] ?: 0) > 0, "not painted: ${fold.placeholderText}")
+            }
+        }
+    }
+
+    @Test
+    fun sync_inOperatorFold_placeholderInKeywordColourOnlyWhileTheOptionIsOn() {
+        runInEdtAndWait {
+            // GIVEN - a range check folded into `age in 18..65`, collapsed, with the word colours on
+            assignState(state::inOperator, state::foldedWordColours)
+            fixture.configureByText("Shop.java", "class Shop { boolean adult(int age) { return age >= 18 && age <= 65; } }")
+            val editor = fixture.editor
+            EditorTestUtil.buildInitialFoldingsInBackground(editor)
+            setExpanded(editor, false)
+            val inFold = editor.foldingModel.allFoldRegions.single { it.placeholderText == "in" }
+
+            // WHEN - the editor is painted
+            VirtualLines.sync(editor)
+            val keyword = editor.colorsScheme.getAttributes(JavaHighlightingColors.KEYWORD).foregroundColor.rgb
+            val foldedGrey = editor.colorsScheme.getAttributes(EditorColors.FOLDED_TEXT_ATTRIBUTES).foregroundColor.rgb
+            val withOption = pixelCounts(editor, inFold)
+
+            // THEN - `in` is keyword-coloured, not grey
+            assertTrue((withOption[keyword and 0xffffff] ?: 0) > 0, "in not keyword: $withOption")
+            assertEquals(null, withOption[foldedGrey and 0xffffff], "in still grey: $withOption")
+
+            // WHEN - the option is switched off and the folds are synced again
+            state.foldedWordColours = false
+            VirtualLines.sync(editor)
+            val withoutOption = pixelCounts(editor, inFold)
+
+            // THEN - the placeholder is the grey of folded text again
+            assertTrue((withoutOption[foldedGrey and 0xffffff] ?: 0) > 0, "in not grey: $withoutOption")
+            assertEquals(null, withoutOption[keyword and 0xffffff], "in still keyword: $withoutOption")
         }
     }
 
