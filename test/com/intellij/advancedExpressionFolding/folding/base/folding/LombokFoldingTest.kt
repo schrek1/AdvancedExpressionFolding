@@ -24,6 +24,12 @@ interface LombokFoldingTest : FoldingTestSection {
     fun lombokNonNullTestData() = testCase.runFoldingTest(foldingState()::lombokNonNull)
 
     @Test
+    fun constructorAssignmentNonNullTestData() = testCase.runFoldingTest(
+        foldingState()::lombokNonNull,
+        foldingState()::kotlinPreconditions,
+    )
+
+    @Test
     fun jakartaConstraintsTestData() = testCase.runFoldingTest(
         foldingState()::jakartaConstraints,
         foldingState()::lombokNonNull,

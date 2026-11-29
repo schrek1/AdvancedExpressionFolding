@@ -18,8 +18,15 @@ object LombokNonNullExt {
         else -> null
     }
 
+    /** The parameter checked inside a constructor's `this.field = Objects.requireNonNull(p)`. */
+    fun assignmentCheckedParameter(statement: PsiStatement): PsiParameter? {
+        val assignment = (statement as? PsiExpressionStatement)?.expression as? PsiAssignmentExpression ?: return null
+        val call = assignment.rExpression as? PsiMethodCallExpression ?: return null
+        return requireNonNullArgument(call)
+    }
+
     /** `Objects.requireNonNull(p)` or `Objects.requireNonNull(p, "message")`. */
-    private fun requireNonNullArgument(expression: PsiExpression): PsiParameter? {
+    fun requireNonNullArgument(expression: PsiExpression): PsiParameter? {
         val call = expression as? PsiMethodCallExpression ?: return null
         if (call.methodExpression.referenceName != "requireNonNull") {
             return null

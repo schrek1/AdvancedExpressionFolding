@@ -9,8 +9,8 @@ public class KotlinPreconditionsTestData {
     private final String name;
     private boolean connected;
 
-    public KotlinPreconditionsTestData(String name)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
-        </fold></fold>this.name = <fold text='requireNotNull' expand='false'>Objects.requireNonNull</fold>(name<fold text=') { ' expand='false'>, </fold>"name"<fold text=' }' expand='false'>)</fold><fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
+    public KotlinPreconditionsTestData<fold text='(@NonNull ' expand='true'>(</fold>String name)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
+        </fold></fold>this.name = <fold text='' expand='false'>Objects.requireNonNull(</fold>name<fold text='' expand='false'>, "name")</fold><fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
     </fold>}</fold>
 
     public void ship<fold text='(@NonNull ' expand='true'>(</fold>String order,<fold text=' @NonNull ' expand='true'> </fold>String customer, int quantity) <fold text='{...}' expand='true'>{

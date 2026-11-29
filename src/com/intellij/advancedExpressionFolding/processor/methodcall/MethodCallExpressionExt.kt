@@ -9,6 +9,7 @@ import com.intellij.advancedExpressionFolding.processor.argumentExpressions
 import com.intellij.advancedExpressionFolding.processor.argumentCount
 import com.intellij.advancedExpressionFolding.processor.controlflow.MapEntryDestructuringExt
 import com.intellij.advancedExpressionFolding.processor.core.BuildExpressionExt
+import com.intellij.advancedExpressionFolding.processor.declaration.LeadingParameterChecksExt
 import com.intellij.advancedExpressionFolding.processor.declaration.SetterNamedArgumentsExt
 import com.intellij.advancedExpressionFolding.processor.language.FieldShiftExt
 import com.intellij.advancedExpressionFolding.processor.language.kotlin.InOperatorExt
@@ -56,6 +57,8 @@ object MethodCallExpressionExt :
 
         InOperatorExt.createMembership(element)?.let { return it }
         StreamSpreadChainExt.createExpression(element, document)?.let { return it }
+
+        LeadingParameterChecksExt.hiddenAssignmentCall(element)?.let { return it }
 
         useMethodCallFactory(identifier, referenceExpression, document, qualifier, element)?.let { return it }
 

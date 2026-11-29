@@ -6,10 +6,12 @@ Shows the null checks a method starts with the way Lombok writes them: as `@NonN
 - `Objects.requireNonNull(p)` and `Objects.requireNonNull(p, "message")`, statically imported too.
 - `if (p == null) throw new NullPointerException(...)`, the check Lombok itself generates, with or without braces;
   `null == p` and `IllegalArgumentException` too.
+- In a constructor, `this.field = requireNonNull(p);`: the parameter shows `@NonNull` and the line reads
+  `this.field = p;` (`requireNonNull(` and `)` are hidden). The argument must be a bare parameter.
 
 Only the unbroken run of checks at the start of the body folds, one check per parameter of that method.
 Not folded: a check after other code, a check of a field or local variable, a `Supplier` message, a second
-check of the same parameter, an `if` with more statements or an `else`, and `this.x = requireNonNull(x)`.
+check of the same parameter, an `if` with more statements or an `else`, and an assignment check outside a constructor.
 
 #### Example: LombokNonNullTestData
 
