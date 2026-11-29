@@ -35,6 +35,8 @@ class ForEachIndexedStatement(
         if (compactControlFlowSyntaxCollapse && prefix == "(") {
             prefix = ""
         }
+        // split at the body's `{`: the editor drops a region that crosses the platform's own `{...}` fold
+        val braceOffset = statement.bodyBraceOffset()
         if (varSyntax) {
             descriptors += FoldingDescriptor(
                 element.node,
@@ -44,17 +46,29 @@ class ForEachIndexedStatement(
             )
             descriptors += FoldingDescriptor(
                 element.node,
-                TextRange.create(indexTextRange.endOffset, variableTextRange.startOffset - 1),
+                TextRange.create(indexTextRange.endOffset, braceOffset),
                 group,
                 ","
+            )
+            descriptors += FoldingDescriptor(
+                element.node,
+                TextRange.create(braceOffset, variableTextRange.startOffset - 1),
+                group,
+                ""
             )
         } else {
             descriptors += FoldingDescriptor(element.node, prefixRange, group, prefix + "(")
             descriptors += FoldingDescriptor(
                 element.node,
-                TextRange.create(indexTextRange.endOffset, declarationTextRange.startOffset),
+                TextRange.create(indexTextRange.endOffset, braceOffset),
                 group,
                 ", "
+            )
+            descriptors += FoldingDescriptor(
+                element.node,
+                TextRange.create(braceOffset, declarationTextRange.startOffset),
+                group,
+                ""
             )
         }
         val middlePlaceholder = if (compactControlFlowSyntaxCollapse) " : " else ") : "

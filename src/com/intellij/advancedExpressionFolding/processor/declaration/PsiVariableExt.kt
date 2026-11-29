@@ -4,11 +4,12 @@ import com.intellij.advancedExpressionFolding.expression.VariableDeclarationImpl
 import com.intellij.advancedExpressionFolding.processor.util.Helper
 import com.intellij.advancedExpressionFolding.settings.State
 import com.intellij.advancedExpressionFolding.settings.state.IExpressionCollapseState
-import com.intellij.advancedExpressionFolding.expression.controlflow.ForEachIndexedStatement
-import com.intellij.advancedExpressionFolding.expression.controlflow.ForEachStatement
 import com.intellij.advancedExpressionFolding.processor.controlflow.ForStatementExpressionExt
+import com.intellij.advancedExpressionFolding.expression.controlflow.ForEachIndexedStatement
 import com.intellij.openapi.editor.Document
 import com.intellij.openapi.util.TextRange
+import com.intellij.psi.PsiCodeBlock
+import com.intellij.psi.PsiDeclarationStatement
 import com.intellij.psi.PsiForStatement
 import com.intellij.psi.PsiForeachStatement
 import com.intellij.psi.PsiVariable
@@ -28,12 +29,16 @@ object PsiVariableExt : IExpressionCollapseState by State()() {
         )
     }
 
-    // The for-each conversion hides the whole `(int i = 0` header, so a var fold inside it would overlap.
+    // The for-each header hides the index declaration, and the indexed form also hides the first statement's type.
     private fun isHiddenByForEach(element: PsiVariable, document: Document): Boolean {
-        val forStatement = element.parent?.parent as? PsiForStatement ?: return false
-        if (forStatement.initialization != element.parent) return false
-        val converted = ForStatementExpressionExt.getForStatementExpression(forStatement, document)
-        return converted is ForEachStatement || converted is ForEachIndexedStatement
+        val declaration = element.parent as? PsiDeclarationStatement ?: return false
+        val owner = declaration.parent
+        if (owner is PsiForStatement) {
+            return owner.initialization == declaration && ForStatementExpressionExt.isConvertedToForEach(owner, document)
+        }
+        val forStatement = owner?.parent?.parent as? PsiForStatement ?: return false
+        return (owner as? PsiCodeBlock)?.statements?.firstOrNull() == declaration &&
+            ForStatementExpressionExt.getForStatementExpression(forStatement, document) is ForEachIndexedStatement
     }
 
     private fun shouldCollapseVariableDeclaration(

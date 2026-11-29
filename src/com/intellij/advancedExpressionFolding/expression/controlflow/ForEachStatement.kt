@@ -7,8 +7,12 @@ import com.intellij.lang.folding.FoldingDescriptor
 import com.intellij.openapi.editor.Document
 import com.intellij.openapi.editor.FoldingGroup
 import com.intellij.openapi.util.TextRange
+import com.intellij.psi.PsiBlockStatement
 import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiForStatement
+
+internal fun PsiForStatement.bodyBraceOffset(): Int =
+    (body as PsiBlockStatement).codeBlock.lBrace!!.textRange.startOffset
 
 class ForEachStatement(
     private val forStatement: PsiForStatement,
@@ -38,9 +42,17 @@ class ForEachStatement(
                 ""
             )
         }
+        // split at the body's `{`: the editor drops a region that crosses the platform's own `{...}` fold
+        val braceOffset = forStatement.bodyBraceOffset()
         descriptors += FoldingDescriptor(
             element.node,
-            TextRange.create(textRange.startOffset, declarationTextRange.startOffset),
+            TextRange.create(textRange.startOffset, braceOffset),
+            group,
+            ""
+        )
+        descriptors += FoldingDescriptor(
+            element.node,
+            TextRange.create(braceOffset, declarationTextRange.startOffset),
             group,
             ""
         )
