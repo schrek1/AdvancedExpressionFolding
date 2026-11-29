@@ -3,6 +3,7 @@ package com.intellij.advancedExpressionFolding.processor.declaration
 import com.intellij.advancedExpressionFolding.expression.Expression
 import com.intellij.advancedExpressionFolding.expression.semantic.HideExpression
 import com.intellij.advancedExpressionFolding.expression.semantic.WrapperExpression
+import com.intellij.advancedExpressionFolding.expression.semantic.kotlin.PreconditionExpression
 import com.intellij.advancedExpressionFolding.processor.declaration.JakartaConstraintExt.Constraint
 import com.intellij.advancedExpressionFolding.processor.declaration.JakartaConstraintExt.Marker
 import com.intellij.advancedExpressionFolding.processor.declaration.JakartaConstraintExt.Size
@@ -31,6 +32,7 @@ object LeadingParameterChecksExt : ILombokState by State()() {
         val statement: PsiStatement,
         val constraint: Constraint,
         val enabled: Boolean,
+        val inAssignment: Boolean = false,
     )
 
     /**
@@ -59,7 +61,25 @@ object LeadingParameterChecksExt : ILombokState by State()() {
     /** True when [statement] is a leading parameter check that this fold hides; other folds must leave it alone. */
     fun hides(statement: PsiStatement): Boolean {
         val method = statement.parent?.parent as? PsiMethod ?: return false
-        return leadingChecks(method).any { it.statement == statement && it.enabled }
+        return leadingChecks(method).any { it.statement == statement && it.enabled && !it.inAssignment }
+    }
+
+    /**
+     * The `requireNonNull(` and `)` around the parameter of a constructor's leading `this.field = requireNonNull(p)`;
+     * the parameter itself shows `@NonNull`, so the call adds nothing.
+     */
+    fun hiddenAssignmentCall(call: PsiMethodCallExpression): Expression? {
+        val statement = call.parent?.parent as? PsiStatement ?: return null
+        val method = statement.parent?.parent as? PsiMethod ?: return null
+        if (leadingChecks(method).none { it.statement == statement && it.enabled && it.inAssignment }) {
+            return null
+        }
+        val argument = call.argumentList.expressions.firstOrNull() ?: return null
+        val gaps = listOf(
+            TextRange(call.textRange.startOffset, argument.textRange.startOffset) to "",
+            TextRange(argument.textRange.endOffset, call.textRange.endOffset) to "",
+        )
+        return PreconditionExpression(call, gaps, emptyList())
     }
 
     fun parameterAnnotation(parameter: PsiParameter): Expression? {
@@ -100,6 +120,11 @@ object LeadingParameterChecksExt : ILombokState by State()() {
     private fun check(statement: PsiStatement): Check? {
         LombokNonNullExt.nullCheckedParameter(statement)?.let {
             return Check(it, statement, NON_NULL, lombokNonNull)
+        }
+        if ((statement.parent?.parent as? PsiMethod)?.isConstructor == true) {
+            LombokNonNullExt.assignmentCheckedParameter(statement)?.let {
+                return Check(it, statement, NON_NULL, lombokNonNull, inAssignment = true)
+            }
         }
         val (parameter, constraint) = JakartaConstraintExt.constraint(statement) ?: return null
         return Check(parameter, statement, constraint, jakartaConstraints)
