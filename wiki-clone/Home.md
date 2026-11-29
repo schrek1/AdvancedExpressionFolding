@@ -318,6 +318,12 @@ Shows `var p = new Person();` followed by `p.setName("Alice"); p.setAge(31);` as
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/SetterNamedArgumentsTestData-folded.java)
 - [Documentation](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki/docs/features/setterNamedArguments)
 
+## setterApplyBlock
+### Setters after a constructor with arguments as apply { }
+Shows `var c = new Client(url);` followed by `c.setTimeout(timeout); c.setRetries(3);` as `val c = Client(url).apply { this.timeout = timeout; retries = 3 }`, one setter per line. A value that is an identifier of the property's own name shows `this.` on the left. A no-argument constructor stays on `setterNamedArguments`.
+- [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/SetterApplyBlockTestData.java)
+- [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/SetterApplyBlockTestData-folded.java)
+
 ## destructuring
 ### Destructuring assignment for array & list
 Implements destructuring assignments for arrays and lists.

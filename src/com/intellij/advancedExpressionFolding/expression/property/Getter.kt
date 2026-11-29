@@ -1,6 +1,7 @@
 package com.intellij.advancedExpressionFolding.expression.property
 
 import com.intellij.advancedExpressionFolding.expression.Expression
+import com.intellij.advancedExpressionFolding.processor.declaration.SetterNamedArgumentsExt
 import com.intellij.advancedExpressionFolding.processor.declaration.SetterNamedArgumentsExt.propertyNameFold
 import com.intellij.lang.folding.FoldingDescriptor
 import com.intellij.openapi.editor.Document
@@ -14,7 +15,8 @@ class Getter(
     override val getterTextRange: TextRange,
     private val getterName: String,
     override val receiver: Expression?,
-    override val name: String
+    override val name: String,
+    private val implicitReceiver: SetterNamedArgumentsExt.ImplicitReceiver? = null
 ) : Expression(element, textRange), IGetter {
 
     override fun supportsFoldRegions(document: Document, parent: Expression?): Boolean = true
@@ -31,14 +33,26 @@ class Getter(
             descriptors += FoldingDescriptor(element.node, getterTextRange, group, "")
         } else {
             val nameStart = getterTextRange.startOffset
+            val foldStart = implicitReceiver?.startOffset ?: nameStart
+            val thisPrefix = implicitReceiver?.prefix.orEmpty()
             val nameRange = TextRange.create(nameStart, nameStart + getterName.length)
             val prefix = if (getterName.startsWith("is") && !getterName.startsWith("get")) "is" else "get"
             val (hiddenEnd, shownName) = propertyNameFold(getterName, name, nameRange, prefix)
             if (hiddenEnd == nameRange.endOffset) {
-                descriptors += FoldingDescriptor(element.node, getterTextRange, group, name)
+                descriptors += FoldingDescriptor(
+                    element.node,
+                    TextRange.create(foldStart, getterTextRange.endOffset),
+                    group,
+                    thisPrefix + name
+                )
             } else {
                 // only the characters that change are folded: the prefix (and the first letter's case) and `()`
-                descriptors += FoldingDescriptor(element.node, TextRange.create(nameStart, hiddenEnd), group, shownName)
+                descriptors += FoldingDescriptor(
+                    element.node,
+                    TextRange.create(foldStart, hiddenEnd),
+                    group,
+                    thisPrefix + shownName
+                )
                 descriptors += FoldingDescriptor(
                     element.node,
                     TextRange.create(nameRange.endOffset, getterTextRange.endOffset),
@@ -47,7 +61,7 @@ class Getter(
                 )
             }
         }
-        receiver?.takeIf { it.supportsFoldRegions(document, this) }?.let { obj ->
+        receiver?.takeIf { implicitReceiver == null && it.supportsFoldRegions(document, this) }?.let { obj ->
             descriptors += obj.buildFoldRegions(obj.element, document, this).toList()
         }
         return descriptors.toTypedArray()

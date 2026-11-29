@@ -124,6 +124,13 @@ interface ExpressionCollapseFoldingTest : FoldingTestSection {
         foldingState()::getSetExpressionsCollapse,
         foldingState()::varExpressionsCollapse,
     )
+
+    @Test
+    fun setterApplyBlockTestData() = testCase.runFoldingTest(
+        foldingState()::setterApplyBlock,
+        foldingState()::getSetExpressionsCollapse,
+        foldingState()::varExpressionsCollapse,
+    )
 }
 
 @Disabled("Split from FoldingTest")
