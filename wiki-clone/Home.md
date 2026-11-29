@@ -117,6 +117,12 @@ Shows `Math.max(a, b)` as `maxOf(a, b)`, `Math.abs(x)` as `abs(x)`, `Math.sqrt(x
 - [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/KotlinMathTestData.java)
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/KotlinMathTestData-folded.java)
 - [Documentation](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki/docs/features/kotlinMathFunctions)
+## kotlinStdlibExtensions
+### Java utility calls as Kotlin extensions (s.toInt(), s.lowercase())
+Shows `Integer.parseInt(s)` as `s.toInt()` (likewise `Long`, `Double`, `Float`) and `s.toLowerCase(Locale.ROOT)` as `s.lowercase()` (likewise `toUpperCase` as `uppercase()`). Only calls whose Kotlin extension behaves the same fold; the operand stays real code.
+- [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/KotlinStdlibTestData.java)
+- [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/KotlinStdlibTestData-folded.java)
+- [Documentation](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki/docs/features/kotlinStdlibExtensions)
 
 ## castExpressionsCollapse
 ### Type cast expressions

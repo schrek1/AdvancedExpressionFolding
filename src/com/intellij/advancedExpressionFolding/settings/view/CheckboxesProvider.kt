@@ -513,6 +513,11 @@ abstract class CheckboxesProvider {
             example(NullCheckJumpTestData::class)
             link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#kotlinelvisjump")
         }
+
+        registerCheckbox(state::kotlinStdlibExtensions, "Java utility calls as Kotlin extensions (s.toInt(), s.lowercase())") {
+            example(KotlinStdlibTestData::class)
+            link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#kotlinstdlibextensions")
+        }
         // NEW OPTION
         registerCheckbox(state::memoryImprovement, "Memory improvements")
         registerCheckbox(state::experimental, "Experimental features") {

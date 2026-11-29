@@ -111,7 +111,7 @@ public class InstanceofSwitchTestData {
 
     double commentedDefault(Object value) <fold text='{...}' expand='true'>{
         <fold text='case' expand='false'>if (value instanceof</fold> String text<fold text=' ->' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
-            </fold>return Double.parseDouble(text);
+            </fold>return <fold text='' expand='false'>Double.parseDouble(</fold>text<fold text='.toDouble()' expand='false'>)</fold>;
         <fold text='' expand='false'>}</fold></fold><fold text='case' expand='false'> else if (value instanceof</fold> Long number<fold text=' ->' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
             </fold>return number.doubleValue();
         <fold text='' expand='false'>}</fold></fold><fold text='' expand='false'> </fold><fold text='default' expand='false'>else</fold> <fold text='->' expand='false'><fold text='{...}' expand='true'>{</fold>
@@ -136,7 +136,7 @@ public class InstanceofSwitchTestData {
 
     double toAmount(Object value) <fold text='{...}' expand='true'>{
         <fold text='case' expand='false'>if (value instanceof</fold> String text<fold text=' ->' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
-            </fold>return Double.parseDouble(text);
+            </fold>return <fold text='' expand='false'>Double.parseDouble(</fold>text<fold text='.toDouble()' expand='false'>)</fold>;
         <fold text='' expand='false'>}</fold></fold><fold text='case' expand='false'> else if (value instanceof</fold> Integer number<fold text=' ->' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
             </fold>return number.doubleValue();
         <fold text='' expand='false'>}</fold></fold><fold text='case' expand='false'> else if (value instanceof</fold> Long number<fold text=' ->' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
