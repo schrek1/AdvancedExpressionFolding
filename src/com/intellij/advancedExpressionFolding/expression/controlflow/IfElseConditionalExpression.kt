@@ -154,7 +154,7 @@ class IfElseConditionalExpression private constructor(
             }
 
         /** A concatenation, `.formatted(…)` or `String.format(…)`: the branches the template folds turn into `"…"`. */
-        private fun buildsString(expression: PsiExpression?): Boolean = when (expression) {
+        fun buildsString(expression: PsiExpression?): Boolean = when (expression) {
             is PsiPolyadicExpression -> expression.operationTokenType == JavaTokenType.PLUS &&
                 expression.type?.equalsToText("java.lang.String") == true
             is PsiMethodCallExpression -> {

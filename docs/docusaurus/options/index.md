@@ -522,6 +522,12 @@ Shows a private field and the null-checked lazy getter right below it (`if (fiel
 - [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/LazyPropertyTestData.java)
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/LazyPropertyTestData-folded.java)
 
+## ternaryChainAsWhen
+### Nested ternary chain as when
+Shows a ternary chain (`c1 ? a : c2 ? b : d`) written with one branch per line as a subject-less Kotlin `when`: `when { c1 -> a`, `c2 -> b`, `else -> d }`. Only ` ? `, the `:` and the `;` are folded; conditions and values stay real code in source order. Applies to a `return`, a declaration or an assignment; a chain on one line, a ternary in an argument or a single ternary keeps the if-else fold.
+- [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/TernaryChainWhenTestData.java)
+- [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/TernaryChainWhenTestData-folded.java)
+
 ## guardReturnWhen
 ### Guard-if return chain as when
 Shows two or more guard `if (cond) { return x; }` statements followed by a final `return y;` as a subject-less Kotlin `when`: `when { cond -> return x` ... `else -> return y }`. Order and the conditions and returned values stay as written; a comment, an `else`, or a branch with more than the `return` keeps the code as it is.

@@ -5,6 +5,7 @@ import com.intellij.advancedExpressionFolding.expression.controlflow.CompactCont
 import com.intellij.advancedExpressionFolding.expression.controlflow.ElvisExpression
 import com.intellij.advancedExpressionFolding.expression.controlflow.GuardReturnWhenExpression
 import com.intellij.advancedExpressionFolding.expression.controlflow.IfElseConditionalExpression
+import com.intellij.advancedExpressionFolding.expression.controlflow.TernaryChainWhenExpression
 import com.intellij.advancedExpressionFolding.expression.controlflow.IfExpression
 import com.intellij.advancedExpressionFolding.expression.controlflow.InstanceofSwitchExpression
 import com.intellij.advancedExpressionFolding.expression.controlflow.ShortElvisExpression
@@ -244,6 +245,9 @@ object IfExt :
 
     fun getConditionalExpression(element: PsiConditionalExpression, document: Document): Expression? {
         ScopeLetExt.createExpression(element)?.let { return it }
+        if (ternaryChainAsWhen) {
+            TernaryChainWhenExpression.create(element, document)?.let { return it }
+        }
         if (checkExpressionsCollapse) {
             getElvisExpression(element, document)?.let { return it }
         }

@@ -46,6 +46,13 @@ interface ControlFlowFoldingTest : FoldingTestSection {
     )
 
     @Test
+    fun ternaryChainWhenTestData() = testCase.runFoldingTest(
+        foldingState()::checkExpressionsCollapse,
+        foldingState()::conditionalAsIfElse,
+        foldingState()::ternaryChainAsWhen,
+    )
+
+    @Test
     fun conditionalAsIfElseNeverTestData() = testCase.runFoldingTest(foldingState()::checkExpressionsCollapse)
 }
 

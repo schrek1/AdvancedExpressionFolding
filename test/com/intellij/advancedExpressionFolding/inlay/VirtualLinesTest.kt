@@ -486,6 +486,88 @@ class VirtualLinesTest : BaseTest() {
         }
     }
 
+    @Test
+    fun sync_ternaryChainWithBranchPerLine_whenAroundIndentedBranchesElseOnTheLast() {
+        runInEdtAndWait {
+            // GIVEN - a ternary chain with one branch per line
+            @Language("JAVA")
+            val chain = """
+                class Labels {
+                    String label(String platform, String name) {
+                        return platform == null ? "generic"
+                                : name == null ? platform
+                                : name + " on " + platform;
+                    }
+                }
+            """.trimIndent()
+            val editor = foldedEditor(chain) { assignState(state::ternaryChainAsWhen) }
+
+            // WHEN - the virtual lines are synced with the collapsed folds
+            VirtualLines.sync(editor)
+
+            // THEN - `return when {` above, the branches indented, `else -> ` before the last, `}` below
+            assertEquals(
+                listOf(
+                    "class Labels {",
+                    "    String label(String platform, String name) {",
+                    "[return when {]",
+                    "       >> return platform == null ? \"generic\"",
+                    "               >> : name == null ? platform",
+                    "               >> : name + \" on \" + platform;",
+                    "[}]",
+                    "    }",
+                    "}",
+                ).joinToString("\n"),
+                dump(editor),
+            )
+            val prefix = editor.inlayModel.getInlineElementsInRange(0, chain.length, VirtualLines.IndentRenderer::class.java)
+                .mapNotNull { it.renderer.prefix?.text() }
+            assertEquals(listOf("else -> "), prefix)
+        }
+    }
+
+    @Test
+    fun sync_ternaryChainInDeclaration_valKeptAndBranchesAlignedUnderWhen() {
+        runInEdtAndWait {
+            // GIVEN - a declaration with a ternary chain whose continuation lines are indented deeper than the statement
+            @Language("JAVA")
+            val declaration = """
+                class Labels {
+                    void label(String platform, String name) {
+                        String label = platform == null ? "generic"
+                                : name == null ? platform
+                                : name + " on " + platform;
+                    }
+                }
+            """.trimIndent()
+            val editor = foldedEditor(declaration) {
+                assignState(state::ternaryChainAsWhen, state::varExpressionsCollapse)
+            }
+
+            // WHEN - the virtual lines are synced with the collapsed folds
+            VirtualLines.sync(editor)
+
+            // THEN - `val label = when {` above, and every branch starts in the same column
+            assertEquals(
+                listOf(
+                    "class Labels {",
+                    "    void label(String platform, String name) {",
+                    "[val label = when {]",
+                    "       >> String label = platform == null ? \"generic\"",
+                    "               >> : name == null ? platform",
+                    "               >> : name + \" on \" + platform;",
+                    "[}]",
+                    "    }",
+                    "}",
+                ).joinToString("\n"),
+                dump(editor),
+            )
+            val space = EditorUtil.getPlainSpaceWidth(editor)
+            fun column(text: String) = editor.offsetToXY(declaration.indexOf(text)).x / space
+            assertEquals(column("platform == null ?"), column("name == null ?"))
+        }
+    }
+
     private fun foldedEditor(text: String = source,enableFolds: () -> Unit = { assignState(state::scopeWith) }): Editor {
         enableFolds()
         MethodCallFactory.initialize(TestDynamicDataProvider())
