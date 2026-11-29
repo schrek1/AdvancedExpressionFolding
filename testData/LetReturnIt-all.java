@@ -31,9 +31,9 @@ public class LetReturnIt {
         }</fold></fold>
         while <fold text='' expand='false'>(</fold>true<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
             if <fold text='' expand='false'>(</fold>LocalDate.now()<fold text=' > ' expand='false'>.isAfter(</fold>LocalDate.now()<fold text='' expand='false'>)</fold><fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-                if <fold text='' expand='false'>(</fold>var6 == null<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-                    <fold text='' expand='false'>System.out.</fold>println("1");
-                }</fold>
+                if <fold text='' expand='false'>(</fold>var6 == null<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+                    </fold><fold text='' expand='false'>System.out.</fold>println("1");<fold text='' expand='false'>
+                }</fold></fold>
             }</fold>
             break;
         }</fold>

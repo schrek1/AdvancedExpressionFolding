@@ -18,6 +18,13 @@ interface ControlFlowFoldingTest : FoldingTestSection {
     fun guardIfOneLinerTestData() = testCase.runFoldingTest(foldingState()::guardIfOneLiner)
 
     @Test
+    fun singleStatementIfOneLinerTestData() = testCase.runFoldingTest(
+        foldingState()::singleStatementIfOneLiner,
+        foldingState()::kotlinPreconditions,
+        foldingState()::expressionFunc,
+    )
+
+    @Test
     fun compactControlFlowTestData() = testCase.runFoldingTest(foldingState()::compactControlFlowSyntaxCollapse)
 
     @Test

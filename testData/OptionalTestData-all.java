@@ -10,9 +10,9 @@ public class OptionalTestData {
 
     public void enter(Optional<Data> opt, Data data, Data dataNull) <fold text='{...}' expand='true'>{
         <fold text='var' expand='false'>Object</fold> o = null;
-        if <fold text='' expand='false'>(</fold>opt.<fold text='p' expand='false'>isP</fold>resent<fold text='' expand='false'>()</fold><fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            o = opt<fold text='!!' expand='false'>.get()</fold>;
-        }</fold>
+        if <fold text='' expand='false'>(</fold>opt.<fold text='p' expand='false'>isP</fold>resent<fold text='' expand='false'>()</fold><fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>o = opt<fold text='!!' expand='false'>.get()</fold>;<fold text='' expand='false'>
+        }</fold></fold>
         o = opt<fold text='!!' expand='false'>.orElseThrow()</fold>;
 
         o = <fold text='' expand='false'>Optional.ofNullable(</fold>dataNull<fold text='' expand='false'>)</fold>;

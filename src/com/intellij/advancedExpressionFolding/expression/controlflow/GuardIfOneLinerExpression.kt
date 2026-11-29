@@ -7,17 +7,18 @@ import com.intellij.openapi.editor.FoldingGroup
 import com.intellij.openapi.util.TextRange
 import com.intellij.psi.PsiCodeBlock
 import com.intellij.psi.PsiElement
-import com.intellij.psi.PsiReturnStatement
+import com.intellij.psi.PsiStatement
 
 /**
- * Shows `if (user == null) { return null; }` on one line as `if (user == null) return null;`.
+ * Shows `if (user == null) { return null; }` on one line as `if (user == null) return null;`; likewise an `if` whose
+ * only statement is a short call, assignment or `throw`.
  *
  * Safe in editable files because nothing stays on an indented body line that a new statement could join:
  * End + Enter lands after the hidden `}`, outside the `if`.
  */
 class GuardIfOneLinerExpression(
     private val codeBlock: PsiCodeBlock,
-    private val returnStatement: PsiReturnStatement
+    private val returnStatement: PsiStatement
 ) : Expression(codeBlock, codeBlock.textRange) {
 
     override fun isNested(): Boolean = true

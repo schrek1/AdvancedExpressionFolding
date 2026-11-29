@@ -22,9 +22,9 @@ public class IfNullSafeData {
                 </fold>.<fold text='d' expand='false'>getD</fold>ata3<fold text='' expand='false'>()</fold> != null<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
             <fold text='' expand='false'>System.out.</fold>println("data?.data1?.data2?.data3 != null");
         }</fold>
-        if <fold text='' expand='false'>(</fold>data<fold text='?' expand='false'> != null && data</fold>.<fold text='d' expand='false'>getD</fold>ata1<fold text='' expand='false'>()</fold> != null<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            <fold text='' expand='false'>System.out.</fold>println("data?.data1 != null");
-        }</fold>
+        if <fold text='' expand='false'>(</fold>data<fold text='?' expand='false'> != null && data</fold>.<fold text='d' expand='false'>getD</fold>ata1<fold text='' expand='false'>()</fold> != null<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold><fold text='' expand='false'>System.out.</fold>println("data?.data1 != null");<fold text='' expand='false'>
+        }</fold></fold>
         <fold text='println(user?.profile?.name);' expand='false'>if (user != null
                 && user.getProfile() != null
                 && user.getProfile().getName() != null) <fold text='{...}' expand='true'>{
@@ -45,9 +45,9 @@ public class IfNullSafeData {
                 && user.<fold text='p' expand='false'>getP</fold>rofile<fold text='' expand='false'>()</fold>.<fold text='n' expand='false'>getN</fold>ame<fold text='' expand='false'>()</fold> != null<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
             <fold text='' expand='false'>System.out.</fold>println(user.<fold text='p' expand='false'>getP</fold>rofile<fold text='' expand='false'>()</fold>.<fold text='n' expand='false'>getN</fold>ame<fold text='' expand='false'>()</fold>);
         }</fold>
-        if <fold text='' expand='false'>(</fold>data<fold text='?' expand='false'> != null && data</fold><fold text='.active == true' expand='false'>.<fold text='a' expand='false'>isA</fold>ctive<fold text='' expand='false'>()</fold></fold><fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            <fold text='' expand='false'>System.out.</fold>println("data?.active == true");
-        }</fold>
+        if <fold text='' expand='false'>(</fold>data<fold text='?' expand='false'> != null && data</fold><fold text='.active == true' expand='false'>.<fold text='a' expand='false'>isA</fold>ctive<fold text='' expand='false'>()</fold></fold><fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold><fold text='' expand='false'>System.out.</fold>println("data?.active == true");<fold text='' expand='false'>
+        }</fold></fold>
         if <fold text='' expand='false'>(</fold>data<fold text='?' expand='false'> != null
                 && data</fold>.<fold text='d' expand='false'>getD</fold>ata1<fold text='' expand='false'>()</fold><fold text='?' expand='false'> != null
                 && data.<fold text='d' expand='false'>getD</fold>ata1<fold text='' expand='false'>()</fold></fold>.<fold text='d' expand='false'>getD</fold>ata2<fold text='' expand='false'>()</fold><fold text='?' expand='false'> != null

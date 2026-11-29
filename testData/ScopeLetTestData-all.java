@@ -31,18 +31,18 @@ public class ScopeLetTestData {
             contact.<fold text='e' expand='false'>setE</fold>mail<fold text=' = ' expand='false'>(</fold>email<fold text='' expand='false'>)</fold>;
             contact.<fold text='p' expand='false'>setP</fold>hone<fold text=' = ' expand='false'>(</fold>phone<fold text='' expand='false'>)</fold>;
         }</fold>
-        if <fold text='' expand='false'>(</fold>email != null<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            email = email.trim();
-        }</fold>
-        if <fold text='' expand='false'>(</fold>email != null<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            contact.clear();
-        }</fold>
+        if <fold text='' expand='false'>(</fold>email != null<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>email = email.trim();<fold text='' expand='false'>
+        }</fold></fold>
+        if <fold text='' expand='false'>(</fold>email != null<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>contact.clear();<fold text='' expand='false'>
+        }</fold></fold>
         if (contact != null) <fold text='{...}' expand='true'>{
             contact<fold text='?.' expand='false'>.</fold><fold text='e' expand='false'>setE</fold>mail<fold text=' = ' expand='false'>(</fold>email<fold text='' expand='false'>)</fold>;<fold text='' expand='false'>
         }</fold></fold>
-        if <fold text='' expand='false'>(</fold>email == null<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            contact.<fold text='e' expand='false'>setE</fold>mail<fold text=' = ' expand='false'>(</fold>phone<fold text='' expand='false'>)</fold>;
-        }</fold>
+        if <fold text='' expand='false'>(</fold>email == null<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>contact.<fold text='e' expand='false'>setE</fold>mail<fold text=' = ' expand='false'>(</fold>phone<fold text='' expand='false'>)</fold>;<fold text='' expand='false'>
+        }</fold></fold>
         if <fold text='' expand='false'>(</fold>email != null<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
             // keep the old phone
             contact.<fold text='e' expand='false'>setE</fold>mail<fold text=' = ' expand='false'>(</fold>email<fold text='' expand='false'>)</fold>;

@@ -13,7 +13,14 @@ import com.intellij.advancedExpressionFolding.processor.language.kotlin.NullChec
 import com.intellij.advancedExpressionFolding.processor.language.kotlin.ScopeLetExt
 import com.intellij.advancedExpressionFolding.settings.State
 import com.intellij.advancedExpressionFolding.settings.state.IControlFlowState
+import com.intellij.lang.java.JavaLanguage
 import com.intellij.psi.JavaTokenType
+import com.intellij.application.options.CodeStyle
+import com.intellij.psi.PsiExpressionStatement
+import com.intellij.psi.PsiStatement
+import com.intellij.psi.PsiThrowStatement
+import com.intellij.psi.util.PsiTreeUtil
+import com.intellij.advancedExpressionFolding.processor.language.kotlin.PreconditionExt
 import com.intellij.psi.PsiBlockStatement
 import com.intellij.psi.PsiCatchSection
 import com.intellij.psi.PsiClass
@@ -45,6 +52,7 @@ object PsiCodeBlockExt : IControlFlowState by State()() {
             return null
         }
         guardReturn(element, parent)?.let { return GuardIfOneLinerExpression(element, it) }
+        oneLinerStatement(element, parent)?.let { return GuardIfOneLinerExpression(element, it) }
         return if (element.statements.size == 1 || parent is PsiSwitchStatement) {
             if (shouldCollapseSingleStatement(element, parent)) {
                 ControlFlowSingleStatementCodeBlockExpression(element, element.textRange)
@@ -89,6 +97,43 @@ object PsiCodeBlockExt : IControlFlowState by State()() {
         }
         return returnStatement.takeIf { isSimpleValue(it.returnValue) }
     }
+
+    /**
+     * The only statement of a braced `if` (no `else`, a statement of a block) that fits on the `if` line: a call, an
+     * assignment or a `throw` that `kotlinPreconditions` does not take. A comment, a nested statement or a result
+     * longer than the first visual guide (100 columns without one) keeps the block.
+     */
+    private fun oneLinerStatement(element: PsiCodeBlock, parent: PsiElement?): PsiStatement? {
+        if (!singleStatementIfOneLiner || parent !is PsiBlockStatement) {
+            return null
+        }
+        val ifStatement = parent.parent as? PsiIfStatement ?: return null
+        val statement = element.statements.singleOrNull() ?: return null
+        val lBrace = element.lBrace ?: return null
+        if (ifStatement.elseBranch != null || ifStatement.parent !is PsiCodeBlock || element.rBrace == null ||
+            statement !is PsiExpressionStatement && statement !is PsiThrowStatement ||
+            statement is PsiThrowStatement && PreconditionExt.foldsGuardThrow(ifStatement) ||
+            IfExpression.isAssertExpression(ifStatement) || InstanceofSwitchExpression.foldsAsSwitch(ifStatement) ||
+            ScopeLetExt.folds(ifStatement) ||
+            element.children.any { it is PsiComment } || statement.textContains('\n') ||
+            PsiTreeUtil.findChildOfType(statement, PsiStatement::class.java) != null ||
+            PsiTreeUtil.hasErrorElements(element)
+        ) {
+            return null
+        }
+        val file = ifStatement.containingFile
+        val text = file.text
+        val ifStart = ifStatement.textRange.startOffset
+        val head = text.substring(ifStart, lBrace.textRange.startOffset).trimEnd()
+        if ('\n' in head) {
+            return null
+        }
+        val column = ifStart - (text.lastIndexOf('\n', ifStart - 1) + 1)
+        val margin = CodeStyle.getSettings(file).getCommonSettings(JavaLanguage.INSTANCE).softMargins.firstOrNull()
+        return statement.takeIf { column + head.length + 1 + it.textLength <= (margin ?: DEFAULT_ONE_LINER_MARGIN) }
+    }
+
+    private const val DEFAULT_ONE_LINER_MARGIN = 100
 
     private fun isSimpleValue(value: PsiExpression?): Boolean = when (value) {
         null, is PsiLiteralExpression -> true

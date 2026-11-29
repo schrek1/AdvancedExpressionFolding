@@ -562,9 +562,9 @@ import java.util.logging.Logger;</fold>
         </fold>}</fold>
 
         public List<String> getLazyLoadedList() <fold text='{...}' expand='true'>{
-            if <fold text='' expand='false'>(</fold>lazyLoadedList == null<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-                lazyLoadedList = <fold text='[]' expand='false'>new ArrayList<>()</fold>;
-            }</fold>
+            if <fold text='' expand='false'>(</fold>lazyLoadedList == null<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+                </fold>lazyLoadedList = <fold text='[]' expand='false'>new ArrayList<>()</fold>;<fold text='' expand='false'>
+            }</fold></fold>
             return lazyLoadedList;
         }</fold>
 

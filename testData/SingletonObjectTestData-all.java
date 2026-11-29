@@ -39,9 +39,9 @@ public class SingletonObjectTestData {
         </fold><fold text='' expand='false'>private LazyCatalog() {}</fold>
 
         static LazyCatalog getInstance() <fold text='{...}' expand='true'>{
-            if <fold text='' expand='false'>(</fold>instance == null<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-                instance = <fold text='' expand='false'>new </fold>LazyCatalog();
-            }</fold>
+            if <fold text='' expand='false'>(</fold>instance == null<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+                </fold>instance = <fold text='' expand='false'>new </fold>LazyCatalog();<fold text='' expand='false'>
+            }</fold></fold>
             return instance;
         }</fold>
     }</fold>

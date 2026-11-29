@@ -38,9 +38,9 @@ public class LazyPropertyTestData {
     private List<String> tags = <fold text='[]' expand='false'>new ArrayList<>()</fold>;
 
     List<String> tags() <fold text='{...}' expand='true'>{
-        if <fold text='' expand='false'>(</fold>tags == null<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            tags = <fold text='[]' expand='false'>new ArrayList<>()</fold>;
-        }</fold>
+        if <fold text='' expand='false'>(</fold>tags == null<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>tags = <fold text='[]' expand='false'>new ArrayList<>()</fold>;<fold text='' expand='false'>
+        }</fold></fold>
         return tags;
     }</fold>
 
@@ -71,9 +71,9 @@ public class LazyPropertyTestData {
     private String report;
 
     String report() <fold text='{...}' expand='true'>{
-        if <fold text='' expand='false'>(</fold>report == null<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            report = buildReport();
-        }</fold>
+        if <fold text='' expand='false'>(</fold>report == null<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>report = buildReport();<fold text='' expand='false'>
+        }</fold></fold>
         return report;
     }</fold>
 
@@ -89,9 +89,9 @@ public class LazyPropertyTestData {
     </fold>}</fold>
 
     String label() <fold text='{...}' expand='true'>{
-        if <fold text='' expand='false'>(</fold>label == null<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            label = describe();
-        }</fold>
+        if <fold text='' expand='false'>(</fold>label == null<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>label = describe();<fold text='' expand='false'>
+        }</fold></fold>
         return label;
     }</fold>
 
@@ -99,9 +99,9 @@ public class LazyPropertyTestData {
     String owner;
 
     String owner() <fold text='{...}' expand='true'>{
-        if <fold text='' expand='false'>(</fold>owner == null<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            owner = "shop";
-        }</fold>
+        if <fold text='' expand='false'>(</fold>owner == null<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>owner = "shop";<fold text='' expand='false'>
+        }</fold></fold>
         return owner;
     }</fold>
 

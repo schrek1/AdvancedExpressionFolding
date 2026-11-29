@@ -49,6 +49,9 @@ object PreconditionExt : IKotlinLanguageState by State()() {
         return throwStatement?.takeIf { preconditionThrow(it) != null }
     }
 
+    /** True when the guard `if` of [ifStatement] is shown as `require` / `check`, so its braces must stay as they are. */
+    fun foldsGuardThrow(ifStatement: PsiIfStatement): Boolean = kotlinPreconditions && guardThrow(ifStatement) != null
+
     private fun preconditionThrow(throwStatement: PsiThrowStatement): PreconditionThrow? {
         val exception = throwStatement.exception as? PsiNewExpression ?: return null
         if (exception.anonymousClass != null) {

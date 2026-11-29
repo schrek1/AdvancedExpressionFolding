@@ -583,6 +583,11 @@ Shows a private field and the null-checked lazy getter right below it (`if (fiel
 Shows a ternary chain (`c1 ? a : c2 ? b : d`) written with one branch per line as a subject-less Kotlin `when`: `when { c1 -> a`, `c2 -> b`, `else -> d }`. Only ` ? `, the `:` and the `;` are folded; conditions and values stay real code in source order. Applies to a `return`, a declaration or an assignment; a chain on one line, a ternary in an argument or a single ternary keeps the if-else fold.
 - [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/TernaryChainWhenTestData.java)
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/TernaryChainWhenTestData-folded.java)
+## singleStatementIfOneLiner
+### If with one short statement on one line
+Shows an `if` without `else` whose braces hold one short statement (a call, an assignment or a `throw` that `kotlinPreconditions` does not take) on one line: `if (!fixed) errors += check(x);`. Only the braces and the line breaks fold. A comment inside, a nested statement, an `else`, or a result longer than the first visual guide (100 columns without one) keeps the block.
+- [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/SingleStatementIfOneLinerTestData.java)
+- [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/SingleStatementIfOneLinerTestData-folded.java)
 
 ## guardReturnWhen
 ### Guard-if return chain as when
