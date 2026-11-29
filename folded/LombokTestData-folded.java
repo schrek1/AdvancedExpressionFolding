@@ -464,8 +464,8 @@ import java.util.logging.Logger;
             private boolean field4;
         }
 
-        class SingleConstructor {
-            @Constructor(default) private final int field1;
+        @Constructor(default) class SingleConstructor {
+            private final int field1;
             private int field2;
         }
 
@@ -475,8 +475,13 @@ import java.util.logging.Logger;
             private int field3;
         }
 
-        public class SingleConstructorNoMod {
-            @Constructor private final int field1;
+        @Constructor public class SingleConstructorNoMod {
+            private final int field1;
+            private int field2;
+        }
+
+        @Constructor(private) private final class SingleConstructorPrivateFinal {
+            private final int field1;
             private int field2;
         }
 

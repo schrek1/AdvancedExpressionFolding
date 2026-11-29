@@ -53,8 +53,8 @@ public class SpreadTestData {
         </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>Stream.of(data)<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
     </fold>}</fold>
 
-   <fold text=' @Getter @Setter ' expand='false'> </fold>static class Data <fold text='{...}' expand='true'>{
-       <fold text=' @Constructor ' expand='false'> </fold>Data data;
+   <fold text=' @Getter @Setter @Constructor ' expand='false'> </fold>static class Data <fold text='{...}' expand='true'>{
+        Data data;
         boolean ok;
         String string;<fold text='' expand='false'>
 

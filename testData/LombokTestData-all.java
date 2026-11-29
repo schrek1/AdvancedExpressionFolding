@@ -1219,8 +1219,8 @@ import java.util.logging.Logger;</fold>
             }</fold></fold>
         }</fold>
 
-        class SingleConstructor <fold text='{...}' expand='true'>{
-           <fold text=' @Constructor(default) ' expand='false'> </fold>private final int field1;
+       <fold text=' @Constructor(default) ' expand='false'> </fold>class SingleConstructor <fold text='{...}' expand='true'>{
+            private final int field1;
             private int field2;<fold text='' expand='false'>
             </fold><fold text='' expand='false'>SingleConstructor(int field1)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
                 </fold></fold>this.field1 = <fold text='<<' expand='false'>field1</fold><fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
@@ -1238,10 +1238,18 @@ import java.util.logging.Logger;</fold>
             }</fold></fold>
         }</fold>
 
-        public class SingleConstructorNoMod <fold text='{...}' expand='true'>{
-           <fold text=' @Constructor ' expand='false'> </fold>private final int field1;
+       <fold text=' @Constructor ' expand='false'> </fold>public class SingleConstructorNoMod <fold text='{...}' expand='true'>{
+            private final int field1;
             private int field2;<fold text='' expand='false'>
             </fold><fold text='' expand='false'>public SingleConstructorNoMod(int field1)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
+                </fold></fold>this.field1 = <fold text='<<' expand='false'>field1</fold><fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
+            </fold>}</fold></fold>
+        }</fold>
+
+       <fold text=' @Constructor(private) ' expand='false'> </fold>private <fold text='' expand='false'>final</fold> class SingleConstructorPrivateFinal <fold text='{...}' expand='true'>{
+            private final int field1;
+            private int field2;<fold text='' expand='false'>
+            </fold><fold text='' expand='false'>private SingleConstructorPrivateFinal(int field1)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
                 </fold></fold>this.field1 = <fold text='<<' expand='false'>field1</fold><fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
             </fold>}</fold></fold>
         }</fold>
