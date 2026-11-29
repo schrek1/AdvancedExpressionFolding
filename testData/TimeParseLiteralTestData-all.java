@@ -40,7 +40,7 @@ public class TimeParseLiteralTestData {
         <fold text='val' expand='false'>Duration</fold> negativeComponent = Duration.parse("PT-5M");
         <fold text='val' expand='false'>Duration</fold> lowerCase = Duration.parse("pt5m");
         <fold text='val' expand='false'>Period</fold> negativePeriod = Period.parse("-P1Y");
-        <fold text='val' expand='false'>Integer</fold> other = Integer.parseInt("2020");
+        <fold text='val' expand='false'>Integer</fold> other = <fold text='' expand='false'>Integer.parseInt(</fold>"2020"<fold text='.toInt()' expand='false'>)</fold>;
     }</fold>
 
     public void insideBuilder() <fold text='{...}' expand='true'>{

@@ -24,7 +24,7 @@ public class ExperimentalTestData {
 
         <fold text='@SneakyThrows(IllegalArgumentException) p' expand='true'>p</fold>ublic int parseInteger(String value) <fold text='{...}' expand='true'>{
             <fold text='' expand='true'>try </fold><fold text='' expand='true'><fold text='{...}' expand='true'>{</fold><fold text='' expand='true'>
-                </fold>return Integer.parseInt(value);<fold text='' expand='true'>
+                </fold>return <fold text='' expand='false'>Integer.parseInt(</fold>value<fold text='.toInt()' expand='false'>)</fold>;<fold text='' expand='true'>
             </fold><fold text='' expand='true'>}</fold></fold><fold text='' expand='true'> catch <fold text='' expand='false'>(</fold>NumberFormatException e<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
                 throw <fold text='' expand='false'>new </fold>IllegalArgumentException(e);
             }</fold></fold>

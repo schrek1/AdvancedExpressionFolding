@@ -57,6 +57,9 @@ interface KotlinLanguageFoldingTest : FoldingTestSection {
     fun kotlinMathTestData() = testCase.runFoldingTest(foldingState()::kotlinMathFunctions)
 
     @Test
+    fun kotlinStdlibTestData() = testCase.runFoldingTest(foldingState()::kotlinStdlibExtensions)
+
+    @Test
     fun destructuringAssignmentArrayTestData() = testCase.runFoldingTest(
         foldingState()::destructuring,
         foldingState()::getSetExpressionsCollapse,
