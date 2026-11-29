@@ -41,6 +41,8 @@
         <!-- Hides parameter name hints inside a folded `value ?: fallback` -->
         <codeInsight.parameterNameHintsSuppressor
                 implementation="com.intellij.advancedExpressionFolding.processor.methodcall.basic.RequireNonNullElseHintsSuppressor"/>
+        <codeInsight.parameterNameHintsSuppressor
+                implementation="com.intellij.advancedExpressionFolding.processor.methodcall.basic.RequireNonNullHintsSuppressor"/>
         <!-- Hides parameter name hints inside a folded `date + 30.days` -->
         <codeInsight.parameterNameHintsSuppressor
                 implementation="com.intellij.advancedExpressionFolding.processor.methodcall.date.TemporalArithmeticHintsSuppressor"/>
