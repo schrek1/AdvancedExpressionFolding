@@ -42,6 +42,12 @@ object ForStatementExpressionExt :
     IExpressionCollapseState by State()(),
     IControlFlowState by State()() {
 
+    /** The for-each header hides everything up to the body's `{`, so no other fold may start or end inside it. */
+    fun isConvertedToForEach(element: PsiForStatement, document: Document): Boolean {
+        val converted = getForStatementExpression(element, document)
+        return converted is ForEachStatement || converted is ForEachIndexedStatement
+    }
+
     fun getForStatementExpression(element: PsiForStatement, document: Document): Expression? {
         RepeatLoopExt.getRepeatExpression(element)?.let { return it }
         val lParenth = element.lParenth
@@ -244,7 +250,6 @@ object ForStatementExpressionExt :
             } else {
                 val indexName = conditionVariable.nameIdentifier
                 if (indexName != null) {
-                    val isFinal = Helper.calculateIfFinal(declaration) && Helper.calculateIfFinal(updateVariable)
                     ForEachIndexedStatement(
                         element,
                         TextRange.create(initialization.textRange.startOffset - 1, declaration.textRange.endOffset),
@@ -252,8 +257,7 @@ object ForStatementExpressionExt :
                         indexName.textRange,
                         variableName.textRange,
                         arrayExpression.textRange,
-                        varExpressionsCollapse,
-                        isFinal
+                        varExpressionsCollapse
                     )
                 } else {
                     null
@@ -288,7 +292,6 @@ object ForStatementExpressionExt :
                 } else {
                     val indexName = conditionVariable.nameIdentifier
                     if (indexName != null) {
-                        val isFinal = Helper.calculateIfFinal(declaration) && Helper.calculateIfFinal(updateVariable)
                         ForEachIndexedStatement(
                             element,
                             TextRange.create(initialization.textRange.startOffset - 1, declaration.textRange.endOffset),
@@ -296,8 +299,7 @@ object ForStatementExpressionExt :
                             indexName.textRange,
                             variableName.textRange,
                             arrayExpression.textRange,
-                            varExpressionsCollapse,
-                            isFinal
+                            varExpressionsCollapse
                         )
                     } else {
                         null
