@@ -48,8 +48,8 @@ public class TodoTestData {
     </fold>}</fold>
 
     public void guard(int size) <fold text='{...}' expand='true'>{
-        <fold text='assert' expand='false'>if</fold> <fold text='' expand='false'>(</fold>size <fold text='<=' expand='false'>></fold> 10) <fold text='{...}' expand='true'>{
-          <fold text=':' expand='false'> </fold> <fold text='' expand='false'>throw <fold text='' expand='false'>new </fold>UnsupportedOperationException(</fold>"Too large"<fold text='' expand='false'>);
+        <fold text='assert' expand='false'>if</fold> <fold text='' expand='false'>(</fold>size <fold text='<=' expand='false'>></fold> 10<fold text='' expand='false'>) </fold><fold text=' : ' expand='false'><fold text='{...}' expand='true'>{
+            </fold><fold text='' expand='false'>throw <fold text='' expand='false'>new </fold>UnsupportedOperationException(</fold>"Too large"<fold text='' expand='false'>);
         }</fold></fold>
     }</fold>
 

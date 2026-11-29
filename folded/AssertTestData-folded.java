@@ -5,5 +5,6 @@ public class AssertTestData {
         assert args.length != 0;
         assert args.length != 1 : "...";
         assert args.length != 2 : "...";
+        assert args.length >= 3 : "negative quantity";
     }
 }

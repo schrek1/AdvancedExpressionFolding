@@ -10,5 +10,8 @@ public class AssertTestData {
         }
         if (args.length == 2)
             throw new IllegalArgumentException("...");
+        if (args.length < 3) {
+            throw new IllegalStateException("negative quantity");
+        }
     }
 }

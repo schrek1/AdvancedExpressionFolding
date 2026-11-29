@@ -10,5 +10,8 @@ public class AssertTestData {
         </fold>}</fold>
         <fold text='require' expand='false'>if </fold>(args.length <fold text='!=' expand='false'>==</fold> 2)<fold text=' { ' expand='false'>
             throw new IllegalArgumentException(</fold>"..."<fold text=' }' expand='false'>);</fold>
+        <fold text='check' expand='false'>if </fold>(args.length <fold text='>=' expand='false'><</fold> 3) <fold text='{...}' expand='true'>{<fold text=' ' expand='false'>
+            throw new IllegalStateException(</fold>"negative quantity"<fold text=' ' expand='false'>);
+        </fold>}</fold>
     }</fold>
 }
