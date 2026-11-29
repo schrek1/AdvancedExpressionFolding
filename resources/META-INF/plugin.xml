@@ -44,6 +44,9 @@
         <!-- Hides parameter name hints inside a folded `date + 30.days` -->
         <codeInsight.parameterNameHintsSuppressor
                 implementation="com.intellij.advancedExpressionFolding.processor.methodcall.date.TemporalArithmeticHintsSuppressor"/>
+        <!-- Hides parameter name hints inside a folded `a ≡ b` of Objects.equals(a, b) -->
+        <codeInsight.parameterNameHintsSuppressor
+                implementation="com.intellij.advancedExpressionFolding.processor.methodcall.basic.ObjectsEqualsHintsSuppressor"/>
 
         <!-- Submits plugin errors to JetBrains Marketplace for diagnostics -->
         <errorHandler implementation="com.intellij.diagnostic.JetBrainsMarketplaceErrorReportSubmitter"/>
@@ -197,6 +200,7 @@
         <methodCallFolding implementation="com.intellij.advancedExpressionFolding.processor.methodcall.basic.AppendMethodCall"/>
         <methodCallFolding implementation="com.intellij.advancedExpressionFolding.processor.methodcall.basic.CharAtMethodCall"/>
         <methodCallFolding implementation="com.intellij.advancedExpressionFolding.processor.methodcall.basic.EqualsMethodCall"/>
+        <methodCallFolding implementation="com.intellij.advancedExpressionFolding.processor.methodcall.basic.ObjectsEqualsMethodCall"/>
         <methodCallFolding implementation="com.intellij.advancedExpressionFolding.processor.methodcall.basic.PrintlnMethodCall"/>
         <methodCallFolding implementation="com.intellij.advancedExpressionFolding.processor.methodcall.basic.RequireNonNullMethodCall"/>
         <methodCallFolding implementation="com.intellij.advancedExpressionFolding.processor.methodcall.basic.RequireNonNullElseMethodCall"/>

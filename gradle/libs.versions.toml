@@ -17,6 +17,7 @@ lombok-plugin = "9.0.0"
 commons-lang3 = "3.19.0"
 commons-collections4 = "4.5.0"
 spring-core = "6.2.12"
+guava = "33.4.8-jre"
 slf4j = "2.0.17"
 
 [libraries]
@@ -33,6 +34,7 @@ lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
 commons-lang3 = { module = "org.apache.commons:commons-lang3", version.ref = "commons-lang3" }
 commons-collections4 = { module = "org.apache.commons:commons-collections4", version.ref = "commons-collections4" }
 spring-core = { module = "org.springframework:spring-core", version.ref = "spring-core" }
+guava = { module = "com.google.guava:guava", version.ref = "guava" }
 slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
 
 

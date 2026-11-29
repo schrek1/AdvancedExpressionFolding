@@ -99,3 +99,23 @@ Related features: (none)
         System.out.println(a ≤ b); // Should be a <= b
 ```
 
+
+
+##### Null-safe static equals
+
+The null-safe `Objects.equals(a, b)` reads like the instance `a.equals(b)`: Kotlin's `==` is exactly that comparison. The same goes for
+Guava `Objects.equal(a, b)` (also as a static import) and Spring `ObjectUtils.nullSafeEquals(a, b)`; a negation shows `≢`.
+`Objects.deepEquals` and `Arrays.equals` stay (they compare array contents), and so does a call with an argument that would
+need parentheses (`Objects.equals(flag ? a : b, c)`, `Objects.equals(a + b, c)`) or a call inside `x == Objects.equals(a, b)`.
+
+**Before**
+```java
+        System.out.println(Objects.equals(current.getTags(), patched.getTags()));
+        System.out.println(!Objects.equals(name, other));
+```
+
+**After**
+```java
+        System.out.println(current.getTags() ≡ patched.getTags());
+        System.out.println(name ≢ other);
+```

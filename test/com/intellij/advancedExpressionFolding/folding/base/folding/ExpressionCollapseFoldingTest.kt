@@ -1,5 +1,6 @@
 package com.intellij.advancedExpressionFolding.folding.base.folding
 
+import com.intellij.advancedExpressionFolding.folding.util.OBJECT_EQUALITY_STUBS
 import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.Test
 
@@ -63,7 +64,10 @@ interface ExpressionCollapseFoldingTest : FoldingTestSection {
     )
 
     @Test
-    fun equalsCompareTestData() = testCase.runFoldingTest(foldingState()::comparingExpressionsCollapse)
+    fun equalsCompareTestData() {
+        testCase.addLibraryStubs(*OBJECT_EQUALITY_STUBS)
+        testCase.runFoldingTest(foldingState()::comparingExpressionsCollapse)
+    }
 
     @Test
     fun typeCastTestData() = testCase.runFoldingTest(foldingState()::castExpressionsCollapse)
