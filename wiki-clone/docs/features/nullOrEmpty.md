@@ -53,8 +53,31 @@ The null-safe `isEmpty(x)` / `isNotEmpty(x)` / `!isEmpty(x)` of these classes fo
 ```
 
 The call is resolved, so a same-named method of another class (e.g. your own `MapUtils.isEmpty`) is left alone.
-`isBlank` is not folded (it also treats whitespace as empty), and neither is an argument that would need parentheses
-(`StringUtils.isEmpty(a + b)`).
+An argument that would need parentheses (`StringUtils.isEmpty(a + b)`) is not folded.
+
+#### Blank checks
+
+Kotlin has the whitespace-aware, null-safe counterparts, so the blank checks fold too (static imports as well):
+- `StringUtils.isBlank(x)` → `x.isNullOrBlank()`;
+- `StringUtils.isNotBlank(x)`, `!StringUtils.isBlank(x)` and Spring `StringUtils.hasText(x)` → `x.isNotBlank()`;
+- Spring `StringUtils.hasLength(x)` → `x.isNotEmpty()`.
+
+#### Null check of the owner
+
+A null check right before a blank or empty check of the owner's member merges into a safe call: when `customer` is
+null, `null.isNullOrBlank()` is `true`, exactly what the `||` short-circuit returned.
+
+```java
+        if (customer == null || isBlank(customer.getName())) { ... }       // if (customer?.name.isNullOrBlank()) { ... }
+        boolean hasName = customer != null && isNotBlank(customer.getName());  // !customer?.name.isNullOrBlank()
+        boolean noName = customer == null || customer.getName().isEmpty();     // customer?.name.isNullOrEmpty()
+```
+
+In a longer chain only the first operand merges; the later ones already know `customer` is not null and read
+`customer.address.isNullOrBlank()`. A pair that is a whole parenthesised operand (`a && (info == null || isBlank(info.getEmail()))`)
+loses its now redundant parentheses. The member must be a getter call or a field of the null-checked variable itself
+(`customer.getName()`, `customer.name`).
+
 
 #### Negated `isEmpty()`
 

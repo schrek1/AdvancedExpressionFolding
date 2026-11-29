@@ -8,6 +8,7 @@ val NULL_OR_EMPTY_UTILITY_STUBS = arrayOf(
         public static boolean isEmpty(CharSequence cs) { return false; }
         public static boolean isNotEmpty(CharSequence cs) { return false; }
         public static boolean isBlank(CharSequence cs) { return false; }
+        public static boolean isNotBlank(CharSequence cs) { return false; }
     }
     """,
     """
@@ -35,6 +36,13 @@ val NULL_OR_EMPTY_UTILITY_STUBS = arrayOf(
     package org.springframework.util;
     public abstract class ObjectUtils {
         public static boolean isEmpty(Object obj) { return false; }
+    }
+    """,
+    """
+    package org.springframework.util;
+    public abstract class StringUtils {
+        public static boolean hasText(CharSequence str) { return false; }
+        public static boolean hasLength(CharSequence str) { return false; }
     }
     """,
 )

@@ -84,7 +84,7 @@ public class NullOrEmptyTestData {
     }</fold>
 
     public void utilityChecksNotFolded(String name, List<String> items, String other) <fold text='{...}' expand='true'>{
-        boolean blank = StringUtils.isBlank(name);
+        boolean blank = <fold text='' expand='false'>StringUtils.isBlank(</fold>name<fold text='.isNullOrBlank()' expand='false'>)</fold>;
         boolean unrelatedClass = MapUtils.isEmpty(items);
         boolean concatenated = StringUtils.isEmpty(name + other);
     }</fold>
