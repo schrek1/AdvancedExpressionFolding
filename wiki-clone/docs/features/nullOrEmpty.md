@@ -56,6 +56,16 @@ The call is resolved, so a same-named method of another class (e.g. your own `Ma
 `isBlank` is not folded (it also treats whitespace as empty), and neither is an argument that would need parentheses
 (`StringUtils.isEmpty(a + b)`).
 
+#### Negated `isEmpty()`
+
+A plain `!x.isEmpty()` on a collection, map or string (no null check in front) reads as Kotlin's `x.isNotEmpty()`. Only
+the `!` and the method name change; `x` stays real code. `Optional.isEmpty()` and a call without `!` are left alone.
+
+```java
+        if (!items.isEmpty()) { ... }          // if (items.isNotEmpty()) { ... }
+        boolean hasName = !name.isEmpty();     // name.isNotEmpty()
+```
+
 Default: On
 Controlled by: `nullOrEmpty`
 Related features: `ifNullSafe`, `checkExpressionsCollapse`

@@ -5,11 +5,12 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.util.ObjectUtils;
 
 import java.util.List;
-import java.util.Map;</fold>
+import java.util.Map;
+import java.util.Optional;</fold>
 
 @SuppressWarnings("ALL")
-public class NullOrEmptyTestData {
-    <fold text='@Getter p' expand='false'>p</fold>rivate String title;
+<fold text='@Getter p' expand='false'>p</fold>ublic class NullOrEmptyTestData {
+    private String title;
     private List<String> tags;
 
     public void folded(String name, List<String> items, Map<String, Integer> stock, StringBuilder buffer) <fold text='{...}' expand='true'>{
@@ -45,6 +46,17 @@ public class NullOrEmptyTestData {
         return <fold text='' expand='false'>name == null || </fold>name.<fold text='isNullOrEmpty' expand='false'>isEmpty</fold>() ? <fold text='' expand='false'>items == null || </fold>items.<fold text='isNullOrEmpty' expand='false'>isEmpty</fold>() : force<fold text='' expand='false'>;</fold>
     }</fold>
 
+    public void negatedEmptiness(List<String> items, Map<String, Integer> stock, String name, Optional<String> maybe, boolean force) <fold text='{...}' expand='true'>{
+        if <fold text='' expand='false'>(</fold><fold text='' expand='false'>!</fold>items.<fold text='isNotEmpty' expand='false'>isEmpty</fold>()<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
+            <fold text='' expand='false'>System.out.</fold>println(items<fold text='.getFirst' expand='false'>.get</fold>(<fold text='' expand='false'>0</fold>));
+        }</fold>
+        <fold text='val' expand='false'>boolean</fold> hasStock = <fold text='' expand='false'>!</fold>stock.<fold text='isNotEmpty' expand='false'>isEmpty</fold>();
+        <fold text='val' expand='false'>boolean</fold> hasName = <fold text='' expand='false'>!</fold>name.<fold text='isNotEmpty' expand='false'>isEmpty</fold>();
+        <fold text='val' expand='false'>boolean</fold> hasTags = <fold text='' expand='false'>!</fold>getTags().<fold text='isNotEmpty' expand='false'>isEmpty</fold>() && force;
+        <fold text='val' expand='false'>boolean</fold> noItems = items.<fold text='e' expand='false'>isE</fold>mpty<fold text='' expand='false'>()</fold>;
+        <fold text='val' expand='false'>boolean</fold> maybePresent = !maybe.<fold text='e' expand='false'>isE</fold>mpty<fold text='' expand='false'>()</fold>;
+    }</fold>
+
     public void notFolded(String name, String other, List<String> items, NullOrEmptyTestData data) <fold text='{...}' expand='true'>{
         <fold text='val' expand='false'>boolean</fold> mixedVariables = name == null || other.<fold text='e' expand='false'>isE</fold>mpty<fold text='' expand='false'>()</fold>;
         <fold text='val' expand='false'>boolean</fold> wrongOperator = name == null && name.<fold text='e' expand='false'>isE</fold>mpty<fold text='' expand='false'>()</fold>;
@@ -76,6 +88,10 @@ public class NullOrEmptyTestData {
         <fold text='val' expand='false'>boolean</fold> unrelatedClass = MapUtils.isEmpty(items);
         <fold text='val' expand='false'>boolean</fold> concatenated = StringUtils.isEmpty(name + other);
     }</fold><fold text='' expand='false'>
+
+    </fold><fold text='' expand='false'>public List<String> getTags()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
+        </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>tags<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
+    </fold>}</fold></fold><fold text='' expand='false'>
 
     </fold><fold text='' expand='false'>public String getTitle()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
         </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>title<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>

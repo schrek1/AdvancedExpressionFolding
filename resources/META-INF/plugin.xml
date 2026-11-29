@@ -235,6 +235,7 @@
 
         <!-- Nullable Method Calls -->
         <methodCallFolding implementation="com.intellij.advancedExpressionFolding.processor.methodcall.nullable.CheckNotNullMethodCall"/>
+        <methodCallFolding implementation="com.intellij.advancedExpressionFolding.processor.methodcall.nullable.NotEmptyMethodCall"/>
         <methodCallFolding implementation="com.intellij.advancedExpressionFolding.processor.methodcall.nullable.NullOrEmptyUtilMethodCall"/>
 
         <!-- Optional Method Calls -->
