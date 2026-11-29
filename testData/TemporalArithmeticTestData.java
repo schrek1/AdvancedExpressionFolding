@@ -1,6 +1,7 @@
 package data;
 
-import <fold text='...' expand='false'>java.time.Duration;
+import <fold text='...' expand='false'>java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -91,9 +92,17 @@ public class TemporalArithmeticTestData {
         Instant variableUnit = issuedAt.plus(days, unit);
         Instant halfDays = issuedAt.plus(days, ChronoUnit.HALF_DAYS);
         Instant conditionalAmount = issuedAt.plus(days > 1 ? timeout : grace);
-        boolean same = invoiceDate.plusDays(1).equals(invoiceDate);
         String joined = label + invoiceDate.plusDays(30);
-        LocalDate keepsCall = invoiceDate.plusDays(1).atStartOfDay().toLocalDate();
+    }</fold>
+
+    public void chainedAfterwards(Clock clock, LocalDate invoiceDate) <fold text='{...}' expand='true'>{
+        OffsetDateTime day = OffsetDateTime.now(clock)<fold text=' - ' expand='false'>.minusDays(</fold>1<fold text='.days' expand='false'>)</fold>;
+        OffsetDateTime week = <fold text='(O' expand='false'>O</fold>ffsetDateTime.now(clock)<fold text=' - ' expand='false'>.minusWeeks(</fold>1<fold text='.weeks)' expand='false'>)</fold>.truncatedTo(ChronoUnit.DAYS);
+        OffsetDateTime month = <fold text='(O' expand='false'>O</fold>ffsetDateTime.now(clock)<fold text=' - ' expand='false'>.minusMonths(</fold>1<fold text='.months)' expand='false'>)</fold>.truncatedTo(ChronoUnit.DAYS);
+        OffsetDateTime year = <fold text='(O' expand='false'>O</fold>ffsetDateTime.now(clock)<fold text=' - ' expand='false'>.minusYears(</fold>1<fold text='.years)' expand='false'>)</fold>.truncatedTo(ChronoUnit.DAYS);
+        boolean same = <fold text='(i' expand='false'>i</fold>nvoiceDate<fold text=' + ' expand='false'>.plusDays(</fold>1<fold text='.days)' expand='false'>)</fold>.equals(invoiceDate);
+        LocalDate keepsCall = <fold text='(i' expand='false'>i</fold>nvoiceDate<fold text=' + ' expand='false'>.plusDays(</fold>1<fold text='.days)' expand='false'>)</fold>.atStartOfDay().toLocalDate();
+        LocalDate nextMonthStart = <fold text='(i' expand='false'>i</fold>nvoiceDate<fold text=' + ' expand='false'>.plusMonths(</fold>1<fold text='.months)' expand='false'>)</fold>.withDayOfMonth(1);
     }</fold>
 
     public void legacyDateIsNotTemporal(Date date, Calendar calendar, Instant issuedAt) <fold text='{...}' expand='true'>{

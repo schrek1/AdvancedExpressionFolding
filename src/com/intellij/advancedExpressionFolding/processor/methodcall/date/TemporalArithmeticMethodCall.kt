@@ -35,8 +35,8 @@ import com.intellij.psi.util.InheritanceUtil
 ///
 /// The receiver is matched by type: any `java.time.temporal.Temporal` or `TemporalAmount` whose method is declared
 /// in `java.time`. Only the call is folded; the receiver and the amount stay real code. A call whose folded form
-/// would read differently in its place (the qualifier of `.isBefore(x)`, an operand of a string concatenation,
-/// the amount of another plus/minus) stays unfolded.
+/// would read differently in its place (an operand of a string concatenation,
+/// the amount of another plus/minus) stays unfolded. The receiver of another call is shown in parentheses.
 class TemporalArithmeticMethodCall : AbstractMethodCall() {
     override fun canExecute() = temporalArithmeticCollapse
 
@@ -63,6 +63,7 @@ class TemporalArithmeticMethodCall : AbstractMethodCall() {
             operation.operator,
             listOf(receiver, amount),
             operation.unitSuffix,
+            isWrapped(element),
         )
     }
 
@@ -129,14 +130,13 @@ class TemporalArithmeticMethodCall : AbstractMethodCall() {
 
         /// The folded `a + b` binds looser than a qualifier, a cast or a binary operator around it, so the call is
         /// folded only where it is a whole value: an initializer, an argument, a return, a branch, or the receiver of
-        /// another call that folds (a chain). As the amount of a foldable call it needs parentheses, so it stays.
+        /// another call (in parentheses unless that call folds too). As the amount of a foldable call it needs parentheses, so it stays.
         private fun isFoldableHere(call: PsiMethodCallExpression): Boolean {
             val parent = call.parent
             return when {
                 parent is PsiReferenceExpression && parent.qualifierExpression === call -> {
                     val outer = parent.parent as? PsiMethodCallExpression
-                    outer != null && outer.methodExpression === parent &&
-                        (foldableOperation(outer) != null || isFoldedComparison(outer))
+                    outer != null && outer.methodExpression === parent
                 }
 
                 parent is PsiExpressionList -> {
@@ -163,6 +163,14 @@ class TemporalArithmeticMethodCall : AbstractMethodCall() {
         private fun isInterpolatedOperand(concatenation: PsiPolyadicExpression) =
             State()().concatenationExpressionsCollapse && concatenation.operationTokenType == JavaTokenType.PLUS &&
                 concatenation.operands.any { it is PsiLiteralExpression && it.value is String }
+
+        /// A chained call that is not itself folded needs the folded `a + b` in parentheses: `(a + b).truncatedTo(x)`.
+        private fun isWrapped(call: PsiMethodCallExpression): Boolean {
+            val parent = call.parent as? PsiReferenceExpression ?: return false
+            val outer = parent.parent as? PsiMethodCallExpression ?: return false
+            return parent.qualifierExpression === call && outer.methodExpression === parent &&
+                foldableOperation(outer) == null && !isFoldedComparison(outer)
+        }
 
         /// True when the call is shown as `receiver + amount`.
         fun isFolded(call: PsiMethodCallExpression): Boolean = foldableOperation(call) != null

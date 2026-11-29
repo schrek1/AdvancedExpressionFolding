@@ -1,5 +1,6 @@
 package data;
 
+import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -91,9 +92,17 @@ public class TemporalArithmeticTestData {
         Instant variableUnit = issuedAt.plus(days, unit);
         Instant halfDays = issuedAt.plus(days, ChronoUnit.HALF_DAYS);
         Instant conditionalAmount = issuedAt.plus(days > 1 ? timeout : grace);
-        boolean same = invoiceDate.plusDays(1).equals(invoiceDate);
         String joined = label + invoiceDate.plusDays(30);
+    }
+
+    public void chainedAfterwards(Clock clock, LocalDate invoiceDate) {
+        OffsetDateTime day = OffsetDateTime.now(clock).minusDays(1);
+        OffsetDateTime week = OffsetDateTime.now(clock).minusWeeks(1).truncatedTo(ChronoUnit.DAYS);
+        OffsetDateTime month = OffsetDateTime.now(clock).minusMonths(1).truncatedTo(ChronoUnit.DAYS);
+        OffsetDateTime year = OffsetDateTime.now(clock).minusYears(1).truncatedTo(ChronoUnit.DAYS);
+        boolean same = invoiceDate.plusDays(1).equals(invoiceDate);
         LocalDate keepsCall = invoiceDate.plusDays(1).atStartOfDay().toLocalDate();
+        LocalDate nextMonthStart = invoiceDate.plusMonths(1).withDayOfMonth(1);
     }
 
     public void legacyDateIsNotTemporal(Date date, Calendar calendar, Instant issuedAt) {
