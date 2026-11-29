@@ -152,7 +152,7 @@ class MapLiteralHintsTest : BaseTest() {
 
     @Test
     fun suppressed_setOf_elementHintsHidden() {
-        // GIVEN - Set.of folded as setOf(...)
+        // GIVEN - Set.of folded as a list literal
         configure("""java.util.Set<String> names = java.util.Set.of("a", "b");""")
 
         // WHEN - its e1: hint is checked

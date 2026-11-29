@@ -38,7 +38,9 @@ Shows `Objects.requireNonNullElse(value, fallback)` as `value ?: fallback`, and 
 
 ## mapAndEmptyCollectionLiterals
 ### Map literals and empty collections: ["key": value], [], [:]
-Shows `Map.of(...)` as a `["key": value]` literal, empty lists and sets (`List.of()`, `Set.of()`, `Collections.emptyList()`, `new ArrayList<>()`, ...) as `[]` and empty maps (`Map.of()`, `Collections.emptyMap()`, `new HashMap<>()`) as `[:]`.
+Shows `Map.of(...)` as a `["key": value]` literal, `List.of(a, b)` and `Set.of(a, b)` as `[a, b]`, empty lists and sets (`List.of()`, `Collections.emptyList()`, `new ArrayList<>()`, `new LinkedList<>()`, `new TreeSet<>()`, Guava `Lists.newArrayList()`, ...) as `[]` and empty maps (`Map.of()`, `Collections.emptyMap()`, `new HashMap<>()`, `new LinkedHashMap<>()`, `new TreeMap<>()`, `new ConcurrentHashMap<>()`, Guava `Maps.newHashMap()`, ...) as `[:]`. A constructor with an argument (`new TreeMap<>(comparator)`, `new LinkedHashMap<>(16)`) stays as written.
+- [Implementations Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/EmptyCollectionImplementationsTestData.java)
+- [Implementations Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/EmptyCollectionImplementationsTestData-folded.java)
 - [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/MapAndEmptyCollectionLiteralsTestData.java)
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/MapAndEmptyCollectionLiteralsTestData-folded.java)
 - [Documentation](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki/docs/features/mapAndEmptyCollectionLiterals)

@@ -36,12 +36,12 @@ public class ListOfLiteralTestData {
 
         System.out.println(checkout("best", "sold out"));
 
-        Set<String> ids = setOf("a", "b");
+        Set<String> ids = ["a", "b"];
         System.out.println(ids);
         String[] names = {"x", "y"};
         List<String> fromArray = [*names];
         System.out.println(fromArray);
-        Set<String> idsFromArray = setOf(*names);
+        Set<String> idsFromArray = [*names];
         System.out.println(idsFromArray);
         List<String> copy = [*names];
         System.out.println(copy);

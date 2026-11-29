@@ -14,6 +14,8 @@ public class MapAndEmptyCollectionLiteralsTestData {
         System.out.println(counts);
         Map<String, Long> emptyCounts = <fold text='[:]' expand='false'>Collections.emptyMap()</fold>;
         System.out.println(emptyCounts);
+        Map<String, Long> sorted = <fold text='[:]' expand='false'>new TreeMap<>()</fold>;
+        System.out.println(sorted);
 
         List<String> names = <fold text='[]' expand='false'>List.of()</fold>;
         System.out.println(names);
@@ -37,7 +39,5 @@ public class MapAndEmptyCollectionLiteralsTestData {
             }</fold>
         }</fold>;
         System.out.println(filled);
-        Map<String, Long> sorted = new TreeMap<>();
-        System.out.println(sorted);
     }</fold>
 }
