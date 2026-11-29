@@ -13,6 +13,7 @@ dependencies {
     testCompileOnly(libs.annotations)
     testCompileOnly(libs.jsr305)
     testCompileOnly(libs.slf4j.api)
+    testCompileOnly("com.google.guava:guava:33.4.8-jre")
 }
 
 sourceSets {
