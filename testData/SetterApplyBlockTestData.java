@@ -20,7 +20,7 @@ public class SetterApplyBlockTestData {
 
         <fold text='val' expand='false'>var</fold> renamed = <fold text='' expand='false'>new </fold>Client(baseUrl)<fold text='.apply {' expand='false'>;</fold>
         <fold text='r' expand='false'>renamed.setR</fold>etries<fold text=' = ' expand='false'>(</fold>1<fold text='' expand='false'>);</fold>
-        renamed.<fold text='r' expand='false'>setR</fold>etries<fold text=' = ' expand='false'>(</fold>2<fold text='' expand='false'>)</fold>;
+        <fold text='r' expand='false'>renamed.setR</fold>etries<fold text=' = ' expand='false'>(</fold>2<fold text='' expand='false'>);</fold>
     }</fold>
 
     public void notFolded(String baseUrl, Client source) <fold text='{...}' expand='true'>{

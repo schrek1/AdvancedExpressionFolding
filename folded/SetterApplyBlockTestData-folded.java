@@ -20,7 +20,7 @@ public class SetterApplyBlockTestData {
 
         val renamed = Client(baseUrl).apply {
         retries = 1
-        renamed.retries = 2;
+        retries = 2
     }
 
     public void notFolded(String baseUrl, Client source) {

@@ -231,10 +231,12 @@ object SetterNamedArgumentsExt : IExpressionCollapseState by State()() {
         document: Document
     ): List<PsiMethodCallExpression> {
         val propertyNames = mutableSetOf<String>()
-        // a property set twice would be a duplicate named argument, so its second setter ends the run
+        // a property set twice would be a duplicate named argument, so its second setter ends the run; in an apply
+        // block the repeat is plain code and stays in
+        val isApply = (variable.initializer as? PsiNewExpression)?.hasArguments() == true
         return generateSequence(declaration.nextStatement()) { it.nextStatement() }
             .map { it.setterCallOn(variable, document) }
-            .takeWhile { it != null && propertyNames.add(it.methodExpression.referenceName!!) }
+            .takeWhile { it != null && (isApply || propertyNames.add(it.methodExpression.referenceName!!)) }
             .filterNotNull()
             .toList()
     }
