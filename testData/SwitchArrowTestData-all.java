@@ -97,12 +97,12 @@ public class SwitchArrowTestData {
         }</fold>
     }</fold>
 
-    void arrowSwitch(Status status) <fold text='{...}' expand='true'>{<fold text=' ' expand='true'>
-        </fold>switch <fold text='' expand='false'>(</fold>status<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
+    void arrowSwitch(Status status) <fold text='{...}' expand='true'>{
+        switch <fold text='' expand='false'>(</fold>status<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
             case NEW -> start();
             case DONE -> archive();
-        }</fold><fold text=' ' expand='true'>
-    </fold>}</fold>
+        }</fold>
+    }</fold>
 
     private void start() <fold text='{}' expand='true'>{
     }</fold>

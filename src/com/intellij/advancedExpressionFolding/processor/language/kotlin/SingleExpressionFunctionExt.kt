@@ -29,6 +29,9 @@ object SingleExpressionFunctionExt : BaseExtension() {
         val statement = single?.takeIf {
             method.body!!.text.length < MAX_BODY_LENGTH
         } ?: return null
+        if (statement !is PsiReturnStatement && isMultiLineBlockStatement(statement)) {
+            return null
+        }
 
         val singleExpression = getAnyExpression(single.children.first(), document)
 
@@ -36,6 +39,13 @@ object SingleExpressionFunctionExt : BaseExtension() {
             onSingleExpressionReturn(it, method, singleExpression, document)
         } ?: onSingleExpressionNoReturn(statement, method, singleExpression)
     }
+
+    /** `{ if (…) {` joined onto the method line would leave a multi-line block hanging off it. */
+    private fun isMultiLineBlockStatement(statement: PsiStatement): Boolean =
+        statement.textContains('\n') && (
+            statement is PsiIfStatement || statement is PsiLoopStatement || statement is PsiTryStatement ||
+                statement is PsiSwitchStatement || statement is PsiSynchronizedStatement
+            )
 
     private fun onSingleExpressionNoReturn(
         statement: PsiStatement,

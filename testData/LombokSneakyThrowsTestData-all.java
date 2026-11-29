@@ -37,13 +37,13 @@ public class LombokSneakyThrowsTestData {
         }</fold></fold>
     }</fold>
 
-    <fold text='@SneakyThrows(UncheckedIOException) p' expand='true'>p</fold>ublic void delete(Path file) <fold text='{...}' expand='true'>{<fold text=' ' expand='true'>
-        </fold><fold text='' expand='true'>try </fold><fold text='' expand='true'><fold text='{...}' expand='true'>{</fold><fold text='' expand='true'>
+    <fold text='@SneakyThrows(UncheckedIOException) p' expand='true'>p</fold>ublic void delete(Path file) <fold text='{...}' expand='true'>{
+        <fold text='' expand='true'>try </fold><fold text='' expand='true'><fold text='{...}' expand='true'>{</fold><fold text='' expand='true'>
             </fold>Files.delete(file);<fold text='' expand='true'>
         </fold><fold text='' expand='true'>}</fold></fold><fold text='' expand='true'> catch <fold text='' expand='false'>(</fold>IOException e<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
             throw <fold text='' expand='false'>new </fold>UncheckedIOException(e);
-        }</fold></fold><fold text=' ' expand='true'>
-    </fold>}</fold>
+        }</fold></fold>
+    }</fold>
 
     public void notWholeBody(Path file) <fold text='{...}' expand='true'>{
         <fold text='' expand='false'>System.out.</fold>println(file);

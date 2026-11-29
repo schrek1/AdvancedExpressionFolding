@@ -93,13 +93,13 @@ public class GuardIfOneLinerTestData {
         return items;
     }</fold>
 
-    String withElse(String name) <fold text='{...}' expand='true'>{<fold text=' ' expand='true'>
-        </fold>if <fold text='' expand='false'>(</fold>name == null<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
+    String withElse(String name) <fold text='{...}' expand='true'>{
+        if <fold text='' expand='false'>(</fold>name == null<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
             return null;
         }</fold> else <fold text='{...}' expand='true'>{
             return name.trim();
-        }</fold><fold text=' ' expand='true'>
-    </fold>}</fold>
+        }</fold>
+    }</fold>
 
     String elseIfChain(int code) <fold text='{...}' expand='true'>{
         if <fold text='' expand='false'>(</fold>code == 0<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{

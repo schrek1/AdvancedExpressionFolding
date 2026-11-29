@@ -121,11 +121,11 @@ public class EmojifyTestData {
             </fold></fold>counter++<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
         </fold>}</fold>
 
-        public void incrementWithBlock() <fold text='{...}' expand='true'>{<fold text=' ' expand='true'>
-            </fold>synchronized (this) <fold text='{...}' expand='true'>{
+        public void incrementWithBlock() <fold text='{...}' expand='true'>{
+            synchronized (this) <fold text='{...}' expand='true'>{
                 counter++;
-            }</fold><fold text=' ' expand='true'>
-        </fold>}</fold>
+            }</fold>
+        }</fold>
     }</fold>
 
     <fold text='@AllArgsConstructor @Getter @Setter p' expand='false'>p</fold>ublic class TransientVolatileData implements java.io.Serializable <fold text='{...}' expand='true'>{
@@ -227,11 +227,11 @@ public class EmojifyTestData {
     }</fold>
 
     public class EnhancedForLoopUsage <fold text='{...}' expand='true'>{
-        public void iterateList(java.util.List<String> list) <fold text='{...}' expand='true'>{<fold text=' ' expand='true'>
-            </fold>for <fold text='' expand='false'>(</fold><fold text='val' expand='false'>String</fold> item : list<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
+        public void iterateList(java.util.List<String> list) <fold text='{...}' expand='true'>{
+            for <fold text='' expand='false'>(</fold><fold text='val' expand='false'>String</fold> item : list<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
                 <fold text='val' expand='false'>int</fold> length = item.length();
-            }</fold><fold text=' ' expand='true'>
-        </fold>}</fold>
+            }</fold>
+        }</fold>
     }</fold>
 
     public class LambdaExpressionUsage <fold text='{...}' expand='true'>{
@@ -363,13 +363,13 @@ public class EmojifyTestData {
     }</fold>
 
     public class FinalizerUsage <fold text='{...}' expand='true'>{
-        protected void performCleanup() <fold text='{...}' expand='true'>{<fold text=' ' expand='true'>
-            </fold>try {
+        protected void performCleanup() <fold text='{...}' expand='true'>{
+            try {
                 // Cleanup logic
             } finally <fold text='{...}' expand='true'>{
                 completeCleanup();
-            }</fold><fold text=' ' expand='true'>
-        </fold>}</fold>
+            }</fold>
+        }</fold>
 
         protected void completeCleanup() <fold text='{}' expand='true'>{
             // Base cleanup logic
@@ -397,11 +397,11 @@ public class EmojifyTestData {
     }</fold>
 
     public class PatternMatchingInstanceof <fold text='{...}' expand='true'>{
-        public void checkObject(Object obj) <fold text='{...}' expand='true'>{<fold text=' ' expand='true'>
-            </fold>if <fold text='' expand='false'>(</fold>obj <fold text='is' expand='false'>instanceof</fold> String str<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
+        public void checkObject(Object obj) <fold text='{...}' expand='true'>{
+            if <fold text='' expand='false'>(</fold>obj <fold text='is' expand='false'>instanceof</fold> String str<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
                 <fold text='val' expand='false'>int</fold> length = str.length();
-            }</fold><fold text=' ' expand='true'>
-        </fold>}</fold>
+            }</fold>
+        }</fold>
     }</fold>
 
     public class SealedClassUsage <fold text='{...}' expand='true'>{
@@ -454,11 +454,11 @@ public class EmojifyTestData {
                 </fold></fold><fold text='val' expand='false'>String</fold> field = null;<fold text=' ' expand='true'><fold text=' }' expand='false'>
             </fold>}</fold>
 
-            public void methodWithNullCheck(String input) <fold text='{...}' expand='true'>{<fold text=' ' expand='true'>
-                </fold><fold text='' expand='false'>if (</fold>input<fold text=' ?: ' expand='false'> == null) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
+            public void methodWithNullCheck(String input) <fold text='{...}' expand='true'>{
+                <fold text='' expand='false'>if (</fold>input<fold text=' ?: ' expand='false'> == null) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
                     </fold>return<fold text='' expand='false'>;
-                }</fold></fold><fold text=' ' expand='true'>
-            </fold>}</fold>
+                }</fold></fold>
+            }</fold>
 
             public String methodWithNullTernary(String input)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
                 </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold><fold text='' expand='false'>input != null ? </fold>input<fold text='' expand='false'> : null</fold><fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>

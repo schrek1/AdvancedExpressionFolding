@@ -12,15 +12,15 @@ public class SingleStatementIfOneLinerTestData {
     }</fold>
 
     static class Validator <fold text='{...}' expand='true'>{
-        List<String> validate(String field)<fold text=' { ' expand='false'> {
-            </fold>return List.of(field);<fold text=' }' expand='false'>
-        }</fold>
+        List<String> validate(String field)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
+            </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>List.of(field)<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
+        </fold>}</fold>
     }</fold>
 
     static class InvalidOrderException extends RuntimeException <fold text='{...}' expand='true'>{
-        InvalidOrderException(Set<String> violations)<fold text=' { ' expand='false'> {
-            </fold>super(violations<fold text='' expand='false'>.toString()</fold>);<fold text=' }' expand='false'>
-        }</fold>
+        InvalidOrderException(Set<String> violations)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
+            </fold></fold>super(violations<fold text='' expand='false'>.toString()</fold>)<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
+        </fold>}</fold>
     }</fold>
 
     // independent checks, each with one statement

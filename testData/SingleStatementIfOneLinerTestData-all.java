@@ -69,34 +69,34 @@ public class SingleStatementIfOneLinerTestData {
     }</fold>
 
     // a comment inside keeps the block
-    void commented(List<String> errors) <fold text='{...}' expand='true'>{<fold text=' ' expand='true'>
-        </fold>if <fold text='' expand='false'>(</fold>errors.<fold text='e' expand='false'>isE</fold>mpty<fold text='' expand='false'>()</fold><fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
+    void commented(List<String> errors) <fold text='{...}' expand='true'>{
+        if <fold text='' expand='false'>(</fold>errors.<fold text='e' expand='false'>isE</fold>mpty<fold text='' expand='false'>()</fold><fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
             // nothing to report
             errors<fold text=' += ' expand='false'>.add(</fold>"none"<fold text='' expand='false'>)</fold>;
-        }</fold><fold text=' ' expand='true'>
-    </fold>}</fold>
+        }</fold>
+    }</fold>
 
     // a nested statement in the body keeps the block
-    void nested(List<String> errors, List<String> names) <fold text='{...}' expand='true'>{<fold text=' ' expand='true'>
-        </fold>if <fold text='' expand='false'>(</fold><fold text='' expand='false'>!</fold>names.<fold text='isNotEmpty' expand='false'>isEmpty</fold>()<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
+    void nested(List<String> errors, List<String> names) <fold text='{...}' expand='true'>{
+        if <fold text='' expand='false'>(</fold><fold text='' expand='false'>!</fold>names.<fold text='isNotEmpty' expand='false'>isEmpty</fold>()<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
             names.forEach<fold text='' expand='false'>(name -></fold> <fold text='{...}' expand='true'>{ errors<fold text=' += ' expand='false'>.add(</fold><fold text='it' expand='false'>name</fold><fold text='' expand='false'>)</fold>; }</fold><fold text='' expand='false'>)</fold>;
-        }</fold><fold text=' ' expand='true'>
-    </fold>}</fold>
+        }</fold>
+    }</fold>
 
     // two statements keep the block
-    void two(List<String> errors) <fold text='{...}' expand='true'>{<fold text=' ' expand='true'>
-        </fold>if <fold text='' expand='false'>(</fold>errors.<fold text='e' expand='false'>isE</fold>mpty<fold text='' expand='false'>()</fold><fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
+    void two(List<String> errors) <fold text='{...}' expand='true'>{
+        if <fold text='' expand='false'>(</fold>errors.<fold text='e' expand='false'>isE</fold>mpty<fold text='' expand='false'>()</fold><fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
             errors<fold text=' += ' expand='false'>.add(</fold>"none"<fold text='' expand='false'>)</fold>;
             errors<fold text=' += ' expand='false'>.add(</fold>"really none"<fold text='' expand='false'>)</fold>;
-        }</fold><fold text=' ' expand='true'>
-    </fold>}</fold>
+        }</fold>
+    }</fold>
 
     // an else keeps the block
-    void withElse(List<String> errors) <fold text='{...}' expand='true'>{<fold text=' ' expand='true'>
-        </fold>if <fold text='' expand='false'>(</fold>errors.<fold text='e' expand='false'>isE</fold>mpty<fold text='' expand='false'>()</fold><fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
+    void withElse(List<String> errors) <fold text='{...}' expand='true'>{
+        if <fold text='' expand='false'>(</fold>errors.<fold text='e' expand='false'>isE</fold>mpty<fold text='' expand='false'>()</fold><fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
             errors<fold text=' += ' expand='false'>.add(</fold>"none"<fold text='' expand='false'>)</fold>;
         }</fold> else <fold text='{...}' expand='true'>{
             errors.clear();
-        }</fold><fold text=' ' expand='true'>
-    </fold>}</fold>
+        }</fold>
+    }</fold>
 }

@@ -53,13 +53,13 @@ public class InstanceofSwitchTestData {
         return "";
     }</fold>
 
-    String singleCheckWithElse(Object value) <fold text='{...}' expand='true'>{<fold text=' ' expand='true'>
-        </fold>if <fold text='' expand='false'>(</fold>value <fold text='is' expand='false'>instanceof</fold> String text<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
+    String singleCheckWithElse(Object value) <fold text='{...}' expand='true'>{
+        if <fold text='' expand='false'>(</fold>value <fold text='is' expand='false'>instanceof</fold> String text<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
             return text;
         }</fold> else <fold text='{...}' expand='true'>{
             return "";
-        }</fold><fold text=' ' expand='true'>
-    </fold>}</fold>
+        }</fold>
+    }</fold>
 
     String differentVariables(Object first, Object second) <fold text='{...}' expand='true'>{
         if <fold text='' expand='false'>(</fold>first <fold text='is' expand='false'>instanceof</fold> String text<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{

@@ -12,15 +12,11 @@ public class SingleStatementIfOneLinerTestData {
     }
 
     static class Validator {
-        List<String> validate(String field) {
-            return List.of(field);
-        }
+        List<String> validate(String field) { List.of(field) }
     }
 
     static class InvalidOrderException extends RuntimeException {
-        InvalidOrderException(Set<String> violations) {
-            super(violations);
-        }
+        InvalidOrderException(Set<String> violations) { super(violations) }
     }
 
     // independent checks, each with one statement
