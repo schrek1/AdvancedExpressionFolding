@@ -5,27 +5,27 @@ import java.time.LocalDate;
 @SuppressWarnings("ALL")
 public class LetReturnIt {
     static String buildExpression(String someString) <fold text='{...}' expand='true'>{
-        <fold text='' expand='true'><fold text='val' expand='false'>String</fold> var1 = </fold>getData(someString)<fold text='?.let { return it }' expand='true'>;
+        <fold text='' expand='false'><fold text='val' expand='false'>String</fold> var1 = </fold>getData(someString)<fold text='?.let { return it }' expand='false'>;
         if (var1 != null) <fold text='{...}' expand='true'>{
             return var1;
         }</fold></fold>
-        <fold text='' expand='true'><fold text='val' expand='false'>String</fold> var2 = </fold>getData(someString)<fold text=' ?: return null' expand='true'>;
+        <fold text='' expand='false'><fold text='val' expand='false'>String</fold> var2 = </fold>getData(someString)<fold text=' ?: return null' expand='false'>;
         if (var2 == null) <fold text='{...}' expand='true'>{
             return null;
         }</fold></fold>
-        <fold text='val' expand='false'>String</fold> var4 = getData(someString)<fold text='?.let { return it }' expand='true'>;
+        <fold text='val' expand='false'>String</fold> var4 = getData(someString)<fold text='?.let { return it }' expand='false'>;
         if (var4 != null) <fold text='{...}' expand='true'>{
             return var4;
         }</fold></fold>
         var4<fold text='' expand='false'>.toString()</fold>;
-        <fold text='val' expand='false'>String</fold> var5 = getData(someString)<fold text=' ?: return null' expand='true'>;
+        <fold text='val' expand='false'>String</fold> var5 = getData(someString)<fold text=' ?: return null' expand='false'>;
         if (var5 == null) <fold text='{...}' expand='true'>{
             return null;
         }</fold></fold>
         System.out.println(var5 + "1");
 
 
-        <fold text='val' expand='false'>String</fold> var6 = getData(someString)<fold text=' ?: return null' expand='true'>;
+        <fold text='val' expand='false'>String</fold> var6 = getData(someString)<fold text=' ?: return null' expand='false'>;
         if (var6 == null) <fold text='{...}' expand='true'>{
             return null;
         }</fold></fold>
@@ -39,7 +39,7 @@ public class LetReturnIt {
         }</fold>
 
 
-        <fold text='val' expand='false'>String</fold> var7 = getData(someString)<fold text='?.let { return it }' expand='true'>;
+        <fold text='val' expand='false'>String</fold> var7 = getData(someString)<fold text='?.let { return it }' expand='false'>;
         if (var7 != null) <fold text='{...}' expand='true'>{
             return var7;
         }</fold></fold>

@@ -101,7 +101,6 @@ object LetReturnExt : IKotlinLanguageState by State()() {
 
         val foldVariable = !isLocalVariableUsed(block, variable, index)
 
-        val ifParent = element.parent
         val methodCallComma = methodCall.nextSibling
 
         val declarationRange = (declaration.start()..methodCall.start()).toTextRange()
@@ -109,14 +108,12 @@ object LetReturnExt : IKotlinLanguageState by State()() {
         return if (notEquals) {
             LetReturnIt(
                 element, element.textRange,
-                declaration, declarationRange,
-                ifParent, letRange, foldVariable
+                declarationRange, letRange, foldVariable
             )
         } else {
             ElvisReturnNull(
                 element, element.textRange,
-                declaration, declarationRange,
-                ifParent, letRange, foldVariable
+                declarationRange, letRange, foldVariable
             )
         }
     }
