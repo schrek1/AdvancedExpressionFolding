@@ -19,6 +19,7 @@ interface IExpressionCollapseState {
     var requireNonNullElseElvis: Boolean
     var mapAndEmptyCollectionLiterals: Boolean
     var setterNamedArguments: Boolean
+    var mapEntryLiterals: Boolean
 }
 
 data class ExpressionCollapseState(
@@ -40,4 +41,5 @@ data class ExpressionCollapseState(
     override var requireNonNullElseElvis: Boolean = true,
     override var mapAndEmptyCollectionLiterals: Boolean = true,
     override var setterNamedArguments: Boolean = true,
+    override var mapEntryLiterals: Boolean = true,
 ) : IExpressionCollapseState

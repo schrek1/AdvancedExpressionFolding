@@ -20,16 +20,19 @@ import org.junit.jupiter.api.Test
 class MapLiteralHintsTest : BaseTest() {
 
     private var mapLiteralsBeforeTest = false
+    private var mapEntriesBeforeTest = false
 
     @BeforeEach
     fun enableMapLiterals() {
         mapLiteralsBeforeTest = state.mapAndEmptyCollectionLiterals
         state.mapAndEmptyCollectionLiterals = true
+        mapEntriesBeforeTest = state.mapEntryLiterals
     }
 
     @AfterEach
     fun restoreMapLiterals() {
         state.mapAndEmptyCollectionLiterals = mapLiteralsBeforeTest
+        state.mapEntryLiterals = mapEntriesBeforeTest
     }
 
     @Test
@@ -157,6 +160,33 @@ class MapLiteralHintsTest : BaseTest() {
 
         // THEN - it is hidden
         assertEquals(true, setHint)
+    }
+
+    @Test
+    fun suppressed_mapEntryArguments_keyAndValueHintsHidden() {
+        // GIVEN - a Map.entry folded into `key: value`
+        state.mapEntryLiterals = true
+        configure("""Map.Entry<String, Integer> cpu = Map.entry("cpu", 4);""")
+
+        // WHEN - the k: and v: hints of its arguments are checked
+        val keyHint = isSuppressedAt("\"cpu\"")
+        val valueHint = isSuppressedAt("4)")
+
+        // THEN - both are hidden
+        assertEquals(listOf(true, true), listOf(keyHint, valueHint))
+    }
+
+    @Test
+    fun suppressed_mapEntriesOptionOff_hintsStay() {
+        // GIVEN - map entry literals are off, so Map.entry stays as written
+        state.mapEntryLiterals = false
+        configure("""Map.Entry<String, Integer> cpu = Map.entry("cpu", 4);""")
+
+        // WHEN - its k: hint is checked
+        val keyHint = isSuppressedAt("\"cpu\"")
+
+        // THEN - Java's hint stays
+        assertEquals(false, keyHint)
     }
 
     @Test

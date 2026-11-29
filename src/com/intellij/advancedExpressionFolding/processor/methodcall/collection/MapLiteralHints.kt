@@ -39,13 +39,15 @@ class MapLiteralPairIndexInlayProvider : InlayHintsProvider {
 class CollectionLiteralParameterHintsSuppressor : ParameterNameHintsSuppressor {
 
     override fun isSuppressedFor(file: PsiFile, inlayInfo: InlayInfo): Boolean {
-        if (!mapLiteralsOn()) return false
+        val mapEntriesOn = mapEntryLiteralsOn()
+        if (!mapLiteralsOn() && !mapEntriesOn) return false
         val offset = inlayInfo.offset
         val argument = generateSequence(file.findElementAt(offset)) { it.parent }
             .takeWhile { it.textRange.startOffset == offset }
             .lastOrNull() ?: return false
         val call = (argument.parent as? PsiExpressionList)?.parent as? PsiMethodCallExpression ?: return false
-        return COLLECTION_FACTORIES.any { call.isQualifiedNonEmptyOf(it) }
+        return (mapLiteralsOn() && COLLECTION_FACTORIES.any { call.isQualifiedNonEmptyOf(it) }) ||
+            (mapEntriesOn && call.isMapEntryFactory())
     }
 }
 
@@ -53,6 +55,15 @@ private fun mapLiteralsOn(): Boolean {
     val state = AdvancedExpressionFoldingSettings.getInstance().state
     return state.globalOn && state.mapAndEmptyCollectionLiterals
 }
+
+private fun mapEntryLiteralsOn(): Boolean {
+    val state = AdvancedExpressionFoldingSettings.getInstance().state
+    return state.globalOn && state.mapEntryLiterals
+}
+
+private fun PsiMethodCallExpression.isMapEntryFactory(): Boolean =
+    methodExpression.referenceName in listOf("entry", "ofEntries") &&
+        resolveMethod()?.containingClass?.qualifiedName == "java.util.Map"
 
 private val COLLECTION_FACTORIES = listOf("java.util.Map", "java.util.List", "java.util.Set")
 

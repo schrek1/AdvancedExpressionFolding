@@ -45,6 +45,9 @@ interface ExpressionCollapseFoldingTest : FoldingTestSection {
         testCase.runFoldingTest(foldingState()::mapAndEmptyCollectionLiterals)
 
     @Test
+    fun mapEntryLiteralsTestData() = testCase.runFoldingTest(foldingState()::mapEntryLiterals)
+
+    @Test
     fun listOfLiteralTestData() = testCase.runFoldingTest(
         foldingState()::mapAndEmptyCollectionLiterals,
         foldingState()::getExpressionsCollapse,

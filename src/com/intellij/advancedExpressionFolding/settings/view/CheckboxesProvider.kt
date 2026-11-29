@@ -503,6 +503,11 @@ abstract class CheckboxesProvider {
             example(KotlinMathTestData::class)
             link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#kotlinmathfunctions")
         }
+
+        registerCheckbox(state::mapEntryLiterals, "Map entries: Map.entry(k, v) as k: v, Map.ofEntries(...) as [k: v]") {
+            example(MapEntryLiteralsTestData::class)
+            link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#mapentryliterals")
+        }
         // NEW OPTION
         registerCheckbox(state::memoryImprovement, "Memory improvements")
         registerCheckbox(state::experimental, "Experimental features") {
