@@ -2,11 +2,14 @@ package com.intellij.advancedExpressionFolding.inlay
 
 import com.intellij.advancedExpressionFolding.folding.BaseTest
 import com.intellij.ide.highlighter.JavaHighlightingColors
+import com.intellij.openapi.editor.DefaultLanguageHighlighterColors
+import com.intellij.openapi.editor.HighlighterColors
 import com.intellij.openapi.editor.colors.EditorColorsScheme
 import com.intellij.openapi.editor.colors.TextAttributesKey
 import com.intellij.openapi.editor.markup.TextAttributes
 import com.intellij.testFramework.runInEdtAndWait
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import java.awt.Color
@@ -92,6 +95,29 @@ class PlaceholderWordsTest : BaseTest() {
 
             // WHEN / THEN - `it` takes that key
             assertEquals(closureKey, PlaceholderWords.keyFor("it", scheme))
+        }
+    }
+
+    @Test
+    fun keyFor_schemeWithoutColourForFunctionsAndParameters_usesDefaultTextColour() {
+        runInEdtAndWait {
+            // GIVEN - a scheme like plain Darcula: no foreground for function calls, parameters or the Kotlin keys
+            val scheme = scheme()
+            val withoutColour = TextAttributes(null, null, null, null, Font.BOLD)
+            listOf(
+                DefaultLanguageHighlighterColors.FUNCTION_CALL,
+                DefaultLanguageHighlighterColors.PARAMETER,
+                TextAttributesKey.find("KOTLIN_EXTENSION_FUNCTION_CALL"),
+                TextAttributesKey.find("KOTLIN_CLOSURE_DEFAULT_PARAMETER"),
+                TextAttributesKey.find("CUSTOM_KOTLIN_INFIX_FUN"),
+            ).forEach { key -> scheme.setAttributes(key, withoutColour) }
+
+            // WHEN - function, infix and parameter words are looked up
+            val keys = listOf("let", "step", "it").map { PlaceholderWords.keyFor(it, scheme) }
+
+            // THEN - they take the scheme's default text colour, which is a real colour and not the placeholder grey
+            assertEquals(List(3) { HighlighterColors.TEXT }, keys)
+            assertNotNull(scheme.getAttributes(HighlighterColors.TEXT).foregroundColor)
         }
     }
 }

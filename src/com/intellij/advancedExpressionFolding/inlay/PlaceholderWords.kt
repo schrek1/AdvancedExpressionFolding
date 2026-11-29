@@ -2,6 +2,7 @@ package com.intellij.advancedExpressionFolding.inlay
 
 import com.intellij.ide.highlighter.JavaHighlightingColors
 import com.intellij.openapi.editor.DefaultLanguageHighlighterColors
+import com.intellij.openapi.editor.HighlighterColors
 import com.intellij.openapi.editor.colors.EditorColorsScheme
 import com.intellij.openapi.editor.colors.TextAttributesKey
 
@@ -29,11 +30,15 @@ internal object PlaceholderWords {
 
     fun keyFor(placeholder: String, scheme: EditorColorsScheme): TextAttributesKey? = when (placeholder.trim()) {
         in keywords -> JavaHighlightingColors.KEYWORD
-        in functions -> functionKey(scheme)
-        in infixFunctions -> definedKey(scheme, CUSTOM_KOTLIN_INFIX_FUN) ?: functionKey(scheme)
-        "it" -> definedKey(scheme, KOTLIN_CLOSURE_DEFAULT_PARAMETER) ?: DefaultLanguageHighlighterColors.PARAMETER
+        in functions -> withColour(scheme, functionKey(scheme))
+        in infixFunctions -> withColour(scheme, definedKey(scheme, CUSTOM_KOTLIN_INFIX_FUN) ?: functionKey(scheme))
+        "it" -> withColour(scheme, definedKey(scheme, KOTLIN_CLOSURE_DEFAULT_PARAMETER) ?: DefaultLanguageHighlighterColors.PARAMETER)
         else -> null
     }
+
+    /** Plain Darcula gives function calls and parameters no colour of their own; they then read as normal code, not as the grey placeholder. */
+    private fun withColour(scheme: EditorColorsScheme, key: TextAttributesKey): TextAttributesKey =
+        if (scheme.getAttributes(key)?.foregroundColor != null) key else HighlighterColors.TEXT
 
     private fun functionKey(scheme: EditorColorsScheme): TextAttributesKey =
         definedKey(scheme, KOTLIN_EXTENSION_FUNCTION_CALL) ?: DefaultLanguageHighlighterColors.FUNCTION_CALL
