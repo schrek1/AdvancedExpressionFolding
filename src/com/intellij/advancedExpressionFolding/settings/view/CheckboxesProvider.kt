@@ -528,6 +528,11 @@ abstract class CheckboxesProvider {
             example(TernaryChainWhenTestData::class)
             link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#ternarychainaswhen")
         }
+
+        registerCheckbox(state::instanceofSwitchGuard, "Guard of an instanceof switch case as when") {
+            example(InstanceofSwitchTestData::class)
+            link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#instanceofswitchguard")
+        }
         // NEW OPTION
         registerCheckbox(state::memoryImprovement, "Memory improvements")
         registerCheckbox(state::experimental, "Experimental features") {

@@ -71,7 +71,44 @@ public class InstanceofSwitchTestData {
     }</fold>
 
     String guardedCondition(Object value) <fold text='{...}' expand='true'>{
-        if <fold text='' expand='false'>(</fold>value <fold text='is' expand='false'>instanceof</fold> String text && <fold text='' expand='false'>!</fold>text.<fold text='isNotEmpty' expand='false'>isEmpty</fold>()<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
+        <fold text='case' expand='false'>if (value instanceof</fold> String text <fold text='when' expand='false'>&&</fold> <fold text='' expand='false'>!</fold>text.<fold text='isNotEmpty' expand='false'>isEmpty</fold>()<fold text=' ->' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return text;
+        <fold text='' expand='false'>}</fold></fold><fold text='case' expand='false'> else if (value instanceof</fold> Integer number<fold text=' ->' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return "number <fold text='$' expand='false'>" + </fold>number<fold text='";' expand='false'>;</fold>
+        }</fold>
+        return "";
+    }</fold>
+
+    double guardedCases(Shape shape) <fold text='{...}' expand='true'>{
+        <fold text='case' expand='false'>if (shape instanceof</fold> Circle c <fold text='when' expand='false'>&&</fold> c.<fold text='r' expand='false'>r()</fold> > 0<fold text=' ->' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return c.<fold text='r' expand='false'>r()</fold>;
+        <fold text='' expand='false'>}</fold></fold><fold text='case' expand='false'> else if (shape instanceof</fold> Square s <fold text='when' expand='false'>&&</fold> s.<fold text='side' expand='false'>side()</fold> > 0 && s.<fold text='side' expand='false'>side()</fold> < 100<fold text=' ->' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return s.<fold text='side' expand='false'>side()</fold>;
+        <fold text='' expand='false'>}</fold></fold><fold text='' expand='false'> </fold><fold text='default' expand='false'>else</fold> <fold text='-> ' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return 0;
+        }</fold>
+    }</fold>
+
+    String guardWithoutBinding(Object value, int limit) <fold text='{...}' expand='true'>{
+        <fold text='case' expand='false'>if (value instanceof</fold> String <fold text='_ when' expand='false'>&&</fold> limit > 0<fold text=' ->' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return "text";
+        <fold text='' expand='false'>}</fold></fold><fold text='case' expand='false'> else if (value instanceof</fold> Integer number<fold text=' ->' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return "number <fold text='$' expand='false'>" + </fold>number<fold text='";' expand='false'>;</fold>
+        }</fold>
+        return "";
+    }</fold>
+
+    String guardInOrChain(Object value) <fold text='{...}' expand='true'>{
+        if <fold text='' expand='false'>(</fold>value <fold text='is' expand='false'>instanceof</fold> String text || value == null<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
+            return "text";
+        }</fold> else if <fold text='' expand='false'>(</fold>value <fold text='is' expand='false'>instanceof</fold> Integer number<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
+            return "number <fold text='$' expand='false'>" + </fold>number<fold text='";' expand='false'>;</fold>
+        }</fold>
+        return "";
+    }</fold>
+
+    String guardInParentheses(Object value) <fold text='{...}' expand='true'>{
+        if <fold text='' expand='false'>(</fold>(value <fold text='is' expand='false'>instanceof</fold> String text) && <fold text='' expand='false'>!</fold>text.<fold text='isNotEmpty' expand='false'>isEmpty</fold>()<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
             return text;
         }</fold> else if <fold text='' expand='false'>(</fold>value <fold text='is' expand='false'>instanceof</fold> Integer number<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
             return "number <fold text='$' expand='false'>" + </fold>number<fold text='";' expand='false'>;</fold>

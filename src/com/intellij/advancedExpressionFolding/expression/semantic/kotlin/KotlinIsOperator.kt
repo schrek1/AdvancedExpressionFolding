@@ -13,6 +13,7 @@ import com.intellij.psi.PsiIfStatement
 import com.intellij.psi.PsiInstanceOfExpression
 import com.intellij.psi.PsiJavaToken
 import com.intellij.psi.PsiParenthesizedExpression
+import com.intellij.psi.PsiPolyadicExpression
 import com.intellij.psi.PsiPrefixExpression
 
 /**
@@ -43,7 +44,8 @@ class KotlinIsOperator private constructor(
     companion object {
         fun create(keyword: PsiJavaToken): KotlinIsOperator? {
             val check = keyword.parent as? PsiInstanceOfExpression ?: return null
-            if ((check.parent as? PsiIfStatement)?.let(InstanceofSwitchExpression::foldsAsSwitch) == true) {
+            val guarded = (check.parent as? PsiPolyadicExpression)?.takeIf { it.operands.first() == check }
+            if (((guarded ?: check).parent as? PsiIfStatement)?.let(InstanceofSwitchExpression::foldsAsSwitch) == true) {
                 return null
             }
             val negation = ((check.parent as? PsiParenthesizedExpression)?.parent as? PsiPrefixExpression)

@@ -79,6 +79,43 @@ public class InstanceofSwitchTestData {
         return "";
     }
 
+    double guardedCases(Shape shape) {
+        if (shape instanceof Circle c && c.r() > 0) {
+            return c.r();
+        } else if (shape instanceof Square s && s.side() > 0 && s.side() < 100) {
+            return s.side();
+        } else {
+            return 0;
+        }
+    }
+
+    String guardWithoutBinding(Object value, int limit) {
+        if (value instanceof String && limit > 0) {
+            return "text";
+        } else if (value instanceof Integer number) {
+            return "number " + number;
+        }
+        return "";
+    }
+
+    String guardInOrChain(Object value) {
+        if (value instanceof String text || value == null) {
+            return "text";
+        } else if (value instanceof Integer number) {
+            return "number " + number;
+        }
+        return "";
+    }
+
+    String guardInParentheses(Object value) {
+        if ((value instanceof String text) && !text.isEmpty()) {
+            return text;
+        } else if (value instanceof Integer number) {
+            return "number " + number;
+        }
+        return "";
+    }
+
     String otherConditionInChain(Object value) {
         if (value instanceof String text) {
             return text;

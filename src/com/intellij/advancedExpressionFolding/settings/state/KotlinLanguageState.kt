@@ -34,6 +34,7 @@ interface IKotlinLanguageState {
     var kotlinStdlibExtensions: Boolean
     var kotlinMathFunctions: Boolean
     var kotlinElvisJump: Boolean
+    var instanceofSwitchGuard: Boolean
 }
 
 data class KotlinLanguageState(
@@ -70,4 +71,5 @@ data class KotlinLanguageState(
     override var kotlinStdlibExtensions: Boolean = true,
     override var kotlinMathFunctions: Boolean = true,
     override var kotlinElvisJump: Boolean = true,
+    override var instanceofSwitchGuard: Boolean = true,
 ) : IKotlinLanguageState
