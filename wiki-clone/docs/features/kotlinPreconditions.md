@@ -8,6 +8,10 @@ Shows argument and state checks the way Kotlin writes them.
 - Any other `throw new IllegalStateException(message)` becomes `error(message)`.
 - `Objects.requireNonNull(value)` becomes `value!!` (a variable, method call or array element; any other expression keeps `requireNotNull(value)`).
 - `Objects.requireNonNull(value, message)` becomes `requireNotNull(value) { message }`.
+- Guava `Preconditions.checkNotNull` and a project's own helper are folded the same way. A helper is a static method named
+  `requireNotNull`, `requireNonNull` or `checkNotNull` whose source only checks its first parameter for null (an `if`
+  with `throw`, `checkArgument` / `checkState`, `Objects.requireNonNull`, or a call to another such overload) and returns it.
+  The exception it throws does not change the display. A same-named method that does anything else is left alone.
 
 The condition is shown negated, written out when that is exactly equivalent, otherwise as `!(...)`:
 

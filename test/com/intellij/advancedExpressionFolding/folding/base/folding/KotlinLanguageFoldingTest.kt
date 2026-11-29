@@ -1,5 +1,6 @@
 package com.intellij.advancedExpressionFolding.folding.base.folding
 
+import com.intellij.advancedExpressionFolding.folding.util.GUAVA_PRECONDITIONS_STUBS
 import com.intellij.advancedExpressionFolding.folding.util.NULL_OR_EMPTY_UTILITY_STUBS
 import com.intellij.codeInsight.folding.JavaCodeFoldingSettings
 import org.junit.jupiter.api.Disabled
@@ -23,6 +24,12 @@ interface KotlinLanguageFoldingTest : FoldingTestSection {
 
     @Test
     fun kotlinPreconditionsTestData() = testCase.runFoldingTest(foldingState()::kotlinPreconditions)
+
+    @Test
+    fun customNullChecksTestData() {
+        testCase.addLibraryStubs(*GUAVA_PRECONDITIONS_STUBS)
+        testCase.runFoldingTest(foldingState()::kotlinPreconditions)
+    }
 
     @Test
     fun withLockTestData() = testCase.runFoldingTest(foldingState()::kotlinWithLock)
