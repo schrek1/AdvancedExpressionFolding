@@ -27,7 +27,7 @@ class VariableBuilder : BuildExpression<PsiVariable>(PsiVariable::class.java) {
             (element.parent is PsiDeclarationStatement || element.parent is PsiForeachStatement)
 
     override fun buildExpression(element: PsiVariable, document: Document, synthetic: Boolean) =
-        PsiVariableExt.getVariableDeclaration(element)
+        PsiVariableExt.getVariableDeclaration(element, document)
 }
 
 class CodeBlockBuilder : BuildExpression<PsiCodeBlock>(PsiCodeBlock::class.java) {

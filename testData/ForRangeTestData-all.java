@@ -5,14 +5,14 @@ import java.util.List;</fold>
 
 public class ForRangeTestData {
         public static void main(String[] args) <fold text='{...}' expand='true'>{
-                for <fold text='val (' expand='false'>(<fold text='val' expand='false'>int</fold> </fold>i = 0; i < args.length; i++) <fold text='{...}' expand='true'>{
+                for <fold text='val (' expand='false'>(int </fold>i = 0; i < args.length; i++) <fold text='{...}' expand='true'>{
                         <fold text='val' expand='false'>String</fold> arg<fold text=' : ' expand='false'> = </fold>args<fold text=') {
 ' expand='false'>
                                 [i];</fold>
                 <fold text='' expand='false'>System.out.</fold>println(arg);
                 <fold text='' expand='false'>System.out.</fold>println(i);
         }</fold>
-                for <fold text='' expand='false'>(</fold><fold text='val' expand='false'>int</fold> i = 0; i < args.length; i++) <fold text='{...}' expand='true'>{
+                for <fold text='' expand='false'>(</fold>int i = 0; i < args.length; i++) <fold text='{...}' expand='true'>{
                         <fold text='val' expand='false'>String</fold> arg<fold text=' : ' expand='false'> = </fold>args<fold text=' {
 ' expand='false'>
                                 [i];</fold>
@@ -25,13 +25,13 @@ public class ForRangeTestData {
                         <fold text='' expand='false'>System.out.</fold>println(i);
         }</fold>
                         <fold text='val' expand='false'>List<String></fold> list = <fold text='[]' expand='false'>new ArrayList<>()</fold>;
-                for <fold text='' expand='false'>(</fold><fold text='val' expand='false'>int</fold> i = 0; i < list.size(); i++) <fold text='{...}' expand='true'>{
+                for <fold text='' expand='false'>(</fold>int i = 0; i < list.size(); i++) <fold text='{...}' expand='true'>{
                         <fold text='val' expand='false'>String</fold> a<fold text=' : ' expand='false'> = </fold>list<fold text=' {
 ' expand='false'><fold text='[' expand='false'>
                                 .get(</fold>i<fold text=']' expand='false'>)</fold>;</fold>
                 <fold text='' expand='false'>System.out.</fold>println(a);
         }</fold>
-                for <fold text='val (' expand='false'>(<fold text='val' expand='false'>int</fold> </fold>i = 0; i < list.size(); i++) <fold text='{...}' expand='true'>{
+                for <fold text='val (' expand='false'>(int </fold>i = 0; i < list.size(); i++) <fold text='{...}' expand='true'>{
                         <fold text='val' expand='false'>String</fold> a<fold text=' : ' expand='false'> = </fold>list<fold text=') {
 ' expand='false'><fold text='[' expand='false'>
                                 .get(</fold>i<fold text=']' expand='false'>)</fold>;</fold>
