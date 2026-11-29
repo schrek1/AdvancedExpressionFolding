@@ -44,14 +44,20 @@ class KotlinIsOperator private constructor(
     companion object {
         fun create(keyword: PsiJavaToken): KotlinIsOperator? {
             val check = keyword.parent as? PsiInstanceOfExpression ?: return null
-            val guarded = (check.parent as? PsiPolyadicExpression)?.takeIf { it.operands.first() == check }
-            if (((guarded ?: check).parent as? PsiIfStatement)?.let(InstanceofSwitchExpression::foldsAsSwitch) == true) {
+            val checkInParentheses = outsideParentheses(check)
+            val guarded = (checkInParentheses.parent as? PsiPolyadicExpression)?.takeIf { it.operands.first() == checkInParentheses }
+            if ((outsideParentheses(guarded ?: checkInParentheses).parent as? PsiIfStatement)
+                    ?.let(InstanceofSwitchExpression::foldsAsSwitch) == true
+            ) {
                 return null
             }
             val negation = ((check.parent as? PsiParenthesizedExpression)?.parent as? PsiPrefixExpression)
                 ?.takeIf { it.operationTokenType == JavaTokenType.EXCL && !isPreconditionCondition(it) }
             return KotlinIsOperator(keyword, negation)
         }
+
+        private fun outsideParentheses(expression: PsiElement): PsiElement =
+            generateSequence(expression) { it.parent as? PsiParenthesizedExpression }.last()
 
         // `require` / `check` already hide the `!(` and `)` of a negated guard condition, so the check reads as `is`.
         private fun isPreconditionCondition(negation: PsiPrefixExpression): Boolean {

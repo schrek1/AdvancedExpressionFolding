@@ -108,10 +108,19 @@ public class InstanceofSwitchTestData {
     }</fold>
 
     String guardInParentheses(Object value) <fold text='{...}' expand='true'>{
-        if <fold text='' expand='false'>(</fold>(value <fold text='is' expand='false'>instanceof</fold> String text) && <fold text='' expand='false'>!</fold>text.<fold text='isNotEmpty' expand='false'>isEmpty</fold>()<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            return text;
-        }</fold> else if <fold text='' expand='false'>(</fold>value <fold text='is' expand='false'>instanceof</fold> Integer number<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            return "number <fold text='$' expand='false'>" + </fold>number<fold text='";' expand='false'>;</fold>
+        <fold text='case' expand='false'>if ((value instanceof</fold> String text<fold text='' expand='false'>)</fold> <fold text='when' expand='false'>&&</fold> <fold text='' expand='false'>!</fold>text.<fold text='isNotEmpty' expand='false'>isEmpty</fold>()<fold text=' ->' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return text;
+        <fold text='' expand='false'>}</fold></fold><fold text='case' expand='false'> else if (value instanceof</fold> Integer number<fold text=' ->' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return "number <fold text='$' expand='false'>" + </fold>number<fold text='";' expand='false'>;</fold>
+        }</fold>
+        return "";
+    }</fold>
+
+    String guardInNestedParentheses(Object value) <fold text='{...}' expand='true'>{
+        <fold text='case' expand='false'>if (((value instanceof</fold> String text<fold text='' expand='false'>))</fold> <fold text='when' expand='false'>&&</fold> text.length() > 3<fold text=' ->' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return text;
+        <fold text='' expand='false'>}</fold></fold><fold text='case' expand='false'> else if ((value instanceof</fold> Integer number<fold text=' ->' expand='false'>))</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return "number <fold text='$' expand='false'>" + </fold>number<fold text='";' expand='false'>;</fold>
         }</fold>
         return "";
     }</fold>

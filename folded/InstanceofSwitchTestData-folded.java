@@ -92,10 +92,15 @@ public class InstanceofSwitchTestData {
     }
 
     String guardInParentheses(Object value) {
-        if ((value instanceof String text) && !text.isEmpty()) {
-            return text;
-        } else if (value instanceof Integer number) {
-            return "number " + number;
+        case String text when !text.isEmpty() -> return text;
+        case Integer number -> return "number " + number;
+        }
+        return "";
+    }
+
+    String guardInNestedParentheses(Object value) {
+        case String text when text.length() > 3 -> return text;
+        case Integer number -> return "number " + number;
         }
         return "";
     }

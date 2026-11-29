@@ -108,10 +108,19 @@ public class InstanceofSwitchTestData {
     }</fold>
 
     String guardInParentheses(Object value) <fold text='{...}' expand='true'>{
-        if ((value instanceof String text) && !text.isEmpty()) <fold text='{...}' expand='true'>{
-            return text;
-        }</fold> else if (value instanceof Integer number) <fold text='{...}' expand='true'>{
-            return "number " + number;
+        <fold text='case' expand='false'>if ((value instanceof</fold> String text<fold text='' expand='false'>)</fold> <fold text='when' expand='false'>&&</fold> !text.isEmpty()<fold text=' ->' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return text;
+        <fold text='' expand='false'>}</fold></fold><fold text='case' expand='false'> else if (value instanceof</fold> Integer number<fold text=' ->' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return "number " + number;
+        }</fold>
+        return "";
+    }</fold>
+
+    String guardInNestedParentheses(Object value) <fold text='{...}' expand='true'>{
+        <fold text='case' expand='false'>if (((value instanceof</fold> String text<fold text='' expand='false'>))</fold> <fold text='when' expand='false'>&&</fold> text.length() > 3<fold text=' ->' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return text;
+        <fold text='' expand='false'>}</fold></fold><fold text='case' expand='false'> else if ((value instanceof</fold> Integer number<fold text=' ->' expand='false'>))</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return "number " + number;
         }</fold>
         return "";
     }</fold>

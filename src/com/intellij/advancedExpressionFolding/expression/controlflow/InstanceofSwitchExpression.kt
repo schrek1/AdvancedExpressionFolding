@@ -25,6 +25,7 @@ import com.intellij.psi.PsiReferenceExpression
 import com.intellij.psi.PsiStatement
 import com.intellij.psi.PsiWhiteSpace
 import com.intellij.psi.util.PsiTreeUtil
+import com.intellij.psi.util.PsiUtil
 
 /**
  * Shows an `if / else if` chain of `instanceof` checks on one variable as a Java pattern switch:
@@ -130,6 +131,7 @@ class InstanceofSwitchExpression private constructor(
         replacement?.let { fold(kept.textRange.startOffset, kept.textRange.endOffset, it) }
 
         // `x instanceof T t && cond`: only the `&&` becomes `when`; the condition stays real code.
+        guard?.patternParentheses?.let { fold(it.startOffset, it.endOffset, "") }
         guard?.guardToken?.let { token ->
             fold(token.textRange.startOffset, token.textRange.endOffset, guard.whenKeyword)
         }
@@ -170,7 +172,14 @@ class InstanceofSwitchExpression private constructor(
         val unnamedBinding: String = if (instanceOf.pattern == null) " _" else ""
 
         /** The `&&` right after the pattern that starts a guard, or null for a bare `instanceof`. */
-        val guardToken: PsiJavaToken? = (condition as? PsiPolyadicExpression)?.getTokenBeforeOperand(condition.operands[1])
+        val guardToken: PsiJavaToken? = (PsiUtil.skipParenthesizedExprDown(condition) as? PsiPolyadicExpression)
+            ?.let { guarded -> guarded.getTokenBeforeOperand(guarded.operands[1]) }
+
+        /** Closing parentheses around the pattern in `(x instanceof T t) && cond`, hidden together with the guard. */
+        val patternParentheses: TextRange? = guardToken?.let {
+            val firstOperand = (PsiUtil.skipParenthesizedExprDown(condition) as PsiPolyadicExpression).operands.first()
+            TextRange(type.textRange.endOffset, firstOperand.textRange.endOffset).takeIf { range -> !range.isEmpty }
+        }
 
         val whenKeyword: String = unnamedBinding.trimStart().let { if (it.isEmpty()) "when" else "$it when" }
 
@@ -250,13 +259,14 @@ class InstanceofSwitchExpression private constructor(
 
         /** The `instanceof` that starts [condition], alone or as the first operand of an `&&` guard; null for any other shape. */
         private fun instanceOfOf(condition: PsiExpression): PsiInstanceOfExpression? {
-            if (condition is PsiInstanceOfExpression) {
-                return condition
+            val unwrapped = PsiUtil.skipParenthesizedExprDown(condition)
+            if (unwrapped is PsiInstanceOfExpression) {
+                return unwrapped
             }
-            if (!instanceofSwitchGuard || condition !is PsiPolyadicExpression || condition.operationTokenType != JavaTokenType.ANDAND) {
+            if (!instanceofSwitchGuard || unwrapped !is PsiPolyadicExpression || unwrapped.operationTokenType != JavaTokenType.ANDAND) {
                 return null
             }
-            return condition.operands.first() as? PsiInstanceOfExpression
+            return PsiUtil.skipParenthesizedExprDown(unwrapped.operands.first()) as? PsiInstanceOfExpression
         }
 
         /** The block's single statement with the full-line comments above it, each on a line of its own. */

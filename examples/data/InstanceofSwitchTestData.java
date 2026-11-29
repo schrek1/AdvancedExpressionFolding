@@ -116,6 +116,15 @@ public class InstanceofSwitchTestData {
         return "";
     }
 
+    String guardInNestedParentheses(Object value) {
+        if (((value instanceof String text)) && text.length() > 3) {
+            return text;
+        } else if ((value instanceof Integer number)) {
+            return "number " + number;
+        }
+        return "";
+    }
+
     String otherConditionInChain(Object value) {
         if (value instanceof String text) {
             return text;
