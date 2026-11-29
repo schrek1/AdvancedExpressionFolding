@@ -3,6 +3,7 @@ package com.intellij.advancedExpressionFolding.expression.controlflow
 import com.intellij.advancedExpressionFolding.expression.Expression
 import com.intellij.advancedExpressionFolding.inlay.VirtualLine
 import com.intellij.advancedExpressionFolding.inlay.VirtualLines
+import com.intellij.advancedExpressionFolding.processor.declaration.PsiVariableExt
 import com.intellij.advancedExpressionFolding.processor.language.kotlin.SingleExpressionFunctionExt
 import com.intellij.lang.folding.FoldingDescriptor
 import com.intellij.openapi.editor.DefaultLanguageHighlighterColors
@@ -12,6 +13,7 @@ import com.intellij.openapi.util.TextRange
 import com.intellij.psi.JavaTokenType
 import com.intellij.psi.PsiAssignmentExpression
 import com.intellij.psi.PsiComment
+import com.intellij.psi.PsiDeclarationStatement
 import com.intellij.psi.PsiConditionalExpression
 import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiErrorElement
@@ -143,7 +145,28 @@ class TernaryChainWhenExpression private constructor(
                 } to ""
             }
             folds += TextRange(end, end + 1) to ""
-            return Plan(chars.subSequence(statementStart, start).toString(), folds)
+            // continuation lines keep the indent of the statement's line, so all branches align under `when {`
+            val baseIndent = indentOf(chars, lineStart)
+            for (line in document.getLineNumber(start) + 1..document.getLineNumber(end)) {
+                val continuationStart = document.getLineStartOffset(line)
+                val surplus = indentOf(chars, continuationStart) - baseIndent
+                if (surplus > 0) {
+                    folds += TextRange(continuationStart, continuationStart + surplus) to ""
+                }
+            }
+            return Plan(shownPrefix(statement, start, chars), folds)
+        }
+
+        private fun indentOf(chars: CharSequence, lineStart: Int): Int =
+            (lineStart until chars.length).takeWhile { chars[it] == ' ' || chars[it] == '	' }.size
+
+        /** The prefix as the editor shows it: a declaration's type is already folded to `val` / `var`. */
+        private fun shownPrefix(statement: PsiElement, ternaryStart: Int, chars: CharSequence): String {
+            val statementStart = statement.textRange.startOffset
+            val text = chars.subSequence(statementStart, ternaryStart).toString()
+            val variable = (statement as? PsiDeclarationStatement)?.declaredElements?.singleOrNull() as? PsiLocalVariable
+            val fold = variable?.let(PsiVariableExt::getVariableDeclaration) ?: return text
+            return (if (fold.isFinal) "val" else "var") + text.substring(fold.textRange.endOffset - statementStart)
         }
 
         /** The statement the ternary is the whole value of: `return`, a declaration or an assignment. */

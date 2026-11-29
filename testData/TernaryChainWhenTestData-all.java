@@ -8,24 +8,24 @@ public class TernaryChainWhenTestData {
     // two conditions, the chain's value is returned
     String describe(Device device) <fold text='{...}' expand='true'>{
         <fold text='' expand='false'>return </fold>device == null<fold text=' ->' expand='false'> ?</fold> "none"
-            <fold text='' expand='false'>: </fold>device.<fold text='platform' expand='false'>platform()</fold> == null<fold text=' ->' expand='false'> ?</fold> device.<fold text='name' expand='false'>name()</fold>
-            <fold text='' expand='false'>:</fold><fold text=' "${' expand='false'> </fold>device.<fold text='name' expand='false'>name()</fold><fold text='}' expand='false'> + "</fold> on <fold text='${' expand='false'>" + </fold>device.<fold text='platform}"' expand='false'>platform()</fold><fold text='' expand='false'>;</fold>
+<fold text='' expand='false'>    </fold>        <fold text='' expand='false'>: </fold>device.<fold text='platform' expand='false'>platform()</fold> == null<fold text=' ->' expand='false'> ?</fold> device.<fold text='name' expand='false'>name()</fold>
+<fold text='' expand='false'>    </fold>        <fold text='' expand='false'>:</fold><fold text=' "${' expand='false'> </fold>device.<fold text='name' expand='false'>name()</fold><fold text='}' expand='false'> + "</fold> on <fold text='${' expand='false'>" + </fold>device.<fold text='platform}"' expand='false'>platform()</fold><fold text='' expand='false'>;</fold>
     }</fold>
 
     // three conditions with the colons at the end of the line
     String batteryState(Device device) <fold text='{...}' expand='true'>{
         <fold text='' expand='false'>return </fold>device.<fold text='battery' expand='false'>battery()</fold> < 5<fold text=' ->' expand='false'> ?</fold> "critical"<fold text='' expand='false'> :</fold>
-            device.<fold text='battery' expand='false'>battery()</fold> < 20<fold text=' ->' expand='false'> ?</fold> "low"<fold text='' expand='false'> :</fold>
-            device.<fold text='battery' expand='false'>battery()</fold> < 80<fold text=' ->' expand='false'> ?</fold> "ok"<fold text='' expand='false'> :</fold>
-            "full"<fold text='' expand='false'>;</fold>
+<fold text='' expand='false'>    </fold>        device.<fold text='battery' expand='false'>battery()</fold> < 20<fold text=' ->' expand='false'> ?</fold> "low"<fold text='' expand='false'> :</fold>
+<fold text='' expand='false'>    </fold>        device.<fold text='battery' expand='false'>battery()</fold> < 80<fold text=' ->' expand='false'> ?</fold> "ok"<fold text='' expand='false'> :</fold>
+<fold text='' expand='false'>    </fold>        "full"<fold text='' expand='false'>;</fold>
     }</fold>
 
     // four branches inside an assignment
     void report(Device device) <fold text='{...}' expand='true'>{
         <fold text='' expand='false'><fold text='val' expand='false'>String</fold> label = </fold>device == null<fold text=' ->' expand='false'> ?</fold> "none"
-            <fold text='' expand='false'>: </fold>device.<fold text='battery' expand='false'>battery()</fold> == 0<fold text=' ->' expand='false'> ?</fold> "off"
-            <fold text='' expand='false'>: </fold>device.<fold text='battery' expand='false'>battery()</fold> == 100<fold text=' ->' expand='false'> ?</fold> "charged"
-            <fold text='' expand='false'>: </fold>"running"<fold text='' expand='false'>;</fold>
+<fold text='' expand='false'>    </fold>        <fold text='' expand='false'>: </fold>device.<fold text='battery' expand='false'>battery()</fold> == 0<fold text=' ->' expand='false'> ?</fold> "off"
+<fold text='' expand='false'>    </fold>        <fold text='' expand='false'>: </fold>device.<fold text='battery' expand='false'>battery()</fold> == 100<fold text=' ->' expand='false'> ?</fold> "charged"
+<fold text='' expand='false'>    </fold>        <fold text='' expand='false'>: </fold>"running"<fold text='' expand='false'>;</fold>
         <fold text='' expand='false'>System.out.</fold>println(label);
     }</fold>
 
@@ -33,8 +33,8 @@ public class TernaryChainWhenTestData {
     String grade(int score) <fold text='{...}' expand='true'>{
         String grade;
         <fold text='' expand='false'>grade = </fold>score >= 90<fold text=' ->' expand='false'> ?</fold> "A"
-            <fold text='' expand='false'>: </fold>score >= 50<fold text=' ->' expand='false'> ?</fold> "B"
-            <fold text='' expand='false'>: </fold>"C"<fold text='' expand='false'>;</fold>
+<fold text='' expand='false'>    </fold>        <fold text='' expand='false'>: </fold>score >= 50<fold text=' ->' expand='false'> ?</fold> "B"
+<fold text='' expand='false'>    </fold>        <fold text='' expand='false'>: </fold>"C"<fold text='' expand='false'>;</fold>
         return grade;
     }</fold>
 

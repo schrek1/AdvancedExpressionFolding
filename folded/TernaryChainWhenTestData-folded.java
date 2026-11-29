@@ -8,24 +8,24 @@ public class TernaryChainWhenTestData {
     // two conditions, the chain's value is returned
     String describe(Device device) {
         device == null -> "none"
-            device.platform() == null -> device.name()
-             device.name() + " on " + device.platform()
+        device.platform() == null -> device.name()
+         device.name() + " on " + device.platform()
     }
 
     // three conditions with the colons at the end of the line
     String batteryState(Device device) {
         device.battery() < 5 -> "critical"
-            device.battery() < 20 -> "low"
-            device.battery() < 80 -> "ok"
-            "full"
+        device.battery() < 20 -> "low"
+        device.battery() < 80 -> "ok"
+        "full"
     }
 
     // four branches inside an assignment
     void report(Device device) {
         device == null -> "none"
-            device.battery() == 0 -> "off"
-            device.battery() == 100 -> "charged"
-            "running"
+        device.battery() == 0 -> "off"
+        device.battery() == 100 -> "charged"
+        "running"
         System.out.println(label);
     }
 
@@ -33,8 +33,8 @@ public class TernaryChainWhenTestData {
     String grade(int score) {
         String grade;
         score >= 90 -> "A"
-            score >= 50 -> "B"
-            "C"
+        score >= 50 -> "B"
+        "C"
         return grade;
     }
 
