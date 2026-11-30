@@ -159,6 +159,9 @@ class PlaceholderWordsTest : BaseTest() {
                 "@Getter", "@Setter ", "@Getter @Setter", "@Constructor(private)", "@Constructor(4-3,protected) ",
                 "@Getter(wrapper, lazy)", " @NotBlank ", "@SneakyThrows(IllegalArgumentException)", "@Min(1)", "@Size(min = 4, max = 12)",
                 "@HasBuilder(ClassWithBuilder) @Getter @Setter @Serial ",
+                "@ToString.Include", " @EqualsAndHashCode.Include ", "@ToString.Include @EqualsAndHashCode.Include",
+                "@Slf4j(name = audit)", "@Getter(lazy = true)", "@RequiredArgsConstructor(package) ", "@RequiredArgsConstructor @Getter",
+                "@SneakyThrows(IOException.class)", "@SneakyThrows({IOException.class, SecurityException.class})",
             )
 
             // WHEN - their colour keys are looked up

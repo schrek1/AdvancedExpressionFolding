@@ -8,7 +8,7 @@ import com.intellij.openapi.editor.colors.TextAttributesKey
 
 /**
  * The editor colour of a fold placeholder that is exactly one Kotlin word (or several keywords, `default const`), or a
- * run of annotations (`@Getter @Setter`, `@Constructor(private)`) that gets the annotation colour, so it reads like
+ * run of annotations (`@Getter @Setter`, `@Slf4j(name = audit)`, `@ToString.Include`) that gets the annotation colour, so it reads like
  * real code instead of the grey of folded text. A placeholder with anything else in it (`?.let { return it }`) has no
  * colour here; [PlaceholderTokens] colours the punctuation, operator and name tokens, and [segmentsFor] cuts a placeholder
  * that mixes token kinds into pieces for [PlaceholderPainter].
@@ -38,9 +38,10 @@ internal object PlaceholderWords {
     // alone they are painted by their own fold group (`varKeywordColour`); only inside a longer placeholder (`val (`) they are words here
     private val declarationKeywords = setOf("val", "var")
 
-    // one or more `@Name` / `@Name(arguments)` in a row, nothing else: `@Getter`, `@Constructor(private)`, `@Getter @Setter`;
+    // one or more `@Name` / `@Name(arguments)` in a row, nothing else: `@Getter`, `@Slf4j(name = audit)`, `@Getter @Setter`,
+    // `@ToString.Include` (a dotted name is one annotation);
     // a leading `(` is the parameter list's own bracket, which the constraint folds swallow: `(@Min(1) `
-    private val annotations = Regex("""\(?(@\w+(\(.*?\))?\s*)+""")
+    private val annotations = Regex("""\(?(@\w+(\.\w+)*(\(.*?\))?\s*)+""")
 
     // a run of blanks, a word, an operator the placeholders use, a number, or any other single character
     private val tokens = Regex("""\s+|!in|!is|[A-Za-z_]\w*|\?[.:]|->|\d+|.""")
