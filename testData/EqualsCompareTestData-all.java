@@ -61,7 +61,7 @@ public class EqualsCompareTestData implements Comparable<EqualsCompareTestData> 
     record Point(int x, int y) <fold text='{...}' expand='true'>{
     }</fold>
 
-    <fold text='@Getter s' expand='false'>s</fold>tatic class Order <fold text='{...}' expand='true'>{
+   <fold text=' @Getter ' expand='false'> </fold>static class Order <fold text='{...}' expand='true'>{
         private List<String> tags;
         private Set<String> labels;<fold text='' expand='false'>
 

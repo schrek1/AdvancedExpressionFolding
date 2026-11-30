@@ -3,10 +3,10 @@ package data;
 import java.util.List;
 
 <fold text='@NoArgsConstructor p' expand='false'>p</fold>ublic class FieldShiftFields {
-    <fold text='@Getter p' expand='false'>p</fold>ublic String username;
-    <fold text='@Getter p' expand='false'>p</fold>ublic boolean active;
-    <fold text='@Getter p' expand='false'>p</fold>ublic String userIdentifier;
-    <fold text='@Getter p' expand='false'>p</fold>ublic FieldShiftFields child;<fold text='' expand='false'>
+   <fold text=' @Getter ' expand='false'> </fold>public String username;
+   <fold text=' @Getter ' expand='false'> </fold>public boolean active;
+   <fold text=' @Getter ' expand='false'> </fold>public String userIdentifier;
+   <fold text=' @Getter ' expand='false'> </fold>public FieldShiftFields child;<fold text='' expand='false'>
 
 
     </fold><fold text='' expand='false'>public FieldShiftFields() <fold text='{}' expand='true'>{
@@ -134,7 +134,7 @@ import java.util.List;
         </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>child<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
     </fold>}</fold></fold>
 
-    <fold text='@Getter p' expand='false'>p</fold>ublic static class UserData2 <fold text='{...}' expand='true'>{
+   <fold text=' @Getter ' expand='false'> </fold>public static class UserData2 <fold text='{...}' expand='true'>{
         public String username;
         public boolean active;
         public String userIdentifier;<fold text='' expand='false'>

@@ -14,9 +14,9 @@ public class LombokDirtyOffTestData {
             </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>dirty<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
         </fold>}</fold>
 
-        <fold text='@EqualsAndHashCode p' expand='false'>p</fold>ublic class DirtyData <fold text='{...}' expand='true'>{
+       <fold text=' @EqualsAndHashCode ' expand='false'> </fold>public class DirtyData <fold text='{...}' expand='true'>{
             boolean dirty;
-            <fold text='@Getter p' expand='false'>p</fold>rivate boolean ok;
+           <fold text=' @Getter ' expand='false'> </fold>private boolean ok;
 
             public boolean isDirty()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
                 </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>!dirty<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
@@ -49,7 +49,7 @@ public class LombokDirtyOffTestData {
 
         public class DirtySingle <fold text='{...}' expand='true'>{
             boolean dirty;
-            <fold text='@Getter b' expand='false'>b</fold>oolean ok;<fold text='' expand='false'>
+           <fold text=' @Getter ' expand='false'> </fold>boolean ok;<fold text='' expand='false'>
 
             </fold><fold text='' expand='false'>public boolean isOk()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
                 </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>ok<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
@@ -72,9 +72,9 @@ public class LombokDirtyOffTestData {
             </fold></fold>this.dirty = dirty2<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
         </fold>}</fold>
 
-        <fold text='@Getter @EqualsAndHashCode p' expand='false'>p</fold>ublic class DirtyData <fold text='{...}' expand='true'>{
+       <fold text=' @Getter @EqualsAndHashCode ' expand='false'> </fold>public class DirtyData <fold text='{...}' expand='true'>{
             boolean dirty;
-            <fold text='@Setter p' expand='false'>p</fold>rivate boolean ok;
+           <fold text=' @Setter ' expand='false'> </fold>private boolean ok;
 
             public void setDirty(boolean dirty)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
                 </fold></fold>this.dirty = !dirty<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
@@ -115,7 +115,7 @@ public class LombokDirtyOffTestData {
 
         public class DirtySingle <fold text='{...}' expand='true'>{
             boolean dirty;
-            <fold text='@Setter b' expand='false'>b</fold>oolean ok;<fold text='' expand='false'>
+           <fold text=' @Setter ' expand='false'> </fold>boolean ok;<fold text='' expand='false'>
 
             </fold><fold text='' expand='false'>public void setOk(boolean ok)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
                 </fold></fold>this.ok = <fold text='<<' expand='false'>ok</fold><fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>

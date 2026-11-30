@@ -52,7 +52,7 @@ import org.slf4j.MarkerFactory;</fold>
     }</fold>
 
     public static class Settings <fold text='{...}' expand='true'>{
-        <fold text='@Getter p' expand='false'>p</fold>rivate String mode;
+       <fold text=' @Getter ' expand='false'> </fold>private String mode;
         private java.util.List<Rule> rules;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public String getMode()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
@@ -64,7 +64,7 @@ import org.slf4j.MarkerFactory;</fold>
         </fold>}</fold>
     }</fold>
 
-    <fold text='@Getter p' expand='false'>p</fold>ublic static class Rule <fold text='{...}' expand='true'>{
+   <fold text=' @Getter ' expand='false'> </fold>public static class Rule <fold text='{...}' expand='true'>{
         private boolean active;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public boolean isActive()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>

@@ -63,8 +63,8 @@ public class BuilderNamedArgumentsTestData {
         <fold text='val' expand='false'>Order</fold> tracked = Order.builder().setTracking("T-1").build();
     }</fold>
 
-    <fold text='@HasBuilder @RequiredArgsConstructor(default) s' expand='false'>s</fold>tatic class Person <fold text='{...}' expand='true'>{
-        <fold text='@Getter p' expand='false'>p</fold>rivate final String name;
+   <fold text=' @HasBuilder @RequiredArgsConstructor(default) ' expand='false'> </fold>static class Person <fold text='{...}' expand='true'>{
+       <fold text=' @Getter ' expand='false'> </fold>private final String name;
         private final int age;
         private final Person manager;<fold text='' expand='false'>
 
@@ -121,7 +121,7 @@ public class BuilderNamedArgumentsTestData {
         }</fold>
     }</fold>
 
-    <fold text='@HasBuilder @RequiredArgsConstructor(default) s' expand='false'>s</fold>tatic class Order <fold text='{...}' expand='true'>{
+   <fold text=' @HasBuilder @RequiredArgsConstructor(default) ' expand='false'> </fold>static class Order <fold text='{...}' expand='true'>{
         private final int id;
         private final String note;
         private final Payment payment;<fold text='' expand='false'>
@@ -171,7 +171,7 @@ public class BuilderNamedArgumentsTestData {
         }</fold>
     }</fold>
 
-    <fold text='@HasBuilder @RequiredArgsConstructor(default) s' expand='false'>s</fold>tatic class Payment <fold text='{...}' expand='true'>{
+   <fold text=' @HasBuilder @RequiredArgsConstructor(default) ' expand='false'> </fold>static class Payment <fold text='{...}' expand='true'>{
         private final String fixedInfo;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>Payment(String fixedInfo)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
@@ -195,7 +195,7 @@ public class BuilderNamedArgumentsTestData {
             </fold>}</fold>
         }</fold>
 
-        <fold text='@HasBuilder s' expand='false'>s</fold>tatic class PaymentDetails <fold text='{...}' expand='true'>{
+       <fold text=' @HasBuilder ' expand='false'> </fold>static class PaymentDetails <fold text='{...}' expand='true'>{
             private PaymentType type;
             private String accountId;
             private String currencyCode;

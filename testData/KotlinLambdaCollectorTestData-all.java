@@ -6,7 +6,7 @@ import java.util.stream.Collectors;</fold>
 
 @SuppressWarnings("ALL")
 public class KotlinLambdaCollectorTestData {
-    <fold text='@LightValue s' expand='false'>s</fold>tatic class Order <fold text='{...}' expand='true'>{
+   <fold text=' @LightValue ' expand='false'> </fold>static class Order <fold text='{...}' expand='true'>{
         private final String id;
         private final String customerId;
         private final String region;<fold text='' expand='false'>

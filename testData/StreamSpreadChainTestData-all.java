@@ -11,7 +11,7 @@ public class StreamSpreadChainTestData {
     record Order(String id, Customer customer, boolean paid) <fold text='{...}' expand='true'>{
     }</fold>
 
-    <fold text='@Getter s' expand='false'>s</fold>tatic class Customer <fold text='{...}' expand='true'>{
+   <fold text=' @Getter ' expand='false'> </fold>static class Customer <fold text='{...}' expand='true'>{
         private String name;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public String getName()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
@@ -19,7 +19,7 @@ public class StreamSpreadChainTestData {
         </fold>}</fold></fold>
     }</fold>
 
-    <fold text='@Getter s' expand='false'>s</fold>tatic class Orders <fold text='{...}' expand='true'>{
+   <fold text=' @Getter ' expand='false'> </fold>static class Orders <fold text='{...}' expand='true'>{
         List<Order> pending;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public List<Order> getPending()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>

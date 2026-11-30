@@ -50,10 +50,16 @@ open class ClassAnnotationExpression(
 
     private fun addAnnotation(clazzOrField: PsiElement, document: Document, group: FoldingGroup): FoldingDescriptor {
         val foldOn = findAnnotationFoldOnElement(clazzOrField)
-        val range = foldOn.textRange
-        val newRange = TextRange.create(range.startOffset, range.startOffset + 1)
-        val firstChar = newRange.substring(document.text)
-        return fold(foldOn, newRange, "${customClassAnnotations.joinToString(" ")} $firstChar", group)
+        val start = foldOn.textRange.startOffset
+        val text = document.text
+        val annotations = customClassAnnotations.joinToString(" ")
+        // An indented declaration lets the label replace the space before the keyword, so the keyword keeps its
+        // syntax colour. At column 0 only a line break precedes it, which cannot be folded without joining lines.
+        if (start > 0 && (text[start - 1] == ' ' || text[start - 1] == '	')) {
+            return fold(foldOn, TextRange.create(start - 1, start), " $annotations ", group)
+        }
+        val firstChar = text[start]
+        return fold(foldOn, TextRange.create(start, start + 1), "$annotations $firstChar", group)
     }
 
     private fun findAnnotationFoldOnElement(clazzOrField: PsiElement): PsiElement {

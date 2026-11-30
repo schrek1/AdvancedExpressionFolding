@@ -23,7 +23,7 @@ package data;
     }</fold></fold>
 
     public class PartialWith <fold text='{...}' expand='true'>{
-        <fold text='@With L' expand='false'>L</fold>ombokWithTestData data;
+       <fold text=' @With ' expand='false'> </fold>LombokWithTestData data;
         boolean ok;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public PartialWith withData(LombokWithTestData data) <fold text='{...}' expand='true'>{

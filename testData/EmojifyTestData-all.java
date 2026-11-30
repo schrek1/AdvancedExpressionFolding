@@ -40,7 +40,7 @@ public class EmojifyTestData {
         </fold>}</fold>
     }</fold>
 
-    <fold text='@Getter @Setter p' expand='false'>p</fold>ublic class GetterData <fold text='{...}' expand='true'>{
+   <fold text=' @Getter @Setter ' expand='false'> </fold>public class GetterData <fold text='{...}' expand='true'>{
         private int field;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public int getField()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
@@ -73,7 +73,7 @@ public class EmojifyTestData {
         }</fold>
     }</fold>
 
-    <fold text='@Getter @Setter p' expand='false'>p</fold>ublic enum EnumData <fold text='{...}' expand='true'>{
+   <fold text=' @Getter @Setter ' expand='false'> </fold>public enum EnumData <fold text='{...}' expand='true'>{
         ENUM_CONSTANT_1 <fold text='{...}' expand='true'>{
             <fold text='' expand='true'>@Override</fold><fold text='' expand='true'>
             </fold>public void abstractMethod() <fold text='{}' expand='true'>{
@@ -128,7 +128,7 @@ public class EmojifyTestData {
         }</fold>
     }</fold>
 
-    <fold text='@AllArgsConstructor @Getter @Setter p' expand='false'>p</fold>ublic class TransientVolatileData implements java.io.Serializable <fold text='{...}' expand='true'>{
+   <fold text=' @AllArgsConstructor @Getter @Setter ' expand='false'> </fold>public class TransientVolatileData implements java.io.Serializable <fold text='{...}' expand='true'>{
         private transient int transientField;
         private volatile boolean volatileField;<fold text='' expand='false'>
 
@@ -158,7 +158,7 @@ public class EmojifyTestData {
         public native void nativeMethod();
     }</fold>
 
-    <fold text='@AllArgsConstructor p' expand='false'>p</fold>ublic class InterfaceUsage implements Comparable<InterfaceUsage> <fold text='{...}' expand='true'>{
+   <fold text=' @AllArgsConstructor ' expand='false'> </fold>public class InterfaceUsage implements Comparable<InterfaceUsage> <fold text='{...}' expand='true'>{
         private int value;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public InterfaceUsage(int value)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
@@ -184,7 +184,7 @@ public class EmojifyTestData {
 
     public class LocalClassUsage <fold text='{...}' expand='true'>{
         public void useLocalClass() <fold text='{...}' expand='true'>{
-            <fold text='@AllArgsConstructor @Getter c' expand='false'>c</fold>lass LocalClass <fold text='{...}' expand='true'>{
+           <fold text=' @AllArgsConstructor @Getter ' expand='false'> </fold>class LocalClass <fold text='{...}' expand='true'>{
                 private int localValue;<fold text='' expand='false'>
 
                 </fold><fold text='' expand='false'>public LocalClass(int localValue)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
@@ -305,7 +305,7 @@ public class EmojifyTestData {
     }</fold>
 
     public class NestedClassUsage <fold text='{...}' expand='true'>{
-        <fold text='@AllArgsConstructor @Getter p' expand='false'>p</fold>ublic class InnerClass <fold text='{...}' expand='true'>{
+       <fold text=' @AllArgsConstructor @Getter ' expand='false'> </fold>public class InnerClass <fold text='{...}' expand='true'>{
             private int value;<fold text='' expand='false'>
 
             </fold><fold text='' expand='false'>public InnerClass(int value)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
@@ -318,7 +318,7 @@ public class EmojifyTestData {
         }</fold>
     }</fold>
 
-    <fold text='@HasBuilder(Builder) p' expand='false'>p</fold>ublic class BuilderPatternUsage <fold text='{...}' expand='true'>{
+   <fold text=' @HasBuilder(Builder) ' expand='false'> </fold>public class BuilderPatternUsage <fold text='{...}' expand='true'>{
         private final int field1;
         private final String field2;
 
@@ -347,7 +347,7 @@ public class EmojifyTestData {
         }</fold>
     }</fold>
 
-    <fold text='@AllArgsConstructor p' expand='false'>p</fold>ublic class CopyConstructorUsage <fold text='{...}' expand='true'>{
+   <fold text=' @AllArgsConstructor ' expand='false'> </fold>public class CopyConstructorUsage <fold text='{...}' expand='true'>{
         private int field1;
         private String field2;
 
@@ -408,7 +408,7 @@ public class EmojifyTestData {
         public abstract sealed class Shape permits Circle, Rectangle <fold text='{...}' expand='true'>{
         }</fold>
 
-        <fold text='@AllArgsConstructor @Getter p' expand='false'>p</fold>ublic <fold text='' expand='false'>final</fold> class Circle extends Shape <fold text='{...}' expand='true'>{
+       <fold text=' @AllArgsConstructor @Getter ' expand='false'> </fold>public <fold text='' expand='false'>final</fold> class Circle extends Shape <fold text='{...}' expand='true'>{
             private double radius;<fold text='' expand='false'>
 
             </fold><fold text='' expand='false'>public Circle(double radius)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
@@ -420,7 +420,7 @@ public class EmojifyTestData {
             </fold>}</fold></fold>
         }</fold>
 
-        <fold text='@AllArgsConstructor @Getter p' expand='false'>p</fold>ublic <fold text='' expand='false'>final</fold> class Rectangle extends Shape <fold text='{...}' expand='true'>{
+       <fold text=' @AllArgsConstructor @Getter ' expand='false'> </fold>public <fold text='' expand='false'>final</fold> class Rectangle extends Shape <fold text='{...}' expand='true'>{
             private double length;
             private double width;<fold text='' expand='false'>
 
@@ -551,7 +551,7 @@ public class EmojifyTestData {
         static class Singleton <fold text='{...}' expand='true'>{
             static Singleton INSTANCE =<fold text=' ::' expand='true'> </fold>new<fold text='' expand='true'> </fold><fold text='' expand='true'>Singleton</fold><fold text='' expand='true'>()</fold>;
             Singleton OTHER_NAME =<fold text=' ::' expand='true'> </fold>new<fold text='' expand='true'> </fold><fold text='' expand='true'>Singleton</fold><fold text='' expand='true'>()</fold>;
-            <fold text='@Getter b' expand='false'>b</fold>oolean ok;
+           <fold text=' @Getter ' expand='false'> </fold>boolean ok;
 
             Singleton main(Singleton s)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
                 </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>this<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>

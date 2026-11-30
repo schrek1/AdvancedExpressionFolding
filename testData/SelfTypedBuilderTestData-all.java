@@ -34,7 +34,7 @@ package data;
         public abstract T build();
     }</fold>
 
-    <fold text='@HasBuilder(AbstractOrderBuilder) @HasBuilder(Builder) s' expand='false'>s</fold>tatic class Order <fold text='{...}' expand='true'>{
+   <fold text=' @HasBuilder(AbstractOrderBuilder) @HasBuilder(Builder) ' expand='false'> </fold>static class Order <fold text='{...}' expand='true'>{
         private final long id;
         private final Status status;
         private final String note;
@@ -57,7 +57,7 @@ package data;
             NEW, SHIPPED
         }</fold>
 
-        <fold text='@NoArgsConstructor(default) a' expand='false'>a</fold>bstract static class AbstractOrderBuilder<C extends Order, B extends AbstractOrderBuilder<C, B>>
+       <fold text=' @NoArgsConstructor(default) ' expand='false'> </fold>abstract static class AbstractOrderBuilder<C extends Order, B extends AbstractOrderBuilder<C, B>>
                 extends BaseBuilder<C, B> <fold text='{...}' expand='true'>{
             private long id;
             private Status status;
@@ -94,7 +94,7 @@ package data;
             }</fold>
         }</fold>
 
-        <fold text='@NoArgsConstructor(private) s' expand='false'>s</fold>tatic <fold text='' expand='false'>final</fold> class Builder extends AbstractOrderBuilder<Order, Builder> <fold text='{...}' expand='true'>{<fold text='' expand='false'>
+       <fold text=' @NoArgsConstructor(private) ' expand='false'> </fold>static <fold text='' expand='false'>final</fold> class Builder extends AbstractOrderBuilder<Order, Builder> <fold text='{...}' expand='true'>{<fold text='' expand='false'>
             </fold><fold text='' expand='false'>private Builder() <fold text='{}' expand='true'>{
             }</fold></fold>
 

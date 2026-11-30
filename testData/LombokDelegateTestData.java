@@ -8,7 +8,7 @@ import java.util.Map;</fold>
 public class LombokDelegateTestData {
 
     public static class Cart <fold text='{...}' expand='true'>{
-        <fold text='@Delegate p' expand='false'>p</fold>rivate final List<String> items = new ArrayList<>();<fold text='' expand='false'>
+       <fold text=' @Delegate ' expand='false'> </fold>private final List<String> items = new ArrayList<>();<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public int size()<fold text=' { ' expand='false'> {
             </fold>return items.size();<fold text=' }' expand='false'>
@@ -28,8 +28,8 @@ public class LombokDelegateTestData {
     }</fold>
 
     public static class Shop <fold text='{...}' expand='true'>{
-        <fold text='@Delegate p' expand='false'>p</fold>rivate final Map<String, Integer> stock = new HashMap<>();
-        <fold text='@Getter @Delegate p' expand='false'>p</fold>rivate final List<String> orders = new ArrayList<>();<fold text='' expand='false'>
+       <fold text=' @Delegate ' expand='false'> </fold>private final Map<String, Integer> stock = new HashMap<>();
+       <fold text=' @Getter @Delegate ' expand='false'> </fold>private final List<String> orders = new ArrayList<>();<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public Integer put(String product, Integer quantity)<fold text=' { ' expand='false'> {
             </fold>return stock.put(product, quantity);<fold text=' }' expand='false'>

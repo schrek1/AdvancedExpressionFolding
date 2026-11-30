@@ -17,10 +17,10 @@ import java.util.HashMap;</fold>
 @SuppressWarnings("ALL")
 public class NullableAnnotationTestData {
     <fold text='' expand='false'>@NotNull</fold>
-    <fold text='@Getter @Setter N' expand='false'>N</fold>ullableAnnotationTestData<fold text='!! ' expand='false'> </fold>data;
-    <fold text='@Getter @Setter b' expand='false'>b</fold>oolean ok;
+   <fold text=' @Getter @Setter ' expand='false'> </fold>NullableAnnotationTestData<fold text='!! ' expand='false'> </fold>data;
+   <fold text=' @Getter @Setter ' expand='false'> </fold>boolean ok;
     <fold text='' expand='false'>@Nullable</fold>
-    <fold text='@Getter @Setter S' expand='false'>S</fold>tring<fold text='? ' expand='false'> </fold>string;<fold text='' expand='false'>
+   <fold text=' @Getter @Setter ' expand='false'> </fold>String<fold text='? ' expand='false'> </fold>string;<fold text='' expand='false'>
     </fold><fold text='' expand='false'>public NullableAnnotationTestData getData()<fold text=' { ' expand='false'> {
         </fold>return data;<fold text=' }' expand='false'>
     }</fold></fold><fold text='' expand='false'>
@@ -103,7 +103,7 @@ public class NullableAnnotationTestData {
     public record UserDataRecord(<fold text='' expand='false'>@Nonnull</fold><fold text='' expand='false'> </fold>String<fold text='!! ' expand='false'> </fold>username, boolean active, <fold text='' expand='false'>@Nullable</fold><fold text='' expand='false'> </fold>String<fold text='? ' expand='false'> </fold>userIdentifier, <fold text='' expand='false'>@NotNull</fold><fold text='' expand='false'> </fold>String<fold text='!! ' expand='false'> </fold>username2) <fold text='{...}' expand='true'>{
     }</fold>
 
-    <fold text='@Getter c' expand='false'>c</fold>lass GetterNullable <fold text='{...}' expand='true'>{
+   <fold text=' @Getter ' expand='false'> </fold>class GetterNullable <fold text='{...}' expand='true'>{
         NullableAnnotationTestData getterNullable;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'><fold text='' expand='false'>@Nullable</fold>
@@ -112,7 +112,7 @@ public class NullableAnnotationTestData {
         }</fold></fold>
     }</fold>
 
-    <fold text='@Setter c' expand='false'>c</fold>lass SetterNullable <fold text='{...}' expand='true'>{
+   <fold text=' @Setter ' expand='false'> </fold>class SetterNullable <fold text='{...}' expand='true'>{
         NullableAnnotationTestData setterNullable;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public void setSetterNullable(<fold text='' expand='false'>@Nonnull</fold><fold text='' expand='false'> </fold>NullableAnnotationTestData<fold text='!! ' expand='false'> </fold>setterNullable) <fold text='{...}' expand='true'>{
@@ -123,7 +123,7 @@ public class NullableAnnotationTestData {
     public class LombokFieldLevelIntegration <fold text='{...}' expand='true'>{
         public class HasGetter <fold text='{...}' expand='true'>{
             <fold text='' expand='false'>@Nullable</fold>
-            <fold text='@Getter p' expand='false'>p</fold>rivate String<fold text='? ' expand='false'> </fold>field;
+           <fold text=' @Getter ' expand='false'> </fold>private String<fold text='? ' expand='false'> </fold>field;
             private String bla;<fold text='' expand='false'>
 
             </fold><fold text='' expand='false'>public <fold text='' expand='false'>@Nullable</fold> String<fold text='? ' expand='false'> </fold>getField()<fold text=' { ' expand='false'> {
@@ -133,7 +133,7 @@ public class NullableAnnotationTestData {
 
         public class HasSetter <fold text='{...}' expand='true'>{
             <fold text='' expand='false'>@Nullable</fold>
-            <fold text='@Setter p' expand='false'>p</fold>rivate String<fold text='? ' expand='false'> </fold>field;
+           <fold text=' @Setter ' expand='false'> </fold>private String<fold text='? ' expand='false'> </fold>field;
             private String bla;<fold text='' expand='false'>
 
             </fold><fold text='' expand='false'>public void setField(<fold text='' expand='false'>@Nullable</fold><fold text='' expand='false'> </fold>String<fold text='? ' expand='false'> </fold>field)<fold text=' { ' expand='false'> {
@@ -143,7 +143,7 @@ public class NullableAnnotationTestData {
 
         public class HasGetterSetter <fold text='{...}' expand='true'>{
             <fold text='' expand='false'>@Nullable</fold>
-            <fold text='@Getter(dirty) @Setter p' expand='false'>p</fold>rivate String<fold text='? ' expand='false'> </fold>field;
+           <fold text=' @Getter(dirty) @Setter ' expand='false'> </fold>private String<fold text='? ' expand='false'> </fold>field;
             private String bla;<fold text='' expand='false'>
 
             </fold><fold text='' expand='false'>public <fold text='' expand='false'>@Nullable</fold> String<fold text='? ' expand='false'> </fold>getField() <fold text='{...}' expand='true'>{
@@ -160,7 +160,7 @@ public class NullableAnnotationTestData {
     public class LombokFieldLevelNotPrivateIntegration <fold text='{...}' expand='true'>{
         public class HasGetter <fold text='{...}' expand='true'>{
             <fold text='' expand='false'>@Nullable</fold>
-            <fold text='@Getter S' expand='false'>S</fold>tring<fold text='? ' expand='false'> </fold>field;
+           <fold text=' @Getter ' expand='false'> </fold>String<fold text='? ' expand='false'> </fold>field;
             String bla;<fold text='' expand='false'>
 
             </fold><fold text='' expand='false'>public <fold text='' expand='false'>@Nullable</fold> String<fold text='? ' expand='false'> </fold>getField()<fold text=' { ' expand='false'> {
@@ -170,7 +170,7 @@ public class NullableAnnotationTestData {
 
         public class HasSetter <fold text='{...}' expand='true'>{
             <fold text='' expand='false'>@Nullable</fold>
-            <fold text='@Setter S' expand='false'>S</fold>tring<fold text='? ' expand='false'> </fold>field;
+           <fold text=' @Setter ' expand='false'> </fold>String<fold text='? ' expand='false'> </fold>field;
             String bla;<fold text='' expand='false'>
 
             </fold><fold text='' expand='false'>public void setField(<fold text='' expand='false'>@Nullable</fold><fold text='' expand='false'> </fold>String<fold text='? ' expand='false'> </fold>field)<fold text=' { ' expand='false'> {
@@ -180,7 +180,7 @@ public class NullableAnnotationTestData {
 
         public class HasGetterSetter <fold text='{...}' expand='true'>{
             <fold text='' expand='false'>@Nullable</fold>
-            <fold text='@Getter @Setter S' expand='false'>S</fold>tring<fold text='? ' expand='false'> </fold>field;
+           <fold text=' @Getter @Setter ' expand='false'> </fold>String<fold text='? ' expand='false'> </fold>field;
             String bla;<fold text='' expand='false'>
 
             </fold><fold text='' expand='false'>public <fold text='' expand='false'>@Nullable</fold> String<fold text='? ' expand='false'> </fold>getField()<fold text=' { ' expand='false'> {

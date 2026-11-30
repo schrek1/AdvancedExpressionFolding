@@ -119,7 +119,7 @@ public class ConditionalAsIfElseTestData {
         </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>time.toString()<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
     </fold>}</fold>
 
-    <fold text='@Getter s' expand='false'>s</fold>tatic class Device <fold text='{...}' expand='true'>{
+   <fold text=' @Getter ' expand='false'> </fold>static class Device <fold text='{...}' expand='true'>{
         private String name;
         private String platform;
         private Owner owner;<fold text='' expand='false'>
@@ -137,7 +137,7 @@ public class ConditionalAsIfElseTestData {
         </fold>}</fold></fold>
     }</fold>
 
-    <fold text='@Getter s' expand='false'>s</fold>tatic class Owner <fold text='{...}' expand='true'>{
+   <fold text=' @Getter ' expand='false'> </fold>static class Owner <fold text='{...}' expand='true'>{
         private String email;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public String getEmail()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
