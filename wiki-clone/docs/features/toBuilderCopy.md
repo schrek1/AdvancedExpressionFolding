@@ -29,6 +29,11 @@ Only a clean chain folds: `toBuilder()`, then one-argument builder calls that se
 then `build()`. A chain with any other call (`greet()`, `nameUpperCase(...)`), without `build()`, or a fresh
 `Person.builder()` stays as it is. Argument values keep their own foldings, e.g. `name = source<<` with `fieldShift`.
 
+Hand-written builders fold the same way: `setName(...)` links whose class has `name`, and a `toBuilder()` of any
+kind that returns the builder the chain continues on (no Lombok needed). A `setShippingInfoBuilder(...)` link also
+accepts a target class that has `shippingInfo`. A builder passed as an argument without `.build()` shows as
+`shipping.toBuilder(shippedAt = now())`, only inside a chain that folds as `copy(...)`.
+
 Default: On
 Controlled by: `toBuilderCopy`
 Related features: `fieldShift`, `lombok`
