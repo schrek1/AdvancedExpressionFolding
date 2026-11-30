@@ -222,6 +222,29 @@ class PlaceholderColourTest : BaseTest() {
     }
 
     @Test
+    fun paint_boldKeywordKey_placeholderDrawnBolderAndGreyBoxStays() {
+        runInEdtAndWait {
+            // GIVEN - collapsed val/var folds and a scheme whose keyword key is regular
+            val editor = foldedEditor(keywordColour = true)
+            val keywordColour = Color(0xcc, 0x78, 0x32)
+            val foldedBackground = editor.colorsScheme.getAttributes(EditorColors.FOLDED_TEXT_ATTRIBUTES).backgroundColor
+            editor.colorsScheme.setAttributes(JavaHighlightingColors.KEYWORD, TextAttributes(keywordColour, null, null, null, Font.PLAIN))
+            val folds = declarationFolds(editor)
+            val regularInk = folds.map { fold -> pixelCounts(editor, fold).near(keywordColour.rgb) }
+            val regularBox = folds.map { fold -> pixelCounts(editor, fold)[foldedBackground.rgb and 0xffffff] ?: 0 }
+
+            // WHEN - the scheme makes keywords bold and the editor is painted again
+            editor.colorsScheme.setAttributes(JavaHighlightingColors.KEYWORD, TextAttributes(keywordColour, null, null, null, Font.BOLD))
+            val boldInk = folds.map { fold -> pixelCounts(editor, fold).near(keywordColour.rgb) }
+            val boldBox = folds.map { fold -> pixelCounts(editor, fold)[foldedBackground.rgb and 0xffffff] ?: 0 }
+
+            // THEN - every placeholder has more keyword-coloured ink, and the grey box is as large as before
+            regularInk.zip(boldInk).forEach { (regular, bold) -> assertTrue(bold > regular, "not bolder: regular=$regularInk bold=$boldInk") }
+            assertEquals(regularBox, boldBox)
+        }
+    }
+
+    @Test
     fun sync_wordFolds_highlighterGetsEachSchemeKeyAttributesBoldIncluded() {
         runInEdtAndWait {
             // GIVEN - a scheme with distinct attributes for the keyword, function, infix and parameter keys, and four collapsed word folds

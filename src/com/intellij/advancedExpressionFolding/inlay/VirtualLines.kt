@@ -14,8 +14,11 @@ import com.intellij.openapi.editor.ex.FoldingModelEx
 import com.intellij.openapi.editor.ex.RangeHighlighterEx
 import com.intellij.openapi.editor.ex.util.EditorUIUtil
 import com.intellij.openapi.editor.ex.util.EditorUtil
+import com.intellij.openapi.editor.markup.CustomHighlighterOrder
+import com.intellij.openapi.editor.markup.CustomHighlighterRenderer
 import com.intellij.openapi.editor.markup.HighlighterLayer
 import com.intellij.openapi.editor.markup.HighlighterTargetArea
+import com.intellij.openapi.editor.markup.RangeHighlighter
 import com.intellij.openapi.editor.markup.TextAttributes
 import com.intellij.openapi.util.Disposer
 import com.intellij.openapi.util.Key
@@ -242,6 +245,37 @@ object VirtualLines {
         // the editor takes the placeholder's colour from highlighters inside the region that stay visible when folded
         highlighter.isVisibleIfFolded = true
         highlighter.putUserData(PLACEHOLDER_COLOUR, colour.key)
+        highlighter.customRenderer = PlaceholderFontStyle
+    }
+
+    /**
+     * The editor paints a placeholder in the editor-wide font of folded text and drops the font style of the
+     * highlighters inside the region, so a keyword placeholder would stay regular next to a real bold one. This
+     * draws the placeholder again in the font style of its key, over the regular glyphs (same advance width in a
+     * monospaced font); the grey box is the editor's own and is not touched.
+     */
+    private object PlaceholderFontStyle : CustomHighlighterRenderer {
+
+        override fun getOrder(): CustomHighlighterOrder = CustomHighlighterOrder.AFTER_TEXT
+
+        override fun paint(editor: Editor, highlighter: RangeHighlighter, g: Graphics) {
+            val key = highlighter.getUserData(PLACEHOLDER_COLOUR) ?: return
+            val attributes = editor.colorsScheme.getAttributes(key) ?: return
+            if (attributes.fontType == Font.PLAIN) {
+                return
+            }
+            // an expanded region shows real source, which the editor draws in its own style
+            val region = editor.foldingModel.getCollapsedRegionAtOffset(highlighter.startOffset) ?: return
+            if (region.startOffset != highlighter.startOffset || region.endOffset != highlighter.endOffset) {
+                return
+            }
+            val position = editor.offsetToXY(region.startOffset)
+            val styled = font(editor, key)
+            EditorUIUtil.setupAntialiasing(g)
+            g.font = styled
+            g.color = attributes.foregroundColor ?: editor.colorsScheme.defaultForeground
+            g.drawString(region.placeholderText, position.x, position.y + editor.ascent)
+        }
     }
 
     private fun codeStart(lineStart: Int, lineEnd: Int, chars: CharSequence): Int? =
