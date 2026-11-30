@@ -543,6 +543,11 @@ abstract class CheckboxesProvider {
             example(VarTestData::class)
             link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#varkeywordcolour")
         }
+
+        registerCheckbox(state::foldedWordColours, "Draw folded const, is, in, else, it, repeat, step... in their editor colours") {
+            example(InOperatorTestData::class)
+            link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#foldedwordcolours")
+        }
         // NEW OPTION
         registerCheckbox(state::memoryImprovement, "Memory improvements")
         registerCheckbox(state::experimental, "Experimental features") {

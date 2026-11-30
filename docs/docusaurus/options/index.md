@@ -26,6 +26,12 @@ Draws the `val` / `var` that stands in for a folded declaration (`final String x
 - [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/VarTestData.java)
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/VarTestData-folded.java)
 
+## foldedWordColours
+### Draw folded const, is, in, else, it, repeat, step... in their editor colours
+Draws a fold placeholder that is exactly one Kotlin word in the colour the editor scheme gives that word in real Kotlin code, instead of the grey of folded text: `const`, `is` / `!is`, `in` / `!in`, `else`, `object` and the other keywords in the keyword colour; `repeat`, `let`, `with`, `run`, `apply`, `also`, `lazy` in the function-call colour; `step`, `downTo`, `until` in the `CUSTOM_KOTLIN_INFIX_FUN` colour when the scheme defines it (plugin "Kotlin Additional Highlighting"), else the function-call colour; `it` in the parameter colour. A placeholder with more in it (`default const`, ` ?: throw `, `by lazy`) stays grey. Only the colour is taken from the scheme; the editor does not draw a highlighter's bold or italic in a collapsed placeholder. Needs the registry key `editor.highlight.foldings` (on by default).
+- [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/InOperatorTestData.java)
+- [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/InOperatorTestData-folded.java)
+
 ## compactControlFlowSyntaxCollapse
 ### Compact control flow condition syntax (Golang ifs)
 Applies a more compact syntax for control flow conditions, similar to Golang's if statements.

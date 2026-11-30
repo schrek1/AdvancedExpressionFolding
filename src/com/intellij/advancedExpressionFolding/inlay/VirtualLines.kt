@@ -1,5 +1,6 @@
 package com.intellij.advancedExpressionFolding.inlay
 
+import com.intellij.advancedExpressionFolding.settings.AdvancedExpressionFoldingSettings
 import com.intellij.application.options.CodeStyle
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.editor.Editor
@@ -214,7 +215,20 @@ object VirtualLines {
                     wanted += IndentRenderer(if (inIndent) codeStart - 1 else codeStart, prefix, inIndent)
                 }
             }
+        if (foldedWordColoursOn()) {
+            editor.foldingModel.allFoldRegions
+                .filter { it.isValid && !it.isExpanded }
+                .forEach { region ->
+                    PlaceholderWords.keyFor(region.placeholderText, editor.colorsScheme)
+                        ?.let { key -> wanted += PlaceholderColour(region.startOffset, region.endOffset, key) }
+                }
+        }
         return wanted
+    }
+
+    private fun foldedWordColoursOn(): Boolean {
+        val state = AdvancedExpressionFoldingSettings.getInstance().state
+        return state.globalOn && state.foldedWordColours
     }
 
     private fun placeholderHighlighters(editor: Editor): List<RangeHighlighterEx> =
