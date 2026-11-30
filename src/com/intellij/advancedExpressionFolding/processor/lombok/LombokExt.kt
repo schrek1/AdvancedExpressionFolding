@@ -64,6 +64,7 @@ object LombokExt : ILombokState by State()() {
                 foldDelegate(methodTypeToMethodsMap, fieldsMap, fieldLevelAnnotations)
             }
         }
+        moveLoneFieldConstructorToClass(fieldLevelAnnotations, classLevelAnnotations)
         classOptimizations(classLevelAnnotations)
         fieldOptimizations(fieldLevelAnnotations)
 
@@ -110,6 +111,21 @@ object LombokExt : ILombokState by State()() {
             } ?: emptyList()
             ClassLevelAnnotation(LOMBOK_LOG, listOf(logField), arguments = arguments)
         }
+    }
+
+    // A constructor hiding a single field belongs to the class, not to that field.
+    private fun moveLoneFieldConstructorToClass(
+        fieldLevelAnnotations: MutableList<FieldLevelAnnotation>,
+        classLevelAnnotations: MutableList<ClassLevelAnnotation>
+    ) {
+        val loneConstructor = fieldLevelAnnotations
+            .singleOrNull { it.classAnnotation == LOMBOK_FIELD_CONSTRUCTOR } ?: return
+        fieldLevelAnnotations.remove(loneConstructor)
+        classLevelAnnotations += ClassLevelAnnotation(
+            LOMBOK_FIELD_CONSTRUCTOR,
+            loneConstructor.method,
+            arguments = loneConstructor.arguments.drop(1)
+        )
     }
 
     private fun classOptimizations(allAnnotations: MutableList<ClassLevelAnnotation>) {

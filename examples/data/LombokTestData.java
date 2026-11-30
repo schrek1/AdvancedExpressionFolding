@@ -1246,6 +1246,14 @@ public class LombokTestData {
             }
         }
 
+        private final class SingleConstructorPrivateFinal {
+            private final int field1;
+            private int field2;
+            private SingleConstructorPrivateFinal(int field1) {
+                this.field1 = field1;
+            }
+        }
+
         public class SingleDoubleConstructorNoMod {
             private final int field1;
             private final int field2;
