@@ -48,7 +48,7 @@ public class SingletonObjectTestData {
 
     // Not folded: no getter
    <fold text=' @NoArgsConstructor(private) ' expand='false'> </fold>static class PublicInstance <fold text='{...}' expand='true'>{
-        <fold text='const' expand='false'>public static final</fold> PublicInstance INSTANCE =<fold text=' ::' expand='true'> </fold>new<fold text='' expand='true'> </fold><fold text='' expand='true'>PublicInstance</fold><fold text='' expand='true'>()</fold>;<fold text='' expand='false'>
+        public <fold text='const' expand='false'>static final</fold> PublicInstance INSTANCE =<fold text=' ::' expand='true'> </fold>new<fold text='' expand='true'> </fold><fold text='' expand='true'>PublicInstance</fold><fold text='' expand='true'>()</fold>;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>private PublicInstance() {}</fold>
     }</fold>

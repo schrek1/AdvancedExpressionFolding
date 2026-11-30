@@ -19,33 +19,33 @@ public class ConstTestData {
     const Orderable ENUM_BY_INTERFACE = EOrder.FIRST;
     econst EOrder ENUM_STATIC_IMPORT = SECOND;
 
-    const PUBLIC_STATIC_FINAL_VAR = "";
+    public const PUBLIC_STATIC_FINAL_VAR = "";
     private const PRIVATE_STATIC_FINAL_VAR = "";
     protected const PROTECTED_STATIC_FINAL_VAR = "";
     const DEFAULT_STATIC_FINAL_VAR = "";
 
-    const String STRING_JOINER = "" + "1";
-    const String STRING_JOINER2 = "" + DEFAULT_STATIC_FINAL_VAR;
-    const String STRING_JOINER3 = DEFAULT_STATIC_FINAL_VAR + "";
-    const String STRING_JOINER4 = DEFAULT_STATIC_FINAL_VAR + PROTECTED_STATIC_FINAL_VAR + PUBLIC_STATIC_FINAL_VAR;
+    public const String STRING_JOINER = "" + "1";
+    public const String STRING_JOINER2 = "" + DEFAULT_STATIC_FINAL_VAR;
+    public const String STRING_JOINER3 = DEFAULT_STATIC_FINAL_VAR + "";
+    public const String STRING_JOINER4 = DEFAULT_STATIC_FINAL_VAR + PROTECTED_STATIC_FINAL_VAR + PUBLIC_STATIC_FINAL_VAR;
 
-    const PUBLIC_FINAL_STATIC_VAR = "";
+    public const PUBLIC_FINAL_STATIC_VAR = "";
     private const PRIVATE_FINAL_STATIC_VAR = "";
     protected const PROTECTED_FINAL_STATIC_VAR = "";
 
-    const STATIC_PUBLIC_FINAL_VAR = "";
+    static public final String STATIC_PUBLIC_FINAL_VAR = "";
     static private final String STATIC_PRIVATE_FINAL_VAR = "";
     static protected final String STATIC_PROTECTED_FINAL_VAR = "";
 
-    const STATIC_FINAL_PUBLIC_VAR = "";
+    static final public String STATIC_FINAL_PUBLIC_VAR = "";
     static final private String STATIC_FINAL_PRIVATE_VAR = "";
     static final protected String STATIC_FINAL_PROTECTED_VAR = "";
 
-    const FINAL_PUBLIC_STATIC_VAR = "";
+    final public static String FINAL_PUBLIC_STATIC_VAR = "";
     final private static String FINAL_PRIVATE_STATIC_VAR = "";
     final protected static String FINAL_PROTECTED_STATIC_VAR = "";
 
-    const FINAL_STATIC_PUBLIC_VAR = "";
+    final static public String FINAL_STATIC_PUBLIC_VAR = "";
     final static private String FINAL_STATIC_PRIVATE_VAR = "";
     final static protected String FINAL_STATIC_PROTECTED_VAR = "";
 
@@ -88,7 +88,7 @@ public class ConstTestData {
         econst EOrder ENUM_STATIC_IMPORT = SECOND;
 
         @Deprecated
-        const PUBLIC_STATIC_FINAL_VAR = "";
+        public const PUBLIC_STATIC_FINAL_VAR = "";
 
         @Deprecated
         private const PRIVATE_STATIC_FINAL_VAR = "";
@@ -100,19 +100,19 @@ public class ConstTestData {
         const DEFAULT_STATIC_FINAL_VAR = "";
 
         @Deprecated
-        const String STRING_JOINER = "" + "1";
+        public const String STRING_JOINER = "" + "1";
 
         @Deprecated
-        const String STRING_JOINER2 = "" + DEFAULT_STATIC_FINAL_VAR;
+        public const String STRING_JOINER2 = "" + DEFAULT_STATIC_FINAL_VAR;
 
         @Deprecated
-        const String STRING_JOINER3 = DEFAULT_STATIC_FINAL_VAR + "";
+        public const String STRING_JOINER3 = DEFAULT_STATIC_FINAL_VAR + "";
 
         @Deprecated
-        const String STRING_JOINER4 = DEFAULT_STATIC_FINAL_VAR + PROTECTED_STATIC_FINAL_VAR + PUBLIC_STATIC_FINAL_VAR;
+        public const String STRING_JOINER4 = DEFAULT_STATIC_FINAL_VAR + PROTECTED_STATIC_FINAL_VAR + PUBLIC_STATIC_FINAL_VAR;
 
         @Deprecated
-        const PUBLIC_FINAL_STATIC_VAR = "";
+        public const PUBLIC_FINAL_STATIC_VAR = "";
 
         @Deprecated
         private const PRIVATE_FINAL_STATIC_VAR = "";
@@ -121,7 +121,7 @@ public class ConstTestData {
         protected const PROTECTED_FINAL_STATIC_VAR = "";
 
         @Deprecated
-        const STATIC_PUBLIC_FINAL_VAR = "";
+        static public final String STATIC_PUBLIC_FINAL_VAR = "";
 
         @Deprecated
         static private final String STATIC_PRIVATE_FINAL_VAR = "";
@@ -130,7 +130,7 @@ public class ConstTestData {
         static protected final String STATIC_PROTECTED_FINAL_VAR = "";
 
         @Deprecated
-        const STATIC_FINAL_PUBLIC_VAR = "";
+        static final public String STATIC_FINAL_PUBLIC_VAR = "";
 
         @Deprecated
         static final private String STATIC_FINAL_PRIVATE_VAR = "";
@@ -139,7 +139,7 @@ public class ConstTestData {
         static final protected String STATIC_FINAL_PROTECTED_VAR = "";
 
         @Deprecated
-        const FINAL_PUBLIC_STATIC_VAR = "";
+        final public static String FINAL_PUBLIC_STATIC_VAR = "";
 
         @Deprecated
         final private static String FINAL_PRIVATE_STATIC_VAR = "";
@@ -148,7 +148,7 @@ public class ConstTestData {
         final protected static String FINAL_PROTECTED_STATIC_VAR = "";
 
         @Deprecated
-        const FINAL_STATIC_PUBLIC_VAR = "";
+        final static public String FINAL_STATIC_PUBLIC_VAR = "";
 
         @Deprecated
         final static private String FINAL_STATIC_PRIVATE_VAR = "";

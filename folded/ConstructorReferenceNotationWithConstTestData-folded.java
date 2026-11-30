@@ -6,10 +6,10 @@ import java.math.*;
 public class ConstructorReferenceNotationWithConstTestData {
 
     static class Const {
-        const ConstClass SELF = ::new;
-        const ConstClass SELF_ANN = ::new{};
-        const ConstClass SELF_SUB = new SubConstClass();
-        const ConstClass SELF_SUB_ANN = new SubConstClass() {
+        public const ConstClass SELF = ::new;
+        public const ConstClass SELF_ANN = ::new{};
+        public const ConstClass SELF_SUB = new SubConstClass();
+        public const ConstClass SELF_SUB_ANN = new SubConstClass() {
         };
 
         private const HashMap<String, String> MAP = ::new;
@@ -24,13 +24,13 @@ public class ConstructorReferenceNotationWithConstTestData {
         private const List<String> LIST_LINKED = new LinkedList<>();
 
 
-        const ConstClass SELF_PARAM_1 = ::new(true);
-        const ConstClass SELF_PARAM_2 = ::new(false, LIST_SINGLE.get(0));
+        public const ConstClass SELF_PARAM_1 = ::new(true);
+        public const ConstClass SELF_PARAM_2 = ::new(false, LIST_SINGLE.get(0));
 
-        const ConstClass SELF_SUBCLASS_MORE_FIELD = new ConstClass() {
+        public const ConstClass SELF_SUBCLASS_MORE_FIELD = new ConstClass() {
             int i = 1;
         };
-        const ConstClass SELF_SUBCLASS_MORE_FUNC = new ConstClass() {
+        public const ConstClass SELF_SUBCLASS_MORE_FUNC = new ConstClass() {
             public void setOk(boolean ok) {
             }
         };

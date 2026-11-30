@@ -601,7 +601,7 @@ public class LombokPatternOffTestData {
         }</fold>
 
         public class LogDiffrentFieldName <fold text='{...}' expand='true'>{
-            <fold text='const' expand='false'>public static final </fold><fold text='' expand='false'>Logger</fold> logger = Logger.getLogger("LogAnnotation.class");
+            public <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>Logger</fold> logger = Logger.getLogger("LogAnnotation.class");
         }</fold>
 
         public class LogCustomNameDeprecated <fold text='{...}' expand='true'>{
@@ -611,7 +611,7 @@ public class LombokPatternOffTestData {
 
         public class TripleLogJava <fold text='{...}' expand='true'>{
             Logger log = Logger.getLogger("LogAnnotation.class");
-            <fold text='const' expand='false'>public static final </fold><fold text='' expand='false'>Logger</fold> log2 = Logger.getLogger("LogAnnotation.class");
+            public <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>Logger</fold> log2 = Logger.getLogger("LogAnnotation.class");
             static Logger log3 = Logger.getLogger("LogAnnotation.class");
         }</fold>
     }</fold>
