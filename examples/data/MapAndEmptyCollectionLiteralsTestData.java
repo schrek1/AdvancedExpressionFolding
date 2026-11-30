@@ -3,6 +3,21 @@ package data;
 import java.util.*;
 
 public class MapAndEmptyCollectionLiteralsTestData {
+    static final Map<String, String> PARAMS = Map.of(
+        "amount", "1250 USDC",
+        "rate", "1 USDC ~ 1 USDC",
+        "entity", "SHOP_LTD");
+
+    static final Map<String, Integer> LIMITS = Map.of(
+        "cpu", 4,
+        "ram", 16
+    );
+
+    static final List<String> CURRENCIES = List.of(
+        "USDC",
+        "USDT",
+        "EURC");
+
     public static void main(String[] args) {
         Map<String, Integer> limits = Map.of("cpu", 4, "ram", 16);
         System.out.println(limits);

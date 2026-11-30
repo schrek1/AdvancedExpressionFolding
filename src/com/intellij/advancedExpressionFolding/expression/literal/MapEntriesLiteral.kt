@@ -25,14 +25,16 @@ class MapEntriesLiteral(
         if (entries.isEmpty()) {
             return arrayOf(FoldingDescriptor(element.node, textRange, group, "[:]"))
         }
+        val first = entries.first().textRange
+        val last = entries.last().textRange
         // only the parentheses' own text folds, so entries on their own lines keep their line breaks
-        val openParen = (textRange.startOffset until entries.first().textRange.startOffset)
-            .first { document.charsSequence[it] == '(' }
-        val closeParen = textRange.endOffset - 1
-        val descriptors = mutableListOf(
-            FoldingDescriptor(element.node, TextRange(textRange.startOffset, openParen + 1), group, "["),
-            FoldingDescriptor(element.node, TextRange(closeParen, textRange.endOffset), group, "]"),
-        )
+        val descriptors = (multiLineBrackets(document, first, last, "[", MapEntriesLiteral::class.java.name) ?: run {
+            val openParen = (textRange.startOffset until first.startOffset).first { document.charsSequence[it] == '(' }
+            listOf(
+                FoldingDescriptor(element.node, TextRange(textRange.startOffset, openParen + 1), group, "["),
+                FoldingDescriptor(element.node, TextRange(textRange.endOffset - 1, textRange.endOffset), group, "]"),
+            )
+        }).toMutableList()
         entries.forEach { entry ->
             descriptors += entry.buildFoldRegions(entry.element, document, this)
         }
