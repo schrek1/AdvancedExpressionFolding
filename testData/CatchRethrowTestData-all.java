@@ -51,13 +51,13 @@ public class CatchRethrowTestData {
         }</fold>
     }</fold>
 
-    void plainRethrow(Path file) throws IOException <fold text='{...}' expand='true'>{<fold text=' ' expand='true'>
-        </fold>try <fold text='{...}' expand='true'>{
+    void plainRethrow(Path file) throws IOException <fold text='{...}' expand='true'>{
+        try <fold text='{...}' expand='true'>{
             Files.delete(file);
         }</fold> catch <fold text='' expand='false'>(</fold>IOException e<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
             throw e;
-        }</fold><fold text=' ' expand='true'>
-    </fold>}</fold>
+        }</fold>
+    }</fold>
 
     void wrapsOtherCause(Path file, RuntimeException previous) <fold text='{...}' expand='true'>{
         try <fold text='{...}' expand='true'>{
@@ -76,10 +76,10 @@ public class CatchRethrowTestData {
         }</fold></fold>
     }</fold>
 
-    void swallows(Path file) <fold text='{...}' expand='true'>{<fold text=' ' expand='true'>
-        </fold>try <fold text='{...}' expand='true'>{
+    void swallows(Path file) <fold text='{...}' expand='true'>{
+        try <fold text='{...}' expand='true'>{
             Files.delete(file);
         }</fold> catch <fold text='' expand='false'>(</fold>IOException e<fold text='' expand='false'>)</fold> {
-        }<fold text=' ' expand='true'>
-    </fold>}</fold>
+        }
+    }</fold>
 }

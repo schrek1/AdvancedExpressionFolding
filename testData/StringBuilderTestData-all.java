@@ -7,9 +7,9 @@ public class StringBuilderTestData {
                 String</fold> arg<fold text=') : ' expand='false'> = </fold>args<fold text=' {
 ' expand='false'>[i];</fold>
         sb1<fold text=' += ' expand='false'>.append(</fold>arg<fold text='' expand='false'>)</fold>;
-        if <fold text='' expand='false'>(</fold>i < args.length - 1<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-                sb1<fold text=' += ' expand='false'>.append(</fold>","<fold text='' expand='false'>)</fold>;
-            }</fold>
+        if <fold text='' expand='false'>(</fold>i < args.length - 1<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+                </fold>sb1<fold text=' += ' expand='false'>.append(</fold>","<fold text='' expand='false'>)</fold>;<fold text='' expand='false'>
+            }</fold></fold>
         }</fold>
                 <fold text='' expand='false'>System.out.</fold>println(sb1<fold text=' + ' expand='false'>.append(</fold>"]"<fold text='' expand='false'>).toString()</fold>);
 
@@ -18,9 +18,9 @@ public class StringBuilderTestData {
                 String</fold> arg<fold text=') : ' expand='false'> = </fold>args<fold text=' {
 ' expand='false'>[i];</fold>
         sb2<fold text=' += ' expand='false'>.append(</fold>arg<fold text='' expand='false'>)</fold>;
-        if <fold text='' expand='false'>(</fold>i < args.length - 1<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-                sb2<fold text=' += ' expand='false'>.append(</fold>","<fold text='' expand='false'>)</fold>;
-            }</fold>
+        if <fold text='' expand='false'>(</fold>i < args.length - 1<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+                </fold>sb2<fold text=' += ' expand='false'>.append(</fold>","<fold text='' expand='false'>)</fold>;<fold text='' expand='false'>
+            }</fold></fold>
         }</fold>
                 <fold text='' expand='false'>System.out.</fold>println(sb2<fold text=' + ' expand='false'>.append(</fold>"]"<fold text='' expand='false'>).toString()</fold>);
 
@@ -29,9 +29,9 @@ public class StringBuilderTestData {
                 String</fold> arg<fold text=') : ' expand='false'> = </fold>args<fold text=' {
 ' expand='false'>[i];</fold>
         sb3<fold text=' += ' expand='false'>.append(</fold>arg<fold text='' expand='false'>)</fold>;
-        if <fold text='' expand='false'>(</fold>i < args.length - 1<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-                sb3<fold text=' += ' expand='false'>.append(</fold>","<fold text=' + ' expand='false'>).append(</fold>" "<fold text='' expand='false'>)</fold>;
-            }</fold>
+        if <fold text='' expand='false'>(</fold>i < args.length - 1<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+                </fold>sb3<fold text=' += ' expand='false'>.append(</fold>","<fold text=' + ' expand='false'>).append(</fold>" "<fold text='' expand='false'>)</fold>;<fold text='' expand='false'>
+            }</fold></fold>
         }</fold>
                 <fold text='' expand='false'>System.out.</fold>println(sb3<fold text='' expand='false'>.toString()</fold>);
     }</fold>

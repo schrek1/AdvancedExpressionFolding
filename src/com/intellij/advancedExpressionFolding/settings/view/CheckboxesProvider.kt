@@ -533,6 +533,11 @@ abstract class CheckboxesProvider {
             example(InstanceofSwitchTestData::class)
             link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#instanceofswitchguard")
         }
+
+        registerCheckbox(state::singleStatementIfOneLiner, "If with one short statement on one line") {
+            example(SingleStatementIfOneLinerTestData::class)
+            link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#singlestatementifoneliner")
+        }
         // NEW OPTION
         registerCheckbox(state::memoryImprovement, "Memory improvements")
         registerCheckbox(state::experimental, "Experimental features") {

@@ -90,14 +90,14 @@ public class WithLockTestData {
         }</fold>
     }</fold>
 
-    public void lockInsideTry() <fold text='{...}' expand='true'>{<fold text=' ' expand='true'>
-        </fold>try <fold text='{...}' expand='true'>{
+    public void lockInsideTry() <fold text='{...}' expand='true'>{
+        try <fold text='{...}' expand='true'>{
             lock.lock();
             balance++;
         }</fold> finally <fold text='{...}' expand='true'>{
             lock.unlock();
-        }</fold><fold text=' ' expand='true'>
-    </fold>}</fold>
+        }</fold>
+    }</fold>
 
     public void freshLockEachTime() <fold text='{...}' expand='true'>{
         newLock().lock();

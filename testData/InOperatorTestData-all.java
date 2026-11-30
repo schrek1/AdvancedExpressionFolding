@@ -14,9 +14,9 @@ public class InOperatorTestData {
                 && age <fold text='in' expand='false'>>=</fold> 18<fold text='..' expand='false'> && age <= </fold>65 && i <fold text='in' expand='false'>>=</fold> 0<fold text='..<' expand='false'> && i < </fold>size<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
             <fold text='' expand='false'>System.out.</fold>println(user);
         }</fold>
-        if <fold text='' expand='false'>(</fold><fold text='' expand='false'>cache.containsKey(</fold>id<fold text=' in cache' expand='false'>)</fold><fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            <fold text='' expand='false'>System.out.</fold>println(cache<fold text='[' expand='false'>.get(</fold>id<fold text=']' expand='false'>)</fold>);
-        }</fold>
+        if <fold text='' expand='false'>(</fold><fold text='' expand='false'>cache.containsKey(</fold>id<fold text=' in cache' expand='false'>)</fold><fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold><fold text='' expand='false'>System.out.</fold>println(cache<fold text='[' expand='false'>.get(</fold>id<fold text=']' expand='false'>)</fold>);<fold text='' expand='false'>
+        }</fold></fold>
         <fold text='val' expand='false'>boolean</fold> tagged = <fold text='' expand='false'>tags.contains(</fold>"new"<fold text=' in tags' expand='false'>)</fold>;
         <fold text='val' expand='false'>boolean</fold> admin = <fold text='' expand='false'>this.admins.contains(</fold>user<fold text=' in this.admins' expand='false'>)</fold>;
         <fold text='val' expand='false'>boolean</fold> adult = age <fold text='in' expand='false'>>=</fold> 18<fold text='..' expand='false'> && age <= </fold>65;

@@ -47,11 +47,11 @@ public class TodoTestData {
         </fold></fold>throw existing<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
     </fold>}</fold>
 
-    public void guard(int size) <fold text='{...}' expand='true'>{<fold text=' ' expand='true'>
-        </fold><fold text='assert' expand='false'>if</fold> <fold text='' expand='false'>(</fold>size <fold text='<=' expand='false'>></fold> 10) <fold text='{...}' expand='true'>{
+    public void guard(int size) <fold text='{...}' expand='true'>{
+        <fold text='assert' expand='false'>if</fold> <fold text='' expand='false'>(</fold>size <fold text='<=' expand='false'>></fold> 10) <fold text='{...}' expand='true'>{
           <fold text=':' expand='false'> </fold> <fold text='' expand='false'>throw <fold text='' expand='false'>new </fold>UnsupportedOperationException(</fold>"Too large"<fold text='' expand='false'>);
-        }</fold></fold><fold text=' ' expand='true'>
-    </fold>}</fold>
+        }</fold></fold>
+    }</fold>
 
     static class ReadOnlyException extends UnsupportedOperationException <fold text='{...}' expand='true'>{
         ReadOnlyException(String message)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>

@@ -14,23 +14,23 @@ import java.util.Optional;</fold>
     private List<String> tags;
 
     public void folded(String name, List<String> items, Map<String, Integer> stock, StringBuilder buffer) <fold text='{...}' expand='true'>{
-        if <fold text='' expand='false'>(</fold><fold text='' expand='false'>name == null || </fold>name.<fold text='isNullOrEmpty' expand='false'>isEmpty</fold>()<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            <fold text='' expand='false'>System.out.</fold>println("no name");
-        }</fold>
-        if <fold text='' expand='false'>(</fold><fold text='' expand='false'>items != null && !</fold>items.<fold text='isNotEmpty' expand='false'>isEmpty</fold>()<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            <fold text='' expand='false'>System.out.</fold>println(items<fold text='.getFirst' expand='false'>.get</fold>(<fold text='' expand='false'>0</fold>));
-        }</fold>
+        if <fold text='' expand='false'>(</fold><fold text='' expand='false'>name == null || </fold>name.<fold text='isNullOrEmpty' expand='false'>isEmpty</fold>()<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold><fold text='' expand='false'>System.out.</fold>println("no name");<fold text='' expand='false'>
+        }</fold></fold>
+        if <fold text='' expand='false'>(</fold><fold text='' expand='false'>items != null && !</fold>items.<fold text='isNotEmpty' expand='false'>isEmpty</fold>()<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold><fold text='' expand='false'>System.out.</fold>println(items<fold text='.getFirst' expand='false'>.get</fold>(<fold text='' expand='false'>0</fold>));<fold text='' expand='false'>
+        }</fold></fold>
         <fold text='val' expand='false'>boolean</fold> noStock = <fold text='' expand='false'>stock == null || </fold>stock.<fold text='isNullOrEmpty' expand='false'>isEmpty</fold>();
         <fold text='val' expand='false'>boolean</fold> blankName = <fold text='' expand='false'>name == null || </fold>name.<fold text='isNullOrEmpty' expand='false'>length</fold>()<fold text='' expand='false'> == 0</fold>;
         <fold text='val' expand='false'>boolean</fold> hasItems = <fold text='' expand='false'>items != null && </fold>items.<fold text='isNotEmpty' expand='false'>size</fold>()<fold text='' expand='false'> > 0</fold>;
         <fold text='val' expand='false'>boolean</fold> anyItems = <fold text='' expand='false'>items != null && </fold>items.<fold text='isNotEmpty' expand='false'>size</fold>()<fold text='' expand='false'> != 0</fold>;
         <fold text='val' expand='false'>boolean</fold> noBuffer = <fold text='' expand='false'>buffer == null || </fold>buffer.<fold text='isNullOrEmpty' expand='false'>length</fold>()<fold text='' expand='false'> == 0</fold>;
-        if <fold text='' expand='false'>(</fold><fold text='' expand='false'>title == null || </fold>title.<fold text='isNullOrEmpty' expand='false'>isEmpty</fold>()<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            title = "untitled";
-        }</fold>
-        if <fold text='' expand='false'>(</fold><fold text='' expand='false'>this.tags != null && !</fold>this.tags.<fold text='isNotEmpty' expand='false'>isEmpty</fold>()<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            <fold text='' expand='false'>System.out.</fold>println(this.tags);
-        }</fold>
+        if <fold text='' expand='false'>(</fold><fold text='' expand='false'>title == null || </fold>title.<fold text='isNullOrEmpty' expand='false'>isEmpty</fold>()<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>title = "untitled";<fold text='' expand='false'>
+        }</fold></fold>
+        if <fold text='' expand='false'>(</fold><fold text='' expand='false'>this.tags != null && !</fold>this.tags.<fold text='isNotEmpty' expand='false'>isEmpty</fold>()<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold><fold text='' expand='false'>System.out.</fold>println(this.tags);<fold text='' expand='false'>
+        }</fold></fold>
         while <fold text='' expand='false'>(</fold><fold text='' expand='false'>items != null && !</fold>items.<fold text='isNotEmpty' expand='false'>isEmpty</fold>()<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
             items.remove(0);
         }</fold>
@@ -47,9 +47,9 @@ import java.util.Optional;</fold>
     }</fold>
 
     public void negatedEmptiness(List<String> items, Map<String, Integer> stock, String name, Optional<String> maybe, boolean force) <fold text='{...}' expand='true'>{
-        if <fold text='' expand='false'>(</fold><fold text='' expand='false'>!</fold>items.<fold text='isNotEmpty' expand='false'>isEmpty</fold>()<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            <fold text='' expand='false'>System.out.</fold>println(items<fold text='.getFirst' expand='false'>.get</fold>(<fold text='' expand='false'>0</fold>));
-        }</fold>
+        if <fold text='' expand='false'>(</fold><fold text='' expand='false'>!</fold>items.<fold text='isNotEmpty' expand='false'>isEmpty</fold>()<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold><fold text='' expand='false'>System.out.</fold>println(items<fold text='.getFirst' expand='false'>.get</fold>(<fold text='' expand='false'>0</fold>));<fold text='' expand='false'>
+        }</fold></fold>
         <fold text='val' expand='false'>boolean</fold> hasStock = <fold text='' expand='false'>!</fold>stock.<fold text='isNotEmpty' expand='false'>isEmpty</fold>();
         <fold text='val' expand='false'>boolean</fold> hasName = <fold text='' expand='false'>!</fold>name.<fold text='isNotEmpty' expand='false'>isEmpty</fold>();
         <fold text='val' expand='false'>boolean</fold> hasTags = <fold text='' expand='false'>!</fold>getTags().<fold text='isNotEmpty' expand='false'>isEmpty</fold>() && force;
@@ -68,12 +68,12 @@ import java.util.Optional;</fold>
     }</fold>
 
     public void utilityChecks(String name, List<String> items, Map<String, Integer> stock, Object[] codes) <fold text='{...}' expand='true'>{
-        if <fold text='' expand='false'>(</fold><fold text='' expand='false'>CollectionUtils.isEmpty(</fold>items<fold text='.isNullOrEmpty()' expand='false'>)</fold><fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            <fold text='' expand='false'>System.out.</fold>println("no items");
-        }</fold>
-        if <fold text='' expand='false'>(</fold><fold text='' expand='false'>StringUtils.isNotEmpty(</fold>name<fold text='.isNotEmpty()' expand='false'>)</fold><fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            <fold text='' expand='false'>System.out.</fold>println(name);
-        }</fold>
+        if <fold text='' expand='false'>(</fold><fold text='' expand='false'>CollectionUtils.isEmpty(</fold>items<fold text='.isNullOrEmpty()' expand='false'>)</fold><fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold><fold text='' expand='false'>System.out.</fold>println("no items");<fold text='' expand='false'>
+        }</fold></fold>
+        if <fold text='' expand='false'>(</fold><fold text='' expand='false'>StringUtils.isNotEmpty(</fold>name<fold text='.isNotEmpty()' expand='false'>)</fold><fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold><fold text='' expand='false'>System.out.</fold>println(name);<fold text='' expand='false'>
+        }</fold></fold>
         <fold text='val' expand='false'>boolean</fold> noTitle = <fold text='' expand='false'>StringUtils.isEmpty(</fold>getTitle()<fold text='.isNullOrEmpty()' expand='false'>)</fold>;
         <fold text='val' expand='false'>boolean</fold> hasItems = <fold text='' expand='false'>CollectionUtils.isNotEmpty(</fold>items<fold text='.isNotEmpty()' expand='false'>)</fold>;
         <fold text='val' expand='false'>boolean</fold> anyItems = <fold text='' expand='false'>!CollectionUtils.isEmpty(</fold>items<fold text='.isNotEmpty()' expand='false'>)</fold>;

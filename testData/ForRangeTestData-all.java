@@ -38,8 +38,8 @@ public class ForRangeTestData {
                 <fold text='' expand='false'>System.out.</fold>println(a);
                 <fold text='' expand='false'>System.out.</fold>println(i);
         }</fold>
-                if <fold text='' expand='false'>(</fold>args.length<fold text=' in (' expand='false'> > </fold>0<fold text=', ' expand='false'> && args.length < </fold>2<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-                        <fold text='' expand='false'>System.out.</fold>println(args.length);
-        }</fold>
+                if <fold text='' expand='false'>(</fold>args.length<fold text=' in (' expand='false'> > </fold>0<fold text=', ' expand='false'> && args.length < </fold>2<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+                        </fold><fold text='' expand='false'>System.out.</fold>println(args.length);<fold text='' expand='false'>
+        }</fold></fold>
         }</fold>
 }

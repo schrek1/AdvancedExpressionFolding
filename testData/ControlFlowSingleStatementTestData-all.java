@@ -4,9 +4,9 @@ import java.util.Arrays<fold text='' expand='false'>;</fold>
 
 public class ControlFlowSingleStatementTestData {
     public static void main(String[] args) <fold text='{...}' expand='true'>{
-        if <fold text='' expand='false'>(</fold>args.length > 0<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{</fold>
-                <fold text='' expand='false'>System.out.</fold>println(Arrays.asList(args))<fold text='' expand='false'>;</fold>
-        }</fold>
+        if <fold text='' expand='false'>(</fold>args.length > 0<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+                </fold><fold text='' expand='false'>System.out.</fold>println(Arrays.asList(args))<fold text='' expand='false'>;</fold><fold text='' expand='false'>
+        }</fold></fold>
         if <fold text='' expand='false'>(</fold>args.length == 0<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{</fold>
                 <fold text='' expand='false'>System.out.</fold>println("...")<fold text='' expand='false'>;</fold>
         }</fold> else <fold text='' expand='false'><fold text='{...}' expand='true'>{</fold>

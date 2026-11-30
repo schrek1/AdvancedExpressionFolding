@@ -87,12 +87,12 @@ public class KotlinPreconditionsTestData {
             <fold text='' expand='false'>System.out.</fold>println("missing order");
             throw <fold text='' expand='false'>new </fold>IllegalArgumentException("order");
         }</fold>
-        if <fold text='' expand='false'>(</fold>order.<fold text='e' expand='false'>isE</fold>mpty<fold text='' expand='false'>()</fold><fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            <fold text='TODO' expand='false'>throw new UnsupportedOperationException</fold>("order");
-        }</fold>
-        if <fold text='' expand='false'>(</fold>order.<fold text='b' expand='false'>isB</fold>lank<fold text='' expand='false'>()</fold><fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-            throw <fold text='' expand='false'>new </fold>IllegalArgumentException("order", cause);
-        }</fold>
+        if <fold text='' expand='false'>(</fold>order.<fold text='e' expand='false'>isE</fold>mpty<fold text='' expand='false'>()</fold><fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold><fold text='TODO' expand='false'>throw new UnsupportedOperationException</fold>("order");<fold text='' expand='false'>
+        }</fold></fold>
+        if <fold text='' expand='false'>(</fold>order.<fold text='b' expand='false'>isB</fold>lank<fold text='' expand='false'>()</fold><fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>throw <fold text='' expand='false'>new </fold>IllegalArgumentException("order", cause);<fold text='' expand='false'>
+        }</fold></fold>
         if <fold text='' expand='false'>(</fold>connected<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
             <fold text='error' expand='false'>throw new IllegalStateException</fold>("connected");
         }</fold> else <fold text='{...}' expand='true'>{

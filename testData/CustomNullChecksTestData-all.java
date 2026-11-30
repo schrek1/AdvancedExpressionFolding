@@ -106,9 +106,9 @@ public class CustomNullChecksTestData <fold text='{...}' expand='true'>{
 
     static <fold text='' expand='false'>final</fold> class LoggingChecks <fold text='{...}' expand='true'>{
         static <T> T requireNotNull(T value) <fold text='{...}' expand='true'>{
-            if <fold text='' expand='false'>(</fold>value == null<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
-                <fold text='' expand='false'>System.out.</fold>println("missing");
-            }</fold>
+            if <fold text='' expand='false'>(</fold>value == null<fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
+                </fold><fold text='' expand='false'>System.out.</fold>println("missing");<fold text='' expand='false'>
+            }</fold></fold>
             return value;
         }</fold>
     }</fold>
