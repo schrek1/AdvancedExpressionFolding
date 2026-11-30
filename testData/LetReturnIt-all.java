@@ -9,25 +9,25 @@ public class LetReturnIt {
         if (var1 != null) <fold text='{...}' expand='true'>{
             return var1;
         }</fold></fold>
-        <fold text='' expand='false'><fold text='val' expand='false'>String</fold> var2 = </fold>getData(someString)<fold text=' ?: ' expand='false'>;
-        if (var2 == null) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
-            </fold>return null<fold text='' expand='false'>;
+        <fold text='' expand='false'><fold text='val' expand='false'>String</fold> var2 = </fold>getData(someString)<fold text=' ?: return null' expand='false'>;
+        if (var2 == null) <fold text='{...}' expand='true'>{
+            return null;
         }</fold></fold>
         <fold text='val' expand='false'>String</fold> var4 = getData(someString)<fold text='?.let { return it }' expand='false'>;
         if (var4 != null) <fold text='{...}' expand='true'>{
             return var4;
         }</fold></fold>
         var4<fold text='' expand='false'>.toString()</fold>;
-        <fold text='val' expand='false'>String</fold> var5 = getData(someString)<fold text=' ?: ' expand='false'>;
-        if (var5 == null) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
-            </fold>return null<fold text='' expand='false'>;
+        <fold text='val' expand='false'>String</fold> var5 = getData(someString)<fold text=' ?: return null' expand='false'>;
+        if (var5 == null) <fold text='{...}' expand='true'>{
+            return null;
         }</fold></fold>
         <fold text='' expand='false'>System.out.</fold>println<fold text='("$' expand='false'>(</fold>var5<fold text='' expand='false'> + "</fold>1");
 
 
-        <fold text='val' expand='false'>String</fold> var6 = getData(someString)<fold text=' ?: ' expand='false'>;
-        if (var6 == null) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
-            </fold>return null<fold text='' expand='false'>;
+        <fold text='val' expand='false'>String</fold> var6 = getData(someString)<fold text=' ?: return null' expand='false'>;
+        if (var6 == null) <fold text='{...}' expand='true'>{
+            return null;
         }</fold></fold>
         while <fold text='' expand='false'>(</fold>true<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
             if <fold text='' expand='false'>(</fold>LocalDate.now()<fold text=' > ' expand='false'>.isAfter(</fold>LocalDate.now()<fold text='' expand='false'>)</fold><fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{

@@ -10,7 +10,8 @@ import com.intellij.openapi.editor.colors.TextAttributesKey
  * The editor colour of a fold placeholder that is exactly one Kotlin word (or several keywords, `default const`), or a
  * run of annotations (`@Getter @Setter`, `@Constructor(private)`) that gets the annotation colour, so it reads like
  * real code instead of the grey of folded text. A placeholder with anything else in it (`?.let { return it }`) has no
- * colour here; [PlaceholderTokens] colours the punctuation, operator and name tokens.
+ * colour here; [PlaceholderTokens] colours the punctuation, operator and name tokens, and [segmentsFor] cuts a placeholder
+ * that mixes token kinds into pieces for [PlaceholderPainter].
  *
  * Keys come from the scheme being painted: Kotlin's own keys when the scheme (or the Kotlin plugin) defines them,
  * the generic Java ones otherwise.
@@ -20,27 +21,33 @@ internal object PlaceholderWords {
     private const val KOTLIN_EXTENSION_FUNCTION_CALL = "KOTLIN_EXTENSION_FUNCTION_CALL"
     private const val KOTLIN_CLOSURE_DEFAULT_PARAMETER = "KOTLIN_CLOSURE_DEFAULT_PARAMETER"
 
+    // the colour of `${`, `}` and the `$` of a short entry in a Kotlin string
+    private const val KOTLIN_STRING_ESCAPE = "KOTLIN_STRING_ESCAPE"
+
     // plugin "Kotlin Additional Highlighting"
     private const val CUSTOM_KOTLIN_INFIX_FUN = "CUSTOM_KOTLIN_INFIX_FUN"
 
     // `data` is left out: a folded property can be called `data`, and only `data class` is the keyword
     private val keywords = setOf(
         "const", "econst", "is", "!is", "in", "!in", "if", "else", "when", "for", "null", "this", "object", "by", "throw",
-        "return", "case", "default",
+        "return", "case", "default", "as", "rethrow",
     )
-    private val functions = setOf("repeat", "let", "with", "run", "apply", "also", "lazy")
+    private val functions = setOf("repeat", "let", "with", "run", "apply", "also", "lazy", "error")
     private val infixFunctions = setOf("step", "downTo", "until")
+
+    // alone they are painted by their own fold group (`varKeywordColour`); only inside a longer placeholder (`val (`) they are words here
+    private val declarationKeywords = setOf("val", "var")
 
     // one or more `@Name` / `@Name(arguments)` in a row, nothing else: `@Getter`, `@Constructor(private)`, `@Getter @Setter`;
     // a leading `(` is the parameter list's own bracket, which the constraint folds swallow: `(@Min(1) `
     private val annotations = Regex("""\(?(@\w+(\(.*?\))?\s*)+""")
 
-    fun keyFor(placeholder: String, scheme: EditorColorsScheme): TextAttributesKey? = when (val text = placeholder.trim()) {
-        in keywords -> JavaHighlightingColors.KEYWORD
-        in functions -> withColour(scheme, functionKey(scheme))
-        in infixFunctions -> withColour(scheme, definedKey(scheme, CUSTOM_KOTLIN_INFIX_FUN) ?: functionKey(scheme))
-        "it" -> withColour(scheme, definedKey(scheme, KOTLIN_CLOSURE_DEFAULT_PARAMETER) ?: DefaultLanguageHighlighterColors.PARAMETER)
-        else -> when {
+    // a run of blanks, a word, an operator the placeholders use, a number, or any other single character
+    private val tokens = Regex("""\s+|!in|!is|[A-Za-z_]\w*|\?[.:]|->|\d+|.""")
+
+    fun keyFor(placeholder: String, scheme: EditorColorsScheme): TextAttributesKey? {
+        val text = placeholder.trim()
+        return wordKey(text, scheme) ?: when {
             // one colour per fold region: the arguments of `@Constructor(private)` take the annotation colour too
             annotations.matches(text) -> JavaHighlightingColors.ANNOTATION_NAME_ATTRIBUTES
             isKeywordPhrase(text) -> JavaHighlightingColors.KEYWORD
@@ -48,9 +55,137 @@ internal object PlaceholderWords {
         }
     }
 
+    private fun wordKey(word: String, scheme: EditorColorsScheme): TextAttributesKey? = when (word) {
+        in keywords -> JavaHighlightingColors.KEYWORD
+        in functions -> withColour(scheme, functionKey(scheme))
+        in infixFunctions -> withColour(scheme, definedKey(scheme, CUSTOM_KOTLIN_INFIX_FUN) ?: functionKey(scheme))
+        "it" -> withColour(scheme, definedKey(scheme, KOTLIN_CLOSURE_DEFAULT_PARAMETER) ?: DefaultLanguageHighlighterColors.PARAMETER)
+        else -> null
+    }
+
     /** Several keywords in a row (`default const`) are all one colour, so the fold needs no split. */
     private fun isKeywordPhrase(text: String): Boolean =
         text.split(' ').filter(String::isNotEmpty).let { words -> words.size > 1 && words.all { word -> word in keywords } }
+
+    /**
+     * The pieces of a placeholder that mixes token kinds, each with its key, or null when it is not one of them (a single
+     * word, operator or name is coloured as a whole by [keyFor] and [PlaceholderTokens]). The pieces add up to the placeholder.
+     *
+     * @param inInterpolation the fold is a string interpolation or a folded log message, whose `}` closes an entry
+     */
+    fun segmentsFor(placeholder: String, scheme: EditorColorsScheme, inInterpolation: Boolean): List<PlaceholderSegment>? =
+        templateSegments(placeholder, scheme, inInterpolation)
+            ?: annotationInParameterList(placeholder, scheme)
+            ?: codeSegments(placeholder, scheme)
+
+    /** The `(` of the parameter list that the constraint folds swallow: `(@Min(1) ` is a plain bracket, then the annotations. */
+    private fun annotationInParameterList(placeholder: String, scheme: EditorColorsScheme): List<PlaceholderSegment>? =
+        placeholder.takeIf { it.startsWith("(") && annotations.matches(it.drop(1).trim()) }?.let {
+            listOf(
+                "(" to (PlaceholderTokens.keyFor("(", scheme, false) ?: HighlighterColors.TEXT),
+                it.drop(1) to JavaHighlightingColors.ANNOTATION_NAME_ATTRIBUTES,
+            )
+        }
+
+    /**
+     * A placeholder of known words and punctuation, each in the colour it has in real code: `if (`, ` ?: return null`,
+     * `?.let { return it }`, `(key, value) in`. Null when it holds a word it does not know (outside the parentheses of a
+     * destructuring pattern), a character it has no colour for, or no word at all.
+     */
+    private fun codeSegments(placeholder: String, scheme: EditorColorsScheme): List<PlaceholderSegment>? {
+        if (placeholder.trim() in declarationKeywords) {
+            return null
+        }
+        val pieces = SegmentBuilder()
+        var parentheses = 0
+        var words = 0
+        for (match in tokens.findAll(placeholder)) {
+            val token = match.value
+            val key = when {
+                token.isBlank() -> null
+                token[0].isLetter() || token[0] == '_' || token == "!in" || token == "!is" ->
+                    (if (token in declarationKeywords) JavaHighlightingColors.KEYWORD else wordKey(token, scheme))?.also { words++ }
+                        ?: DefaultLanguageHighlighterColors.LOCAL_VARIABLE.takeIf { parentheses > 0 }
+                        ?: return null
+                else -> PlaceholderTokens.keyFor(token, scheme, false) ?: return null
+            }
+            when (token) {
+                "(" -> parentheses++
+                ")" -> parentheses--
+            }
+            pieces.add(token, key)
+        }
+        return pieces.build().takeIf { words > 0 }
+    }
+
+    /**
+     * A string-template fragment: `$` / `${` / `}` in the template-entry colour and the string text around them in the
+     * string colour; what is plain code (a `(` before the opening quote, a `)` after the closing one, the expression
+     * inside `${…}`) is plain.
+     */
+    private fun templateSegments(placeholder: String, scheme: EditorColorsScheme, inInterpolation: Boolean): List<PlaceholderSegment>? {
+        // a `}` that closes an entry an earlier fold opened is a template entry only in an interpolation (elsewhere it is a lambda brace)
+        if ('$' !in placeholder && !(inInterpolation && placeholder.startsWith("}"))) {
+            return null
+        }
+        val entry = definedKey(scheme, KOTLIN_STRING_ESCAPE) ?: DefaultLanguageHighlighterColors.VALID_STRING_ESCAPE
+        val string = PlaceholderTokens.keyFor("\"", scheme, true) ?: DefaultLanguageHighlighterColors.STRING
+        val parentheses = PlaceholderTokens.keyFor("(", scheme, false) ?: HighlighterColors.TEXT
+        val quotes = placeholder.indices.filter { placeholder[it] == '"' && (it == 0 || placeholder[it - 1] != '\\') }
+        // before its first quote a fragment is code (`(`) only when nothing but brackets and blanks come first; otherwise it starts inside the string
+        val codeBeforeFirstQuote = quotes.firstOrNull()?.let { first -> placeholder.take(first).all { it in "( ,\t" } } == true
+        val pieces = SegmentBuilder()
+        var openEntries = 0
+        var index = 0
+        while (index < placeholder.length) {
+            val char = placeholder[index]
+            val next = placeholder.getOrNull(index + 1)
+            if (char == '$' && next == '{') {
+                pieces.add("\${", entry)
+                openEntries++
+                index += 2
+            } else if (char == '$' && (next == null || next.isLetterOrDigit() || next == '_')) {
+                pieces.add("$", entry)
+                val name = placeholder.drop(index + 1).takeWhile { it.isLetterOrDigit() || it == '_' }
+                if (name.isNotEmpty()) {
+                    pieces.add(name, HighlighterColors.TEXT)
+                }
+                index += 1 + name.length
+            } else {
+                val outsideQuotes = quotes.isNotEmpty() && (index > quotes.last() || codeBeforeFirstQuote && index < quotes.first())
+                val key = when {
+                    char == '}' -> entry.also { openEntries = maxOf(openEntries - 1, 0) }
+                    openEntries > 0 -> HighlighterColors.TEXT
+                    outsideQuotes && (char == '(' || char == ')') -> parentheses
+                    outsideQuotes -> HighlighterColors.TEXT
+                    else -> string
+                }
+                pieces.add(char.toString(), key)
+                index++
+            }
+        }
+        return pieces.build()
+    }
+
+    /** Joins neighbouring pieces of one key; a blank (no key) goes with the piece before it, a leading one with the piece after it. */
+    private class SegmentBuilder {
+        private val pieces = mutableListOf<PlaceholderSegment>()
+        private var leadingBlank = ""
+
+        fun add(text: String, key: TextAttributesKey?) {
+            val last = pieces.lastOrNull()
+            when {
+                key == null && last == null -> leadingBlank += text
+                key == null || last?.second == key -> pieces[pieces.lastIndex] = (last!!.first + text) to last.second
+                else -> pieces += (leadingBlank + text) to key
+            }
+            if (pieces.isNotEmpty()) {
+                leadingBlank = ""
+            }
+        }
+
+        fun build(): List<PlaceholderSegment>? = pieces.toList().takeIf { it.isNotEmpty() }
+    }
 
     /** Plain Darcula gives function calls and parameters no colour of their own; they then read as normal code, not as the grey placeholder. */
     internal fun withColour(scheme: EditorColorsScheme, key: TextAttributesKey): TextAttributesKey =

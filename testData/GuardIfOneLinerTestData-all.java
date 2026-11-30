@@ -133,9 +133,9 @@ public class GuardIfOneLinerTestData {
     }</fold>
 
     String quickReturnShape(String key) <fold text='{...}' expand='true'>{
-        <fold text='val' expand='false'>String</fold> value = lookup(key)<fold text=' ?: ' expand='false'>;
-        if (value == null) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
-            </fold>return null<fold text='' expand='false'>;
+        <fold text='val' expand='false'>String</fold> value = lookup(key)<fold text=' ?: return null' expand='false'>;
+        if (value == null) <fold text='{...}' expand='true'>{
+            return null;
         }</fold></fold>
         return value.trim();
     }</fold>
