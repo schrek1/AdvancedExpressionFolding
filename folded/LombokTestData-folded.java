@@ -464,31 +464,42 @@ import java.util.logging.Logger;
             private boolean field4;
         }
 
-        @Constructor(default) class SingleConstructor {
+        @RequiredArgsConstructor(default) class SingleConstructor {
             private final int field1;
             private int field2;
         }
 
-        private class SingleDoubleConstructor {
-            @Constructor(1,private) private final int field1;
-            @Constructor(2,private) private final int field2;
+        @RequiredArgsConstructor(private) private class SingleDoubleConstructor {
+            private final int field1;
+            private final int field2;
             private int field3;
         }
 
-        @Constructor public class SingleConstructorNoMod {
+        @RequiredArgsConstructor public class SingleConstructorNoMod {
             private final int field1;
             private int field2;
         }
 
-        @Constructor(private) private final class SingleConstructorPrivateFinal {
+        @RequiredArgsConstructor(private) private final class SingleConstructorPrivateFinal {
             private final int field1;
             private int field2;
         }
 
-        public class SingleDoubleConstructorNoMod {
-            @Constructor(1) private final int field1;
+        @RequiredArgsConstructor public class SingleDoubleConstructorNoMod {
+            private final int field1;
+            private final int field2;
+            private int field3;
+        }
+
+        public class ReorderedFinalFieldsConstructor {
             @Constructor(2) private final int field2;
+            @Constructor(1) private final int field1;
             private int field3;
+        }
+
+        @Constructor public class NonFinalFieldConstructor {
+            private final int field1 = 7;
+            private int field2;
         }
 
     }
