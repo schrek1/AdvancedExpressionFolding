@@ -496,10 +496,10 @@ public class LombokPatternOffTestData {
 
                 <fold text='val' expand='false'>DirtyData</fold> dirtyData = <fold text='' expand='false'>(DirtyData) </fold>o;
 
-                if <fold text='' expand='false'>(</fold>dirty != dirtyData.dirty<fold text='' expand='false'>)</fold> return false;
-                if <fold text='' expand='false'>(</fold>ok != dirtyData.ok<fold text='' expand='false'>)</fold> return false;
+                <fold text='' expand='false'>if (</fold>dirty != dirtyData.dirty<fold text=' ->' expand='false'>)</fold> return false<fold text='' expand='false'>;</fold>
+                <fold text='' expand='false'>if (</fold>ok != dirtyData.ok<fold text=' ->' expand='false'>)</fold> return false<fold text='' expand='false'>;</fold>
 
-                return true;
+                return true<fold text='' expand='false'>;</fold>
             }</fold>
 
             <fold text='' expand='true'>@Override</fold><fold text='' expand='true'>
@@ -563,10 +563,10 @@ public class LombokPatternOffTestData {
 
                 <fold text='val' expand='false'>DirtyData</fold> dirtyData = <fold text='' expand='false'>(DirtyData) </fold>o;
 
-                if <fold text='' expand='false'>(</fold>dirty != dirtyData.dirty<fold text='' expand='false'>)</fold> return false;
-                if <fold text='' expand='false'>(</fold>ok != dirtyData.ok<fold text='' expand='false'>)</fold> return false;
+                <fold text='' expand='false'>if (</fold>dirty != dirtyData.dirty<fold text=' ->' expand='false'>)</fold> return false<fold text='' expand='false'>;</fold>
+                <fold text='' expand='false'>if (</fold>ok != dirtyData.ok<fold text=' ->' expand='false'>)</fold> return false<fold text='' expand='false'>;</fold>
 
-                return true;
+                return true<fold text='' expand='false'>;</fold>
             }</fold>
 
             <fold text='' expand='true'>@Override</fold><fold text='' expand='true'>
@@ -866,9 +866,9 @@ public class LombokPatternOffTestData {
                 if <fold text='' expand='false'>(</fold>this == o<fold text='' expand='false'>)</fold> return true;
                 if <fold text='' expand='false'>(</fold>o == null || getClass() != o.<fold text='c' expand='false'>getC</fold>lass<fold text='' expand='false'>()</fold><fold text='' expand='false'>)</fold> return false;
                 <fold text='val' expand='false'>ValueArgs</fold> valueArgs = <fold text='' expand='false'>(ValueArgs) </fold>o;
-                if <fold text='' expand='false'>(</fold>field2 != valueArgs.field2<fold text='' expand='false'>)</fold> return false;
-                if <fold text='' expand='false'>(</fold>field3 != valueArgs.field3<fold text='' expand='false'>)</fold> return false;
-                return field1 != null ? field1<fold text=' ≡ ' expand='false'>.equals(</fold>valueArgs.field1<fold text='' expand='false'>)</fold> : valueArgs.field1 == null;
+                <fold text='' expand='false'>if (</fold>field2 != valueArgs.field2<fold text=' ->' expand='false'>)</fold> return false<fold text='' expand='false'>;</fold>
+                <fold text='' expand='false'>if (</fold>field3 != valueArgs.field3<fold text=' ->' expand='false'>)</fold> return false<fold text='' expand='false'>;</fold>
+                <fold text='' expand='false'>return </fold>field1 != null<fold text=' -> return' expand='false'> ?</fold> field1<fold text=' ≡ ' expand='false'>.equals(</fold>valueArgs.field1<fold text='' expand='false'>)</fold><fold text='' expand='false'> : valueArgs.field1 == null;</fold>
             }</fold>
             <fold text='' expand='true'>@Override</fold><fold text='' expand='true'>
             </fold>public int hashCode() <fold text='{...}' expand='true'>{

@@ -568,6 +568,77 @@ class VirtualLinesTest : BaseTest() {
         }
     }
 
+    @Test
+    fun sync_guardAndTernaryOnOneLine_elseValueDrawnAsVirtualLineBelowTheBranch() {
+        runInEdtAndWait {
+            // GIVEN - a brace-less guard and a final ternary on one line
+            @Language("JAVA")
+            val guarded = """
+                class Labels {
+                    String label(int size, String name) {
+                        if (size < 0) return "invalid";
+                        return name.isEmpty() ? "blank" : name;
+                    }
+                }
+            """.trimIndent()
+            val editor = foldedEditor(guarded) { assignState(state::guardReturnWhen) }
+
+            // WHEN - the virtual lines are synced with the collapsed folds
+            VirtualLines.sync(editor)
+
+            // THEN - the hidden `: name` shows as an `else -> return name` line under its branch, before the `}`
+            assertEquals(
+                listOf(
+                    "class Labels {",
+                    "    String label(int size, String name) {",
+                    "[when {]",
+                    "       >> if (size < 0) return \"invalid\";",
+                    "       >> return name.isEmpty() ? \"blank\" : name;",
+                    "[else -> return name]",
+                    "[}]",
+                    "    }",
+                    "}",
+                ).joinToString("\n"),
+                dump(editor),
+            )
+            val prefixes = editor.inlayModel
+                .getInlineElementsInRange(0, guarded.length, VirtualLines.IndentRenderer::class.java)
+                .mapNotNull { it.renderer.prefix }
+            assertEquals(emptyList<VirtualLine>(), prefixes)
+        }
+    }
+
+    @Test
+    fun sync_finalTernaryOverTwoLines_continuationIndentFoldedSoElseLineAlignsWithBranches() {
+        runInEdtAndWait {
+            // GIVEN - a guard and a final ternary whose `:` line is indented deeper than the `return`
+            @Language("JAVA")
+            val guarded = """
+                class Labels {
+                    String label(int size, String name) {
+                        if (size < 0) return "invalid";
+                        return name.isEmpty() ? "blank"
+                                : name;
+                    }
+                }
+            """.trimIndent()
+            val editor = foldedEditor(guarded) { assignState(state::guardReturnWhen) }
+
+            // WHEN - the folds are built
+
+            // THEN - the surplus indent of the `:` line (8 blanks) is folded, the `else -> return ` prefix is drawn
+            val colonLineStart = guarded.indexOf(": name") - 16
+            val surplusFold = editor.foldingModel.allFoldRegions.single { it.startOffset == colonLineStart }
+            assertEquals(colonLineStart + 8, surplusFold.endOffset)
+            assertEquals(false, surplusFold.isExpanded)
+            VirtualLines.sync(editor)
+            val prefixes = editor.inlayModel
+                .getInlineElementsInRange(0, guarded.length, VirtualLines.IndentRenderer::class.java)
+                .mapNotNull { it.renderer.prefix?.text() }
+            assertEquals(listOf("else -> return "), prefixes)
+        }
+    }
+
     private fun foldedEditor(text: String = source,enableFolds: () -> Unit = { assignState(state::scopeWith) }): Editor {
         enableFolds()
         MethodCallFactory.initialize(TestDynamicDataProvider())

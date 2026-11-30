@@ -66,10 +66,11 @@ object IfExt :
     }
 
     fun getIfExpression(element: PsiIfStatement, document: Document): Expression? {
+        // a link of a guard chain belongs to the chain, however its guard would fold on its own
+        GuardReturnWhenExpression.create(element)?.let { return it }
         NullCheckJumpExt.getIfExpression(element)?.let { return it }
         PreconditionExt.getIfExpression(element, document)?.let { return it }
         InstanceofSwitchExpression.create(element)?.let { return it }
-        GuardReturnWhenExpression.create(element)?.let { return it }
 
         LetReturnExt.getIfExpression(element)?.let { return it }
 

@@ -232,6 +232,9 @@ interface KotlinLanguageFoldingTest : FoldingTestSection {
     fun guardReturnWhenTestData() = testCase.runFoldingTest(foldingState()::guardReturnWhen)
 
     @Test
+    fun guardReturnWhenTernaryTestData() = testCase.runFoldingTest(foldingState()::guardReturnWhen)
+
+    @Test
     fun scopeWithTestData() = testCase.runFoldingTest(foldingState()::scopeWith)
 }
 
