@@ -1,12 +1,15 @@
 package com.intellij.advancedExpressionFolding.inlay
 
+import com.intellij.advancedExpressionFolding.isAdvancedExpressionFoldingGroup
 import com.intellij.advancedExpressionFolding.settings.AdvancedExpressionFoldingSettings
 import com.intellij.application.options.CodeStyle
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.editor.Editor
 import com.intellij.openapi.editor.EditorCustomElementRenderer
+import com.intellij.openapi.editor.FoldRegion
 import com.intellij.openapi.editor.FoldingGroup
 import com.intellij.openapi.editor.Inlay
+import com.intellij.openapi.editor.colors.EditorColorsScheme
 import com.intellij.openapi.editor.colors.EditorFontType
 import com.intellij.openapi.editor.colors.TextAttributesKey
 import com.intellij.openapi.editor.ex.FoldingListener
@@ -222,12 +225,25 @@ object VirtualLines {
             editor.foldingModel.allFoldRegions
                 .filter { it.isValid && !it.isExpanded }
                 .forEach { region ->
-                    PlaceholderWords.keyFor(region.placeholderText, editor.colorsScheme)
+                    (PlaceholderWords.keyFor(region.placeholderText, editor.colorsScheme) ?: tokenKey(region, editor.colorsScheme))
                         ?.let { key -> wanted += PlaceholderColour(region.startOffset, region.endOffset, key) }
                 }
         }
         return wanted
     }
+
+    /** The key of an operator, bracket, name or template entry; only this plugin's own folds, never the platform's or another plugin's. */
+    private fun tokenKey(region: FoldRegion, scheme: EditorColorsScheme): TextAttributesKey? {
+        if (!region.isAdvancedExpressionFoldingGroup) {
+            return null
+        }
+        val group = region.group.toString()
+        val inInterpolation = INTERPOLATION_GROUPS.any { name -> name in group }
+        return PlaceholderTokens.keyFor(region.placeholderText, scheme, inInterpolation)
+    }
+
+    // the folds whose `$`, `${` and `}` are string-template entries
+    private val INTERPOLATION_GROUPS = listOf("InterpolatedString", "LoggerBracket")
 
     private fun foldedWordColoursOn(): Boolean {
         val state = AdvancedExpressionFoldingSettings.getInstance().state

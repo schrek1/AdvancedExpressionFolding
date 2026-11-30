@@ -2,6 +2,7 @@ package com.intellij.advancedExpressionFolding.inlay
 
 import com.intellij.advancedExpressionFolding.folding.BaseTest
 import com.intellij.ide.highlighter.JavaHighlightingColors
+import com.intellij.openapi.editor.DefaultLanguageHighlighterColors
 import com.intellij.openapi.editor.Editor
 import com.intellij.openapi.editor.FoldRegion
 import com.intellij.openapi.editor.colors.EditorColors
@@ -358,6 +359,90 @@ class PlaceholderColourTest : BaseTest() {
             }
         }
     }
+
+    @Test
+    fun sync_interpolationAndGetterFolds_eachTokenInItsEditorKeyAndTextStaysReal() {
+        runInEdtAndWait {
+            // GIVEN - a string concatenation and a getter call folded, with every key the tokens can take coloured in the scheme
+            assignState(state::concatenationExpressionsCollapse, state::getSetExpressionsCollapse, state::foldedWordColours)
+            fixture.configureByText(
+                "Shop.java",
+                "class Customer { String getName() { return \"x\"; } }\n" +
+                    "class Shop { void greet(Customer customer, String name) {\n" +
+                    "    System.out.println(\"Hello, \" + name);\n" +
+                    "    String own = customer.getName();\n" +
+                    "} }",
+            )
+            val editor = fixture.editor
+            val templateEntry = DefaultLanguageHighlighterColors.VALID_STRING_ESCAPE
+            val methodCall = TextAttributesKey.find("JAVA_METHOD_CALL")
+            listOf(templateEntry, DefaultLanguageHighlighterColors.STRING, methodCall).forEachIndexed { index, key ->
+                editor.colorsScheme.setAttributes(key, TextAttributes(Color(0x20 * (index + 1), 0x80, 0x40), null, null, null, Font.PLAIN))
+            }
+            EditorTestUtil.buildInitialFoldingsInBackground(editor)
+            setExpanded(editor, false)
+
+            // WHEN - the highlighters are synced with the collapsed folds
+            VirtualLines.sync(editor)
+
+            // THEN - `$` is a template entry, the closing `")` is string, the getter's letter is a method call
+            val keyByPlaceholder = editor.foldingModel.allFoldRegions.filter { !it.isExpanded }.associate { fold ->
+                fold.placeholderText to keyOf(editor, fold)
+            }
+            assertEquals(templateEntry, keyByPlaceholder["$"], "$keyByPlaceholder")
+            assertEquals(DefaultLanguageHighlighterColors.STRING, keyByPlaceholder["\")"], "$keyByPlaceholder")
+            assertEquals(methodCall, keyByPlaceholder["n"], "$keyByPlaceholder")
+            // the text between the folds is not part of any placeholder highlighter
+            val covered = editor.markupModel.allHighlighters.filterIsInstance<RangeHighlighterEx>()
+                .filter { it.isVisibleIfFolded }.map { editor.document.getText(com.intellij.openapi.util.TextRange(it.startOffset, it.endOffset)) }
+            assertTrue(covered.none { text -> text.contains("Hello") || text == "name" }, "real text coloured: $covered")
+        }
+    }
+
+    @Test
+    fun sync_foldOfAnotherSource_tokenPlaceholdersStayGrey() {
+        runInEdtAndWait {
+            // GIVEN - a collapsed fold with a token placeholder (`?.`) that does not belong to this plugin
+            assignState(state::foldedWordColours)
+            fixture.configureByText("Shop.java", source)
+            val editor = fixture.editor
+            val foldingModel = editor.foldingModel as FoldingModelEx
+            foldingModel.runBatchFoldingOperation {
+                foldingModel.createFoldRegion(0, 5, "?.", null, false)!!.isExpanded = false
+            }
+
+            // WHEN - the highlighters are synced with the collapsed folds
+            VirtualLines.sync(editor)
+
+            // THEN - nothing is coloured
+            assertEquals(0, editor.markupModel.allHighlighters.filterIsInstance<RangeHighlighterEx>().count { it.isVisibleIfFolded })
+        }
+    }
+
+    @Test
+    fun sync_tokenColoursOff_tokenFoldsStayGrey() {
+        runInEdtAndWait {
+            // GIVEN - a collapsed string concatenation, with the word colours switched off
+            assignState(state::concatenationExpressionsCollapse)
+            state.foldedWordColours = false
+            fixture.configureByText("Shop.java", "class Shop { void greet(String name) { System.out.println(\"Hello, \" + name); } }")
+            val editor = fixture.editor
+            EditorTestUtil.buildInitialFoldingsInBackground(editor)
+            setExpanded(editor, false)
+
+            // WHEN - the highlighters are synced with the collapsed folds
+            VirtualLines.sync(editor)
+
+            // THEN - the `$` fold exists and nothing is coloured
+            assertEquals(true, editor.foldingModel.allFoldRegions.any { it.placeholderText == "$" })
+            assertEquals(0, editor.markupModel.allHighlighters.filterIsInstance<RangeHighlighterEx>().count { it.isVisibleIfFolded })
+        }
+    }
+
+    private fun keyOf(editor: Editor, fold: FoldRegion): TextAttributesKey? = editor.markupModel.allHighlighters
+        .filterIsInstance<RangeHighlighterEx>()
+        .singleOrNull { it.isVisibleIfFolded && it.startOffset == fold.startOffset && it.endOffset == fold.endOffset }
+        ?.textAttributesKey
 
     @Test
     fun uninstall_colouredFolds_removesTheHighlighters() {
