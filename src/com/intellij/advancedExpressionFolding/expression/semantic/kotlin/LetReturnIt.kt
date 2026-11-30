@@ -15,8 +15,7 @@ if (expression != null) {
  */
 class LetReturnIt(
     element: PsiElement, textRange: TextRange,
-    private val declaration: PsiElement, private val declarationRange: TextRange,
-    private val letElement: PsiElement, private val letRange: TextRange, private val foldVariable: Boolean,
+    private val declarationRange: TextRange, private val letRange: TextRange, private val foldVariable: Boolean,
         ) : Expression(element, textRange) {
     override fun supportsFoldRegions(document: Document,
                                      parent: Expression?): Boolean {
@@ -28,11 +27,11 @@ class LetReturnIt(
         val group = FoldingGroup.newGroup(LetReturnIt::class.java.name)
         if (foldVariable) {
             descriptors.add(
-                FoldingDescriptor(declaration.node, declarationRange,
+                FoldingDescriptor(element.node, declarationRange,
                     group, ""))
         }
         descriptors.add(
-                FoldingDescriptor(letElement.node, letRange,
+                FoldingDescriptor(element.node, letRange,
                     group, "?.let { return it }"))
         return descriptors.toTypedArray()
     }
