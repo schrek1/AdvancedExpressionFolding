@@ -6,11 +6,11 @@ import java.math.*;</fold>
 public class ConstructorReferenceNotationWithConstTestData {
 
     static class Const <fold text='{...}' expand='true'>{
-        <fold text='const' expand='false'>public static final</fold> ConstClass SELF =<fold text=' ::' expand='true'> </fold>new<fold text='' expand='true'> </fold><fold text='' expand='true'>ConstClass</fold><fold text='' expand='true'>()</fold>;
-        <fold text='const' expand='false'>public static final</fold> ConstClass SELF_ANN =<fold text=' ::' expand='true'> </fold>new<fold text='' expand='true'> </fold><fold text='{}' expand='true'>ConstClass<fold text='' expand='true'>()</fold> <fold text='{...}' expand='true'>{
+        public <fold text='const' expand='false'>static final</fold> ConstClass SELF =<fold text=' ::' expand='true'> </fold>new<fold text='' expand='true'> </fold><fold text='' expand='true'>ConstClass</fold><fold text='' expand='true'>()</fold>;
+        public <fold text='const' expand='false'>static final</fold> ConstClass SELF_ANN =<fold text=' ::' expand='true'> </fold>new<fold text='' expand='true'> </fold><fold text='{}' expand='true'>ConstClass<fold text='' expand='true'>()</fold> <fold text='{...}' expand='true'>{
         }</fold></fold>;
-        <fold text='const' expand='false'>public static final</fold> ConstClass SELF_SUB = <fold text='' expand='false'>new </fold>SubConstClass();
-        <fold text='const' expand='false'>public static final</fold> ConstClass SELF_SUB_ANN = new SubConstClass() <fold text='{...}' expand='true'>{
+        public <fold text='const' expand='false'>static final</fold> ConstClass SELF_SUB = <fold text='' expand='false'>new </fold>SubConstClass();
+        public <fold text='const' expand='false'>static final</fold> ConstClass SELF_SUB_ANN = new SubConstClass() <fold text='{...}' expand='true'>{
         }</fold>;
 
         private <fold text='const' expand='false'>static final</fold> HashMap<String, String> MAP =<fold text=' ::' expand='true'> </fold>new<fold text='' expand='true'> </fold><fold text='' expand='true'>HashMap<></fold><fold text='' expand='true'>()</fold>;
@@ -25,13 +25,13 @@ public class ConstructorReferenceNotationWithConstTestData {
         private <fold text='const' expand='false'>static final</fold> List<String> LIST_LINKED = <fold text='[]' expand='false'>new LinkedList<>()</fold>;
 
 
-        <fold text='const' expand='false'>public static final</fold> ConstClass SELF_PARAM_1 =<fold text=' ::' expand='true'> </fold>new<fold text='' expand='true'> </fold><fold text='' expand='true'>ConstClass</fold>(true);
-        <fold text='const' expand='false'>public static final</fold> ConstClass SELF_PARAM_2 =<fold text=' ::' expand='true'> </fold>new<fold text='' expand='true'> </fold><fold text='' expand='true'>ConstClass</fold>(false, LIST_SINGLE<fold text='.getFirst' expand='false'>.get</fold>(<fold text='' expand='false'>0</fold>));
+        public <fold text='const' expand='false'>static final</fold> ConstClass SELF_PARAM_1 =<fold text=' ::' expand='true'> </fold>new<fold text='' expand='true'> </fold><fold text='' expand='true'>ConstClass</fold>(true);
+        public <fold text='const' expand='false'>static final</fold> ConstClass SELF_PARAM_2 =<fold text=' ::' expand='true'> </fold>new<fold text='' expand='true'> </fold><fold text='' expand='true'>ConstClass</fold>(false, LIST_SINGLE<fold text='.getFirst' expand='false'>.get</fold>(<fold text='' expand='false'>0</fold>));
 
-        <fold text='const' expand='false'>public static final</fold> ConstClass SELF_SUBCLASS_MORE_FIELD = new ConstClass() <fold text='{...}' expand='true'>{
+        public <fold text='const' expand='false'>static final</fold> ConstClass SELF_SUBCLASS_MORE_FIELD = new ConstClass() <fold text='{...}' expand='true'>{
             int i = 1;
         }</fold>;
-        <fold text='const' expand='false'>public static final</fold> ConstClass SELF_SUBCLASS_MORE_FUNC = new ConstClass() <fold text='{...}' expand='true'>{
+        public <fold text='const' expand='false'>static final</fold> ConstClass SELF_SUBCLASS_MORE_FUNC = new ConstClass() <fold text='{...}' expand='true'>{
             public void setOk(boolean ok) <fold text='{}' expand='true'>{
             }</fold>
         }</fold>;
@@ -77,16 +77,16 @@ public class ConstructorReferenceNotationWithConstTestData {
         private <fold text='const' expand='false'>static final</fold> ConstClass DEFAULT =<fold text=' ::' expand='true'> </fold>new<fold text='' expand='true'> </fold><fold text='' expand='true'>ConstClass</fold><fold text='' expand='true'>()</fold>;
     }</fold>
 
-   <fold text=' @NoArgsConstructor @AllArgsConstructor @Constructor ' expand='false'> </fold>static class ConstClass <fold text='{...}' expand='true'>{
+   <fold text=' @NoArgsConstructor @AllArgsConstructor ' expand='false'> </fold>static class ConstClass <fold text='{...}' expand='true'>{
         boolean ok;
-       <fold text=' @ToString ' expand='false'> </fold>String string;<fold text='' expand='false'>
+       <fold text=' @ToString.Include ' expand='false'> </fold>String string;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public ConstClass() <fold text='{}' expand='true'>{
-        }</fold></fold><fold text='' expand='false'>
+        }</fold></fold>
 
-        </fold><fold text='' expand='false'>public ConstClass(boolean ok)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
+        public ConstClass(boolean ok)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
             </fold></fold>this.ok = <fold text='<<' expand='false'>ok</fold><fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
-        </fold>}</fold></fold><fold text='' expand='false'>
+        </fold>}</fold><fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public ConstClass(boolean ok, String string) <fold text='{...}' expand='true'>{
             this.ok = <fold text='<<' expand='false'>ok</fold>;

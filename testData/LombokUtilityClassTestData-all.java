@@ -8,7 +8,7 @@ import java.util.List;</fold>
 public class LombokUtilityClassTestData {
 
    <fold text=' @UtilityClass ' expand='false'> </fold>public static <fold text='' expand='false'>final</fold><fold text='' expand='false'> </fold>class Money <fold text='{...}' expand='true'>{
-        <fold text='const' expand='false'>public <fold text='' expand='false'>static</fold><fold text='' expand='false'> </fold>final </fold><fold text='' expand='false'>int</fold> SCALE = 2;<fold text='' expand='false'>
+        public <fold text='' expand='false'><fold text='const' expand='false'>static</fold><fold text='' expand='false'> </fold>final </fold><fold text='' expand='false'>int</fold> SCALE = 2;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>private Money()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
             </fold></fold><fold text='TODO' expand='false'>throw new UnsupportedOperationException</fold>()<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
@@ -24,7 +24,7 @@ public class LombokUtilityClassTestData {
     }</fold>
 
    <fold text=' @UtilityClass ' expand='false'> </fold>static <fold text='' expand='false'>final</fold><fold text='' expand='false'> </fold>class StockLimits <fold text='{...}' expand='true'>{
-        <fold text='' expand='false'><fold text='default const' expand='false'>static</fold><fold text='' expand='false'> </fold>final </fold><fold text='' expand='false'>int</fold> MAX_ITEMS = 100;
+        <fold text='' expand='false'><fold text='const' expand='false'>static</fold><fold text='' expand='false'> </fold>final </fold><fold text='' expand='false'>int</fold> MAX_ITEMS = 100;
         private <fold text='' expand='false'><fold text='const' expand='false'>static</fold><fold text='' expand='false'> </fold>final </fold><fold text='' expand='false'>int</fold> MIN_ITEMS = 1;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>private StockLimits() <fold text='{}' expand='true'>{
@@ -35,13 +35,13 @@ public class LombokUtilityClassTestData {
         </fold>}</fold>
 
         public <fold text='' expand='false'>static</fold><fold text='' expand='false'> </fold>class Defaults <fold text='{...}' expand='true'>{
-            <fold text='const' expand='false'>public static final </fold><fold text='' expand='false'>int</fold> ITEMS = 10;
+            public <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>int</fold> ITEMS = 10;
         }</fold>
     }</fold>
 
     // singleton: an INSTANCE of its own type, left to the `object` folding
    <fold text=' @NoArgsConstructor(private) ' expand='false'> </fold>public static <fold text='' expand='false'>final</fold> class OrderRegistry <fold text='{...}' expand='true'>{
-        <fold text='const' expand='false'>public static final</fold> OrderRegistry INSTANCE =<fold text=' ::' expand='true'> </fold>new<fold text='' expand='true'> </fold><fold text='' expand='true'>OrderRegistry</fold><fold text='' expand='true'>()</fold>;
+        public <fold text='const' expand='false'>static final</fold> OrderRegistry INSTANCE =<fold text=' ::' expand='true'> </fold>new<fold text='' expand='true'> </fold><fold text='' expand='true'>OrderRegistry</fold><fold text='' expand='true'>()</fold>;
         private <fold text='const' expand='false'>static final</fold> List<String> orders = <fold text='[]' expand='false'>new ArrayList<>()</fold>;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>private OrderRegistry() <fold text='{}' expand='true'>{

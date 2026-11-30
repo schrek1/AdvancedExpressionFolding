@@ -8,7 +8,7 @@ import java.nio.file.Path;</fold>
 @SuppressWarnings("ALL")
 public class CatchRethrowTestData {
 
-   <fold text=' @SneakyThrows ' expand='true'> </fold>String readOrder(Path file) <fold text='{...}' expand='true'>{
+   <fold text=' @SneakyThrows(IOException.class) ' expand='true'> </fold>String readOrder(Path file) <fold text='{...}' expand='true'>{
         <fold text='' expand='true'>try </fold><fold text='' expand='true'><fold text='{...}' expand='true'>{</fold><fold text='' expand='true'>
             </fold>return Files.readString(file);<fold text='' expand='true'>
         </fold><fold text='' expand='true'>}</fold></fold><fold text='' expand='true'> catch <fold text='' expand='false'>(</fold>IOException e<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
@@ -16,7 +16,7 @@ public class CatchRethrowTestData {
         }</fold></fold>
     }</fold>
 
-   <fold text=' @SneakyThrows(UncheckedIOException) ' expand='true'> </fold>void saveOrder(Path file, String order) <fold text='{...}' expand='true'>{
+   <fold text=' @SneakyThrows(IOException.class) ' expand='true'> </fold>void saveOrder(Path file, String order) <fold text='{...}' expand='true'>{
         <fold text='' expand='true'>try </fold><fold text='' expand='true'><fold text='{...}' expand='true'>{</fold><fold text='' expand='true'>
             </fold>Files.writeString(file, order);<fold text='' expand='true'>
         </fold><fold text='' expand='true'>}</fold></fold><fold text='' expand='true'> catch <fold text='' expand='false'>(</fold>IOException e<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
@@ -67,7 +67,7 @@ public class CatchRethrowTestData {
         }</fold>
     }</fold>
 
-   <fold text=' @SneakyThrows ' expand='true'> </fold>void withComment(Path file) <fold text='{...}' expand='true'>{
+   <fold text=' @SneakyThrows(IOException.class) ' expand='true'> </fold>void withComment(Path file) <fold text='{...}' expand='true'>{
         <fold text='' expand='true'>try </fold><fold text='' expand='true'><fold text='{...}' expand='true'>{</fold><fold text='' expand='true'>
             </fold>Files.delete(file);<fold text='' expand='true'>
         </fold><fold text='' expand='true'>}</fold></fold><fold text='' expand='true'> catch <fold text='' expand='false'>(</fold>IOException e<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{

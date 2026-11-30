@@ -9,7 +9,7 @@ public class LombokSneakyThrowsTestData {
 
     private String json = "{}";
 
-   <fold text=' @SneakyThrows ' expand='true'> </fold>void save(Path file) <fold text='{...}' expand='true'>{
+   <fold text=' @SneakyThrows(IOException.class) ' expand='true'> </fold>void save(Path file) <fold text='{...}' expand='true'>{
         <fold text='' expand='true'>try </fold><fold text='' expand='true'><fold text='{...}' expand='true'>{</fold><fold text='' expand='true'>
             </fold>Files.writeString(file, json);<fold text='' expand='true'>
         </fold><fold text='' expand='true'>}</fold></fold><fold text='' expand='true'> catch <fold text='' expand='false'>(</fold>IOException e<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
@@ -17,7 +17,7 @@ public class LombokSneakyThrowsTestData {
         }</fold></fold>
     }</fold>
 
-   <fold text=' @SneakyThrows ' expand='true'> </fold>public String load(Path file) <fold text='{...}' expand='true'>{
+   <fold text=' @SneakyThrows(IOException.class) ' expand='true'> </fold>public String load(Path file) <fold text='{...}' expand='true'>{
         <fold text='' expand='true'>try </fold><fold text='' expand='true'><fold text='{...}' expand='true'>{</fold><fold text='' expand='true'>
             </fold><fold text='val' expand='false'>String</fold> content = Files.readString(file);
         <fold text='' expand='true'>    </fold>if <fold text='' expand='false'>(</fold>content.<fold text='b' expand='false'>isB</fold>lank<fold text='' expand='false'>()</fold><fold text='' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
@@ -29,7 +29,7 @@ public class LombokSneakyThrowsTestData {
         }</fold></fold>
     }</fold>
 
-   <fold text=' @SneakyThrows ' expand='true'> </fold>public void copy(Path from, Path to) <fold text='{...}' expand='true'>{
+   <fold text=' @SneakyThrows({IOException.class, SecurityException.class}) ' expand='true'> </fold>public void copy(Path from, Path to) <fold text='{...}' expand='true'>{
         <fold text='' expand='true'>try </fold><fold text='' expand='true'><fold text='{...}' expand='true'>{</fold><fold text='' expand='true'>
             </fold>Files.copy(from, to);<fold text='' expand='true'>
         </fold><fold text='' expand='true'>}</fold></fold><fold text='' expand='true'> catch <fold text='' expand='false'>(</fold>IOException | SecurityException e<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
@@ -37,7 +37,7 @@ public class LombokSneakyThrowsTestData {
         }</fold></fold>
     }</fold>
 
-   <fold text=' @SneakyThrows(UncheckedIOException) ' expand='true'> </fold>public void delete(Path file) <fold text='{...}' expand='true'>{
+   <fold text=' @SneakyThrows(IOException.class) ' expand='true'> </fold>public void delete(Path file) <fold text='{...}' expand='true'>{
         <fold text='' expand='true'>try </fold><fold text='' expand='true'><fold text='{...}' expand='true'>{</fold><fold text='' expand='true'>
             </fold>Files.delete(file);<fold text='' expand='true'>
         </fold><fold text='' expand='true'>}</fold></fold><fold text='' expand='true'> catch <fold text='' expand='false'>(</fold>IOException e<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
@@ -47,11 +47,11 @@ public class LombokSneakyThrowsTestData {
 
     public void notWholeBody(Path file) <fold text='{...}' expand='true'>{
         <fold text='' expand='false'>System.out.</fold>println(file);
-        <fold text='@SneakyThrows' expand='true'>try</fold><fold text='' expand='true'> </fold><fold text='' expand='true'><fold text='{...}' expand='true'>{</fold>
-        <fold text='' expand='true'>    </fold>Files.delete(file);<fold text='' expand='true'>
-        </fold><fold text='' expand='true'>}</fold></fold><fold text='' expand='true'> </fold><fold text='' expand='true'>catch <fold text='' expand='false'>(</fold>IOException e<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
+        try <fold text='{...}' expand='true'>{
+            Files.delete(file);
+        }</fold> catch <fold text='' expand='false'>(</fold>IOException e<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
             throw <fold text='' expand='false'>new </fold>RuntimeException(e);
-        }</fold></fold>
+        }</fold>
     }</fold>
 
     public void wrapsAnotherException(Path file) <fold text='{...}' expand='true'>{

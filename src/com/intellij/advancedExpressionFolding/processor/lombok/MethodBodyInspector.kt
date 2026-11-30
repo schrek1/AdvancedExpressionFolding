@@ -219,7 +219,7 @@ object MethodBodyInspector {
             }?.className
         } ?: return null
 
-        return "lazy = $className::new"
+        return "lazy = true"
     }
 
     fun PsiMethod.asDirtyNoReference(field: PsiField): String? {

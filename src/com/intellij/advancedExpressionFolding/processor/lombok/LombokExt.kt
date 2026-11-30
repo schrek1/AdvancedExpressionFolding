@@ -6,7 +6,6 @@ import com.intellij.advancedExpressionFolding.processor.lombok.LombokConstructor
 import com.intellij.advancedExpressionFolding.processor.lombok.LombokConstructorExt.foldNoArgsConstructor
 import com.intellij.advancedExpressionFolding.processor.lombok.LombokFieldExt.applyFieldLevel
 import com.intellij.advancedExpressionFolding.processor.lombok.LombokFieldExt.createFieldMap
-import com.intellij.advancedExpressionFolding.processor.lombok.LombokFieldExt.fieldOptimizations
 import com.intellij.advancedExpressionFolding.processor.lombok.LombokFieldExt.fieldOptimizationsPerField
 import com.intellij.advancedExpressionFolding.processor.lombok.LombokFieldExt.foldData
 import com.intellij.advancedExpressionFolding.processor.lombok.LombokFieldExt.foldProperties
@@ -22,7 +21,7 @@ import com.intellij.advancedExpressionFolding.settings.state.ILombokState
 import com.intellij.psi.PsiClass
 import com.intellij.psi.PsiField
 import com.intellij.psi.PsiMethod
-import com.intellij.psi.impl.source.PsiClassReferenceType
+import com.intellij.psi.PsiClassType
 
 object LombokExt : ILombokState by State()() {
 
@@ -53,7 +52,7 @@ object LombokExt : ILombokState by State()() {
         }
 
         createFieldMap(this)?.let { fieldsMap ->
-            classLevelAnnotations += foldArgsConstructor(constructors, fieldsMap.values, fieldLevelAnnotations)
+            classLevelAnnotations += foldArgsConstructor(constructors, fieldsMap.values)
 
             val methodTypeToMethodsMap = methodsNotStatic.groupBy {
                 it.findMethodType()
@@ -64,9 +63,7 @@ object LombokExt : ILombokState by State()() {
                 foldDelegate(methodTypeToMethodsMap, fieldsMap, fieldLevelAnnotations)
             }
         }
-        moveLoneFieldConstructorToClass(fieldLevelAnnotations, classLevelAnnotations)
         classOptimizations(classLevelAnnotations)
-        fieldOptimizations(fieldLevelAnnotations)
 
         val fieldLevelMap: Map<PsiField, MutableList<FieldLevelAnnotation>> = fieldLevelAnnotations.groupBy {
             it.field
@@ -98,34 +95,31 @@ object LombokExt : ILombokState by State()() {
         }
     }
 
+    private val LOGGER_ANNOTATIONS = mapOf(
+        "java.util.logging.Logger" to LOMBOK_LOG,
+        "org.slf4j.Logger" to LOMBOK_SLF4J,
+        "org.slf4j.ext.XLogger" to LOMBOK_XSLF4J,
+        "org.apache.log4j.Logger" to LOMBOK_LOG4J,
+        "org.apache.logging.log4j.Logger" to LOMBOK_LOG4J2,
+        "org.apache.commons.logging.Log" to LOMBOK_COMMONS_LOG,
+        "org.jboss.logging.Logger" to LOMBOK_JBOSS_LOG,
+        "com.google.common.flogger.FluentLogger" to LOMBOK_FLOGGER,
+    )
+
+    /**
+     * The logger field of a known framework folds to that framework's Lombok annotation.
+     * Lombok names the field `log`; another name is shown as the plugin's own `name = ...` argument.
+     */
     private fun foldLog(
         fields: Array<PsiField>
     ): List<ClassLevelAnnotation> {
-        return fields.filter {
-            (it.type as? PsiClassReferenceType)?.name?.contains("Logger") == true
-        }.map { logField ->
-            val dirty = logField.name != "log"
+        return fields.mapNotNull { logField ->
+            val annotation = (logField.type as? PsiClassType)?.resolve()?.qualifiedName
+                ?.let(LOGGER_ANNOTATIONS::get) ?: return@mapNotNull null
             logField.markIgnored()
-            val arguments = dirty.takeIfTrue(logField.name)?.let {
-                listOf(it)
-            } ?: emptyList()
-            ClassLevelAnnotation(LOMBOK_LOG, listOf(logField), arguments = arguments)
+            val arguments = listOfNotNull(logField.name.takeIf { it != "log" }?.let { "name = $it" })
+            ClassLevelAnnotation(annotation, listOf(logField), arguments = arguments)
         }
-    }
-
-    // A constructor hiding a single field belongs to the class, not to that field.
-    private fun moveLoneFieldConstructorToClass(
-        fieldLevelAnnotations: MutableList<FieldLevelAnnotation>,
-        classLevelAnnotations: MutableList<ClassLevelAnnotation>
-    ) {
-        val loneConstructor = fieldLevelAnnotations
-            .singleOrNull { it.classAnnotation == LOMBOK_FIELD_CONSTRUCTOR } ?: return
-        fieldLevelAnnotations.remove(loneConstructor)
-        classLevelAnnotations += ClassLevelAnnotation(
-            LOMBOK_FIELD_CONSTRUCTOR,
-            loneConstructor.method,
-            arguments = loneConstructor.arguments.drop(1)
-        )
     }
 
     private fun classOptimizations(allAnnotations: MutableList<ClassLevelAnnotation>) {

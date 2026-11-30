@@ -56,12 +56,12 @@ import java.util.logging.Logger;
         boolean ok;
 
         public class ToStringPartial {
-            @ToString LombokPatternOffNegativeTestData data;
+            @ToString.Include LombokPatternOffNegativeTestData data;
             boolean ok;
         }
 
         public class ToStringPartial2 {
-            @ToString LombokPatternOffNegativeTestData data;
+            @ToString.Include LombokPatternOffNegativeTestData data;
             boolean ok;
             String string;
         }
@@ -72,13 +72,13 @@ import java.util.logging.Logger;
         boolean ok;
 
         public class EqualsAndHashCodePartial {
-            @EqualsAndHashCode LombokPatternOffNegativeTestData data;
+            @EqualsAndHashCode.Include LombokPatternOffNegativeTestData data;
             boolean ok;
         }
 
         public class EqualsAndHashCodePartialTwo {
-            @EqualsAndHashCode LombokPatternOffNegativeTestData data;
-            @EqualsAndHashCode boolean ok;
+            @EqualsAndHashCode.Include LombokPatternOffNegativeTestData data;
+            @EqualsAndHashCode.Include boolean ok;
             String string;
         }
     }
@@ -152,32 +152,64 @@ import java.util.logging.Logger;
     }
 
     public class DirtyLombokGetters {
-        @Getter(dirtyNoReference) boolean dirty;
-        @Getter(dirtyNoReference) private boolean dirty2;
+        boolean dirty;
+        private boolean dirty2;
+
+        public boolean isDirty() {
+            return dirty2;
+        }
+
+        public boolean isDirty2() {
+            return dirty;
+        }
 
         @EqualsAndHashCode public class DirtyData {
-            @Getter(dirty) boolean dirty;
+            boolean dirty;
             @Getter private boolean ok;
+
+            public boolean isDirty() {
+                return !dirty;
+            }
         }
 
         public class DirtySingle {
-            @Getter(dirtyNoReference) boolean dirty;
+            boolean dirty;
             @Getter boolean ok;
+
+            public boolean isDirty() {
+                return dirty2;
+            }
         }
     }
 
     public class DirtyLombokSetters {
-        @Setter(dirtyNoReference) boolean dirty;
-        @Setter(dirtyNoReference) private boolean dirty2;
+        boolean dirty;
+        private boolean dirty2;
+
+        public void setDirty(boolean dirty) {
+            this.dirty2 = dirty;
+        }
+
+        public void setDirty2(boolean dirty2) {
+            this.dirty = dirty2;
+        }
 
         @Getter @EqualsAndHashCode public class DirtyData {
-            @Setter(dirty) boolean dirty;
+            boolean dirty;
             @Setter private boolean ok;
+
+            public void setDirty(boolean dirty) {
+                this.dirty = !dirty;
+            }
         }
 
         public class DirtySingle {
-            @Setter(dirtyNoReference) boolean dirty;
+            boolean dirty;
             @Setter boolean ok;
+
+            public void setDirty(boolean dirty) {
+                this.ok = dirty;
+            }
         }
     }
 
@@ -188,13 +220,13 @@ import java.util.logging.Logger;
         @Log public class LogJava2 {
         }
 
-        @Log(logger) public class LogDiffrentFieldName {
+        @Log(name = logger) public class LogDiffrentFieldName {
         }
 
-        @Log(xlogger) public class LogCustomNameDeprecated {
+        @Log(name = xlogger) public class LogCustomNameDeprecated {
         }
 
-        @Log @Log(log2) @Log(log3) public class TripleLogJava {
+        @Log @Log(name = log2) @Log(name = log3) public class TripleLogJava {
         }
     }
 
@@ -209,12 +241,23 @@ import java.util.logging.Logger;
         }
         @NoArgsConstructor(private) class NoArgsConstructorPrivate {
         }
-        @NoArgsConstructor(// comment) public class NoArgsConstructorSuperBefore {
+        public class NoArgsConstructorSuperBefore {
+            public NoArgsConstructorSuperBefore() {
+                // comment
+                super();
+            }
         }
-        @NoArgsConstructor(// comment) public class NoArgsConstructorSuperAfter {
+        public class NoArgsConstructorSuperAfter {
+            public NoArgsConstructorSuperAfter() {
+                super();
+                // comment
+            }
         }
 
-        @NoArgsConstructor(protected,// comment) public class ProtectedNoArgsConstructorSuperAfter {
+        public class ProtectedNoArgsConstructorSuperAfter {
+            protected ProtectedNoArgsConstructorSuperAfter() {
+                // comment
+            }
         }
         @NoArgsConstructor public class NoArgsConstructorSuper {
             private String field1;
@@ -371,7 +414,7 @@ import java.util.logging.Logger;
             private final int field2;
             private final boolean field3;
         }
-        @LightValue public static class ValueWihhoutEqualsAndHashcode {
+        @RequiredArgsConstructor @Getter public static class ValueWihhoutEqualsAndHashcode {
             private final String field1;
             private final int field2;
             private final boolean field3;
@@ -387,11 +430,11 @@ import java.util.logging.Logger;
         @Value public static class Value {
             private final String field1;
         }
-        @LightValue public static class ValueWithoutEqualsAndHashCode {
+        @RequiredArgsConstructor @Getter public static class ValueWithoutEqualsAndHashCode {
             private final String field1;
         }
         class Modifers {
-            @AllArgsConstructor(default) static class AllArgsDefault {
+            @AllArgsConstructor(package) static class AllArgsDefault {
                 private String field1;
             }
             @AllArgsConstructor(private) static class AllArgsPrivate {
@@ -413,7 +456,7 @@ import java.util.logging.Logger;
         private String ignored;
     }
     class FieldLevelNotFinalNotValue {
-        @Getter @EqualsAndHashCode private String name;
+        @Getter @EqualsAndHashCode.Include private String name;
         private String ignored;
     }
 
@@ -433,17 +476,41 @@ import java.util.logging.Logger;
 
     class Constructors {
         @NoArgsConstructor @AllArgsConstructor public class FiveConstructors {
-            @Constructor(2-1) @Constructor(3-1) @Constructor(4-1) private int field1;
-            @Constructor(3-2) @Constructor(4-2) private String field2;
-            @Constructor(4-3) private double field3;
+            private int field1;
+            private String field2;
+            private double field3;
             private boolean field4;
+            public FiveConstructors(int field1) {
+                this.field1 = field1;
+            }
+            public FiveConstructors(int field1, String field2) {
+                this.field1 = field1;
+                this.field2 = field2;
+            }
+            public FiveConstructors(int field1, String field2, double field3) {
+                this.field1 = field1;
+                this.field2 = field2;
+                this.field3 = field3;
+            }
         }
 
         @NoArgsConstructor @AllArgsConstructor public class FiveConstructorsMod {
-            @Constructor(2-1,private) @Constructor(3-1,default) @Constructor(4-1,protected) private int field1;
-            @Constructor(3-2,default) @Constructor(4-2,protected) private String field2;
-            @Constructor(4-3,protected) private double field3;
+            private int field1;
+            private String field2;
+            private double field3;
             private boolean field4;
+            private FiveConstructorsMod(int field1) {
+                this.field1 = field1;
+            }
+            FiveConstructorsMod(int field1, String field2) {
+                this.field1 = field1;
+                this.field2 = field2;
+            }
+            protected FiveConstructorsMod(int field1, String field2, double field3) {
+                this.field1 = field1;
+                this.field2 = field2;
+                this.field3 = field3;
+            }
         }
     }
 

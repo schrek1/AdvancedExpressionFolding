@@ -31,24 +31,20 @@ class FieldConstExpression(
         val keywords = modifiers.children.filterIsInstance<PsiKeyword>()
         
         val sortedKeywords = keywords.map {
-            if (it.isPrivate() || it.isProtected()) {
+            if (it.isPrivate() || it.isProtected() || it.isPublic()) {
                 null
             } else {
                 it
             }
         }
-        val default = !sortedKeywords.any {
-            it == null || it.isPublic()
-        }
-
         val baseTextRange = if (sortedKeywords.firstOrNull() == null && keywords.isNotEmpty()) {
             TextRange(keywords.first().end() + 1, modifiers.end())
         } else if (keywords.isNotEmpty()){
             if (sortedKeywords.any { it == null }) {
-                //TODO: add folding for private, protected not being first
+                //TODO: add folding for private, protected, public not being first
                 //TODO: fold when in the middle and when its last
                 null
-            }  else { // public
+            }  else { // package-private: no visibility keyword to keep
                 TextRange(keywords.first().start() , modifiers.end())
             }
         } else {
@@ -62,15 +58,8 @@ class FieldConstExpression(
                 baseTextRange + (0..1)
             }
 
-            val constText = typeSuffix.takeIf {
-                default
-            }?.let {
-                "default $it"
-            } ?: typeSuffix
-
-            val typeSuffix =
-                fold(modifiers, textRange, constText, group)
-            val elements = mutableListOf(typeSuffix)
+            val constFold = fold(modifiers, textRange, typeSuffix, group)
+            val elements = mutableListOf(constFold)
             if (typeElement != null) {
                 elements += fold(typeElement, typeElement.textRange, "", group)
             }

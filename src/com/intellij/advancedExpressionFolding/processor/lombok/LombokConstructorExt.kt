@@ -10,150 +10,58 @@ import com.intellij.psi.PsiParameter
 
 object LombokConstructorExt : BaseExtension() {
     fun foldNoArgsConstructor(constructors: Array<PsiMethod>): List<ClassLevelAnnotation> {
-        return constructors.firstNotNullOfOrNull {
-            if (isNoArgsConstructor(it)) {
-                val args = mutableListOf<String>()
-                it.modifierAsArgument().run(args::addAll)
-                if (it.modifier() != EModifier.PRIVATE) {
-                    it.body?.comment?.text?.run(args::add)
-                }
-                ClassLevelAnnotation(LOMBOK_NO_ARGS_CONSTRUCTOR, listOf(it), arguments = args)
-            } else {
-                null
-            }
+        return constructors.firstOrNull {
+            isNoArgsConstructor(it) && it.body?.hasComments() != true
         }?.let {
-            listOf(it)
+            listOf(ClassLevelAnnotation(LOMBOK_NO_ARGS_CONSTRUCTOR, listOf(it), arguments = it.modifierAsArgument()))
         } ?: emptyList()
     }
 
     fun foldArgsConstructor(
         constructors: Array<PsiMethod>,
         fields: Collection<PsiField>,
-        fieldLevelAnnotations: MutableList<FieldLevelAnnotation>
-    ): List<ClassLevelAnnotation> {
-        val classLevelAnnotations = constructors.flatMapIndexed { index: Int, psiMethod: PsiMethod ->
-            psiMethod.foldArgsConstructor(fields, fieldLevelAnnotations, index)
-        }
-        return classLevelAnnotations
-    }
-
-    fun PsiMethod.foldArgsConstructor(
-        fields: Collection<PsiField>,
-        fieldLevelAnnotations: MutableList<FieldLevelAnnotation>,
-        index: Int
-    ): MutableList<ClassLevelAnnotation> {
-        val list = mutableListOf<ClassLevelAnnotation>()
-        val detectModifier = modifierAsArgument()
-        if (fields.all {
-                it.isFinal()
-            } && isAllArgsConstructor( fields)) {
-            list.add(ClassLevelAnnotation(LOMBOK_REQUIRED_ARGS_CONSTRUCTOR, listOf(this), arguments = detectModifier))
-        } else if (isAllArgsConstructor(fields)) {
-            list.add(ClassLevelAnnotation(LOMBOK_ALL_ARGS_CONSTRUCTOR, listOf(this), arguments = detectModifier))
-        } else if (this.hasParameters()) {
-            if ((hasParamsAndFields(fields))) {
-                MethodBodyInspector.createParameterFieldMap(this, fields)?.let { paramToFieldMap ->
-                    if (takesExactlyRequiredFields(fields, paramToFieldMap)) {
-                        list.add(ClassLevelAnnotation(LOMBOK_REQUIRED_ARGS_CONSTRUCTOR, listOf(this), arguments = detectModifier))
-                    } else {
-                        createConstructorOnFields(index + 1, detectModifier, paramToFieldMap, fieldLevelAnnotations)
-                    }
-                }
-            }
-        }
-        return list
-    }
-
-    fun List<FieldLevelAnnotation>.singleConstructorManyFields(
-        fieldLevelAnnotations: MutableList<FieldLevelAnnotation>
-    ) {
-        fun constructorAnnotationFirstArgument(annotation: FieldLevelAnnotation): String = annotation.arguments.first().substringBefore("-", "")
-        fun constructorAnnotationSecondArgument(annotation: FieldLevelAnnotation): String = annotation.arguments.first().substringAfter("-", "")
-
-        groupBy {
-            constructorAnnotationFirstArgument(it)
-        }.takeIf {
-            it.size == 1
-        }?.run {
-            val group = group()
-            values.flatten().takeIf {
-                it.size > 1
-            }?.forEachIndexed { constructorIndex, annotation ->
-                val index = fieldLevelAnnotations.indexOf(annotation)
-                val firstArg = constructorAnnotationSecondArgument(annotation)
-                val methods = if (constructorIndex > 0) {
-                    emptyList()
-                } else {
-                    annotation.method
-                }
-                fieldLevelAnnotations[index] = annotation.copy(arguments = listOf(firstArg) + annotation.arguments.drop(1), group = group, method = methods)
-            }
-        }
-    }
-
-    fun List<FieldLevelAnnotation>.singleConstructor(
-        fieldLevelAnnotations: MutableList<FieldLevelAnnotation>
-    ) {
-        val first = first()
-        val index = fieldLevelAnnotations.indexOf(first)
-        fieldLevelAnnotations[index] = first.copy(arguments = first.arguments.drop(1))
-    }
-
-    fun PsiMethod.createConstructorOnFields(
-        constructorIndex: Int,
-        detectModifier: List<String>,
-        paramToFieldMap: Map<PsiParameter, PsiField>,
-        fieldLevelAnnotations: MutableList<FieldLevelAnnotation>
-    ) {
-        val usedFields = parameterList.parameters.mapNotNull {
-            paramToFieldMap[it]
-        }
-        usedFields.forEachIndexed { paramIndex, field ->
-            val args = mutableListOf<String>()
-            args.add("$constructorIndex-${paramIndex+1}")
-            args.addAll(detectModifier)
-            fieldLevelAnnotations.add(
-                FieldLevelAnnotation(
-                    LOMBOK_FIELD_CONSTRUCTOR,
-                    field,
-                    listOf(this),
-                    arguments = args
-                )
-            )
-        }
+    ): List<ClassLevelAnnotation> = constructors.mapNotNull { constructor ->
+        constructor.foldArgsConstructor(fields)
     }
 
     /**
-     * Lombok's `@RequiredArgsConstructor` takes the final fields without an initializer, one parameter each,
-     * in declaration order.
-     * shortcut: non-final `@NonNull` fields are not required here, because a plain assignment does not null-check; revisit if folded.
+     * Lombok generates only the constructors of `@AllArgsConstructor` (every field) and `@RequiredArgsConstructor`
+     * (the final fields without initializer), both with one parameter per field in declaration order.
+     * Any other constructor stays visible code.
      */
-    private fun PsiMethod.takesExactlyRequiredFields(
-        fields: Collection<PsiField>,
-        paramToFieldMap: Map<PsiParameter, PsiField>
-    ): Boolean {
-        val required = fields.filter { it.isFinal() && !it.hasInitializer() }
-        val taken = parameterList.parameters.map { paramToFieldMap[it] }
-        return required.isNotEmpty() && taken == required
+    private fun PsiMethod.foldArgsConstructor(fields: Collection<PsiField>): ClassLevelAnnotation? {
+        val taken = takenFields(fields) ?: return null
+        val annotation = when {
+            taken == fields.toList() && fields.all { it.isFinal() } -> LOMBOK_REQUIRED_ARGS_CONSTRUCTOR
+            taken == fields.toList() -> LOMBOK_ALL_ARGS_CONSTRUCTOR
+            taken == requiredFields(fields) -> LOMBOK_REQUIRED_ARGS_CONSTRUCTOR
+            else -> return null
+        }
+        return ClassLevelAnnotation(annotation, listOf(this), arguments = modifierAsArgument())
     }
 
-    fun PsiMethod.isAllArgsConstructor(fields: Collection<PsiField>): Boolean {
-        return parameterList.parametersCount == fields.size
-                && (hasParamsAndFields(fields)
-                && MethodBodyInspector.isAllArgsConstructor(this, fields))
+    private fun requiredFields(fields: Collection<PsiField>) =
+        fields.filter { it.isFinal() && !it.hasInitializer() }.takeIf { it.isNotEmpty() }
+
+    /** The fields the constructor assigns, in parameter order; `null` unless its body only assigns its parameters. */
+    private fun PsiMethod.takenFields(fields: Collection<PsiField>): List<PsiField>? {
+        if (!hasParamsAndFields(fields)) return null
+        val paramToFieldMap: Map<PsiParameter, PsiField> = MethodBodyInspector.createParameterFieldMap(this, fields)
+            ?: return null
+        return parameterList.parameters.map { paramToFieldMap[it] ?: return null }
     }
 
     fun isNoArgsConstructor(method: PsiMethod) = !method.hasParameters() && MethodBodyInspector.isPureNoArgsConstructor(method)
 
     fun PsiMethod.hasParamsAndFields(fields: Collection<PsiField>) = hasParameters() && fields.isNotEmpty()
 
+    /** Lombok spells the package-private access `AccessLevel.PACKAGE`, not `default`. */
     fun PsiMethod.modifierAsArgument(): List<String> {
         val modifier = this.modifier()
-        val arguments = if (!modifier.isPublic()) {
-            listOf(modifier.modifier)
-        } else {
-            emptyList()
+        return when {
+            modifier.isPublic() -> emptyList()
+            modifier.isDefault() -> listOf("package")
+            else -> listOf(modifier.modifier)
         }
-        return arguments
     }
 }

@@ -126,7 +126,7 @@ import java.util.logging.Logger;</fold>
         }</fold></fold>
 
         public class ToStringPartial <fold text='{...}' expand='true'>{
-           <fold text=' @ToString ' expand='false'> </fold>LombokPatternOffNegativeTestData data;
+           <fold text=' @ToString.Include ' expand='false'> </fold>LombokPatternOffNegativeTestData data;
             boolean ok;<fold text='' expand='false'>
 
             </fold><fold text='' expand='false'>@Override
@@ -138,7 +138,7 @@ import java.util.logging.Logger;</fold>
         }</fold>
 
         public class ToStringPartial2 <fold text='{...}' expand='true'>{
-           <fold text=' @ToString ' expand='false'> </fold>LombokPatternOffNegativeTestData data;
+           <fold text=' @ToString.Include ' expand='false'> </fold>LombokPatternOffNegativeTestData data;
             boolean ok;
             String string;<fold text='' expand='false'>
 
@@ -171,7 +171,7 @@ import java.util.logging.Logger;</fold>
         }</fold></fold>
 
         public class EqualsAndHashCodePartial <fold text='{...}' expand='true'>{
-           <fold text=' @EqualsAndHashCode ' expand='false'> </fold>LombokPatternOffNegativeTestData data;
+           <fold text=' @EqualsAndHashCode.Include ' expand='false'> </fold>LombokPatternOffNegativeTestData data;
             boolean ok;<fold text='' expand='false'>
 
             </fold><fold text='' expand='false'>@Override
@@ -189,8 +189,8 @@ import java.util.logging.Logger;</fold>
         }</fold>
 
         public class EqualsAndHashCodePartialTwo <fold text='{...}' expand='true'>{
-           <fold text=' @EqualsAndHashCode ' expand='false'> </fold>LombokPatternOffNegativeTestData data;
-           <fold text=' @EqualsAndHashCode ' expand='false'> </fold>boolean ok;
+           <fold text=' @EqualsAndHashCode.Include ' expand='false'> </fold>LombokPatternOffNegativeTestData data;
+           <fold text=' @EqualsAndHashCode.Include ' expand='false'> </fold>boolean ok;
             String string;<fold text='' expand='false'>
 
             </fold><fold text='' expand='false'>@Override
@@ -466,24 +466,24 @@ import java.util.logging.Logger;</fold>
     }</fold>
 
     public class DirtyLombokGetters <fold text='{...}' expand='true'>{
-       <fold text=' @Getter(dirtyNoReference) ' expand='false'> </fold>boolean dirty;
-       <fold text=' @Getter(dirtyNoReference) ' expand='false'> </fold>private boolean dirty2;<fold text='' expand='false'>
+        boolean dirty;
+        private boolean dirty2;
 
-        </fold><fold text='' expand='false'>public boolean isDirty()<fold text=' { ' expand='false'> {
+        public boolean isDirty()<fold text=' { ' expand='false'> {
             </fold>return dirty2;<fold text=' }' expand='false'>
-        }</fold></fold><fold text='' expand='false'>
+        }</fold>
 
-        </fold><fold text='' expand='false'>public boolean isDirty2()<fold text=' { ' expand='false'> {
+        public boolean isDirty2()<fold text=' { ' expand='false'> {
             </fold>return dirty;<fold text=' }' expand='false'>
-        }</fold></fold>
+        }</fold>
 
        <fold text=' @EqualsAndHashCode ' expand='false'> </fold>public class DirtyData <fold text='{...}' expand='true'>{
-           <fold text=' @Getter(dirty) ' expand='false'> </fold>boolean dirty;
-           <fold text=' @Getter ' expand='false'> </fold>private boolean ok;<fold text='' expand='false'>
+            boolean dirty;
+           <fold text=' @Getter ' expand='false'> </fold>private boolean ok;
 
-            </fold><fold text='' expand='false'>public boolean isDirty()<fold text=' { ' expand='false'> {
+            public boolean isDirty()<fold text=' { ' expand='false'> {
                 </fold>return !dirty;<fold text=' }' expand='false'>
-            }</fold></fold><fold text='' expand='false'>
+            }</fold><fold text='' expand='false'>
 
             </fold><fold text='' expand='false'>public boolean isOk()<fold text=' { ' expand='false'> {
                 </fold>return ok;<fold text=' }' expand='false'>
@@ -511,38 +511,38 @@ import java.util.logging.Logger;</fold>
         }</fold>
 
         public class DirtySingle <fold text='{...}' expand='true'>{
-           <fold text=' @Getter(dirtyNoReference) ' expand='false'> </fold>boolean dirty;
+            boolean dirty;
            <fold text=' @Getter ' expand='false'> </fold>boolean ok;<fold text='' expand='false'>
 
             </fold><fold text='' expand='false'>public boolean isOk()<fold text=' { ' expand='false'> {
                 </fold>return ok;<fold text=' }' expand='false'>
-            }</fold></fold><fold text='' expand='false'>
-
-            </fold><fold text='' expand='false'>public boolean isDirty()<fold text=' { ' expand='false'> {
-                </fold>return dirty2;<fold text=' }' expand='false'>
             }</fold></fold>
+
+            public boolean isDirty()<fold text=' { ' expand='false'> {
+                </fold>return dirty2;<fold text=' }' expand='false'>
+            }</fold>
         }</fold>
     }</fold>
 
     public class DirtyLombokSetters <fold text='{...}' expand='true'>{
-       <fold text=' @Setter(dirtyNoReference) ' expand='false'> </fold>boolean dirty;
-       <fold text=' @Setter(dirtyNoReference) ' expand='false'> </fold>private boolean dirty2;<fold text='' expand='false'>
+        boolean dirty;
+        private boolean dirty2;
 
-        </fold><fold text='' expand='false'>public void setDirty(boolean dirty)<fold text=' { ' expand='false'> {
+        public void setDirty(boolean dirty)<fold text=' { ' expand='false'> {
             </fold>this.dirty2 = dirty;<fold text=' }' expand='false'>
-        }</fold></fold><fold text='' expand='false'>
+        }</fold>
 
-        </fold><fold text='' expand='false'>public void setDirty2(boolean dirty2)<fold text=' { ' expand='false'> {
+        public void setDirty2(boolean dirty2)<fold text=' { ' expand='false'> {
             </fold>this.dirty = dirty2;<fold text=' }' expand='false'>
-        }</fold></fold>
+        }</fold>
 
        <fold text=' @Getter @EqualsAndHashCode ' expand='false'> </fold>public class DirtyData <fold text='{...}' expand='true'>{
-           <fold text=' @Setter(dirty) ' expand='false'> </fold>boolean dirty;
-           <fold text=' @Setter ' expand='false'> </fold>private boolean ok;<fold text='' expand='false'>
+            boolean dirty;
+           <fold text=' @Setter ' expand='false'> </fold>private boolean ok;
 
-            </fold><fold text='' expand='false'>public void setDirty(boolean dirty)<fold text=' { ' expand='false'> {
+            public void setDirty(boolean dirty)<fold text=' { ' expand='false'> {
                 </fold>this.dirty = !dirty;<fold text=' }' expand='false'>
-            }</fold></fold><fold text='' expand='false'>
+            }</fold><fold text='' expand='false'>
 
             </fold><fold text='' expand='false'>public void setOk(boolean ok)<fold text=' { ' expand='false'> {
                 </fold>this.ok = ok;<fold text=' }' expand='false'>
@@ -578,16 +578,16 @@ import java.util.logging.Logger;</fold>
         }</fold>
 
         public class DirtySingle <fold text='{...}' expand='true'>{
-           <fold text=' @Setter(dirtyNoReference) ' expand='false'> </fold>boolean dirty;
+            boolean dirty;
            <fold text=' @Setter ' expand='false'> </fold>boolean ok;<fold text='' expand='false'>
 
             </fold><fold text='' expand='false'>public void setOk(boolean ok)<fold text=' { ' expand='false'> {
                 </fold>this.ok = ok;<fold text=' }' expand='false'>
-            }</fold></fold><fold text='' expand='false'>
-
-            </fold><fold text='' expand='false'>public void setDirty(boolean dirty)<fold text=' { ' expand='false'> {
-                </fold>this.ok = dirty;<fold text=' }' expand='false'>
             }</fold></fold>
+
+            public void setDirty(boolean dirty)<fold text=' { ' expand='false'> {
+                </fold>this.ok = dirty;<fold text=' }' expand='false'>
+            }</fold>
         }</fold>
     }</fold>
 
@@ -600,16 +600,16 @@ import java.util.logging.Logger;</fold>
             </fold><fold text='' expand='false'>Logger log = Logger.getLogger("LogAnnotation.class");</fold>
         }</fold>
 
-       <fold text=' @Log(logger) ' expand='false'> </fold>public class LogDiffrentFieldName <fold text='{...}' expand='true'>{<fold text='' expand='false'>
+       <fold text=' @Log(name = logger) ' expand='false'> </fold>public class LogDiffrentFieldName <fold text='{...}' expand='true'>{<fold text='' expand='false'>
             </fold><fold text='' expand='false'>public static final Logger logger = Logger.getLogger("LogAnnotation.class");</fold>
         }</fold>
 
-       <fold text=' @Log(xlogger) ' expand='false'> </fold>public class LogCustomNameDeprecated <fold text='{...}' expand='true'>{<fold text='' expand='false'>
+       <fold text=' @Log(name = xlogger) ' expand='false'> </fold>public class LogCustomNameDeprecated <fold text='{...}' expand='true'>{<fold text='' expand='false'>
             </fold><fold text='' expand='false'>@Deprecated
             static final Logger xlogger = Logger.getLogger("LogAnnotation.class");</fold>
         }</fold>
 
-       <fold text=' @Log @Log(log2) @Log(log3) ' expand='false'> </fold>public class TripleLogJava <fold text='{...}' expand='true'>{<fold text='' expand='false'>
+       <fold text=' @Log @Log(name = log2) @Log(name = log3) ' expand='false'> </fold>public class TripleLogJava <fold text='{...}' expand='true'>{<fold text='' expand='false'>
             </fold><fold text='' expand='false'>Logger log = Logger.getLogger("LogAnnotation.class");</fold><fold text='' expand='false'>
             </fold><fold text='' expand='false'>public static final Logger log2 = Logger.getLogger("LogAnnotation.class");</fold><fold text='' expand='false'>
             </fold><fold text='' expand='false'>static Logger log3 = Logger.getLogger("LogAnnotation.class");</fold>
@@ -631,23 +631,23 @@ import java.util.logging.Logger;</fold>
             </fold><fold text='' expand='false'>private NoArgsConstructorPrivate() <fold text='{}' expand='true'>{
             }</fold></fold>
         }</fold>
-       <fold text=' @NoArgsConstructor(// comment) ' expand='false'> </fold>public class NoArgsConstructorSuperBefore <fold text='{...}' expand='true'>{<fold text='' expand='false'>
-            </fold><fold text='' expand='false'>public NoArgsConstructorSuperBefore() <fold text='{...}' expand='true'>{
+        public class NoArgsConstructorSuperBefore <fold text='{...}' expand='true'>{
+            public NoArgsConstructorSuperBefore() <fold text='{...}' expand='true'>{
                 // comment
                 super();
-            }</fold></fold>
+            }</fold>
         }</fold>
-       <fold text=' @NoArgsConstructor(// comment) ' expand='false'> </fold>public class NoArgsConstructorSuperAfter <fold text='{...}' expand='true'>{<fold text='' expand='false'>
-            </fold><fold text='' expand='false'>public NoArgsConstructorSuperAfter() <fold text='{...}' expand='true'>{
+        public class NoArgsConstructorSuperAfter <fold text='{...}' expand='true'>{
+            public NoArgsConstructorSuperAfter() <fold text='{...}' expand='true'>{
                 super();
                 // comment
-            }</fold></fold>
+            }</fold>
         }</fold>
 
-       <fold text=' @NoArgsConstructor(protected,// comment) ' expand='false'> </fold>public class ProtectedNoArgsConstructorSuperAfter <fold text='{...}' expand='true'>{<fold text='' expand='false'>
-            </fold><fold text='' expand='false'>protected ProtectedNoArgsConstructorSuperAfter() <fold text='{}' expand='true'>{
+        public class ProtectedNoArgsConstructorSuperAfter <fold text='{...}' expand='true'>{
+            protected ProtectedNoArgsConstructorSuperAfter() <fold text='{}' expand='true'>{
                 // comment
-            }</fold></fold>
+            }</fold>
         }</fold>
        <fold text=' @NoArgsConstructor ' expand='false'> </fold>public class NoArgsConstructorSuper <fold text='{...}' expand='true'>{
             private String field1;<fold text='' expand='false'>
@@ -923,7 +923,7 @@ import java.util.logging.Logger;</fold>
                 return result;
             }</fold></fold>
         }</fold>
-       <fold text=' @LightValue ' expand='false'> </fold>public static class ValueWihhoutEqualsAndHashcode <fold text='{...}' expand='true'>{
+       <fold text=' @RequiredArgsConstructor @Getter ' expand='false'> </fold>public static class ValueWihhoutEqualsAndHashcode <fold text='{...}' expand='true'>{
             private final String field1;
             private final int field2;
             private final boolean field3;<fold text='' expand='false'>
@@ -977,7 +977,7 @@ import java.util.logging.Logger;</fold>
                 </fold>return Objects.hashCode(field1);<fold text=' }' expand='false'>
             }</fold></fold>
         }</fold>
-       <fold text=' @LightValue ' expand='false'> </fold>public static class ValueWithoutEqualsAndHashCode <fold text='{...}' expand='true'>{
+       <fold text=' @RequiredArgsConstructor @Getter ' expand='false'> </fold>public static class ValueWithoutEqualsAndHashCode <fold text='{...}' expand='true'>{
             private final String field1;<fold text='' expand='false'>
             </fold><fold text='' expand='false'>public ValueWithoutEqualsAndHashCode(String field1)<fold text=' { ' expand='false'> {
                 </fold>this.field1 = field1;<fold text=' }' expand='false'>
@@ -987,7 +987,7 @@ import java.util.logging.Logger;</fold>
             }</fold></fold>
         }</fold>
         class Modifers <fold text='{...}' expand='true'>{
-           <fold text=' @AllArgsConstructor(default) ' expand='false'> </fold>static class AllArgsDefault <fold text='{...}' expand='true'>{
+           <fold text=' @AllArgsConstructor(package) ' expand='false'> </fold>static class AllArgsDefault <fold text='{...}' expand='true'>{
                 private String field1;<fold text='' expand='false'>
                 </fold><fold text='' expand='false'>AllArgsDefault(String field1)<fold text=' { ' expand='false'> {
                     </fold>this.field1 = field1;<fold text=' }' expand='false'>
@@ -1056,7 +1056,7 @@ import java.util.logging.Logger;</fold>
         }</fold></fold>
     }</fold>
     class FieldLevelNotFinalNotValue <fold text='{...}' expand='true'>{
-       <fold text=' @Getter @EqualsAndHashCode ' expand='false'> </fold>private String name;
+       <fold text=' @Getter @EqualsAndHashCode.Include ' expand='false'> </fold>private String name;
         private String ignored;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public String getName()<fold text=' { ' expand='false'> {
@@ -1093,24 +1093,24 @@ import java.util.logging.Logger;</fold>
 
     class Constructors <fold text='{...}' expand='true'>{
        <fold text=' @NoArgsConstructor @AllArgsConstructor ' expand='false'> </fold>public class FiveConstructors <fold text='{...}' expand='true'>{
-           <fold text=' @Constructor(2-1) @Constructor(3-1) @Constructor(4-1) ' expand='false'> </fold>private int field1;
-           <fold text=' @Constructor(3-2) @Constructor(4-2) ' expand='false'> </fold>private String field2;
-           <fold text=' @Constructor(4-3) ' expand='false'> </fold>private double field3;
+            private int field1;
+            private String field2;
+            private double field3;
             private boolean field4;<fold text='' expand='false'>
             </fold><fold text='' expand='false'>public FiveConstructors() <fold text='{}' expand='true'>{
-            }</fold></fold><fold text='' expand='false'>
-            </fold><fold text='' expand='false'>public FiveConstructors(int field1)<fold text=' { ' expand='false'> {
+            }</fold></fold>
+            public FiveConstructors(int field1)<fold text=' { ' expand='false'> {
                 </fold>this.field1 = field1;<fold text=' }' expand='false'>
-            }</fold></fold><fold text='' expand='false'>
-            </fold><fold text='' expand='false'>public FiveConstructors(int field1, String field2) <fold text='{...}' expand='true'>{
+            }</fold>
+            public FiveConstructors(int field1, String field2) <fold text='{...}' expand='true'>{
                 this.field1 = field1;
                 this.field2 = field2;
-            }</fold></fold><fold text='' expand='false'>
-            </fold><fold text='' expand='false'>public FiveConstructors(int field1, String field2, double field3) <fold text='{...}' expand='true'>{
+            }</fold>
+            public FiveConstructors(int field1, String field2, double field3) <fold text='{...}' expand='true'>{
                 this.field1 = field1;
                 this.field2 = field2;
                 this.field3 = field3;
-            }</fold></fold><fold text='' expand='false'>
+            }</fold><fold text='' expand='false'>
             </fold><fold text='' expand='false'>public FiveConstructors(int field1, String field2, double field3, boolean field4) <fold text='{...}' expand='true'>{
                 this.field1 = field1;
                 this.field2 = field2;
@@ -1120,24 +1120,24 @@ import java.util.logging.Logger;</fold>
         }</fold>
 
        <fold text=' @NoArgsConstructor @AllArgsConstructor ' expand='false'> </fold>public class FiveConstructorsMod <fold text='{...}' expand='true'>{
-           <fold text=' @Constructor(2-1,private) @Constructor(3-1,default) @Constructor(4-1,protected) ' expand='false'> </fold>private int field1;
-           <fold text=' @Constructor(3-2,default) @Constructor(4-2,protected) ' expand='false'> </fold>private String field2;
-           <fold text=' @Constructor(4-3,protected) ' expand='false'> </fold>private double field3;
+            private int field1;
+            private String field2;
+            private double field3;
             private boolean field4;<fold text='' expand='false'>
             </fold><fold text='' expand='false'>public FiveConstructorsMod() <fold text='{}' expand='true'>{
-            }</fold></fold><fold text='' expand='false'>
-            </fold><fold text='' expand='false'>private FiveConstructorsMod(int field1)<fold text=' { ' expand='false'> {
+            }</fold></fold>
+            private FiveConstructorsMod(int field1)<fold text=' { ' expand='false'> {
                 </fold>this.field1 = field1;<fold text=' }' expand='false'>
-            }</fold></fold><fold text='' expand='false'>
-            </fold><fold text='' expand='false'>FiveConstructorsMod(int field1, String field2) <fold text='{...}' expand='true'>{
+            }</fold>
+            FiveConstructorsMod(int field1, String field2) <fold text='{...}' expand='true'>{
                 this.field1 = field1;
                 this.field2 = field2;
-            }</fold></fold><fold text='' expand='false'>
-            </fold><fold text='' expand='false'>protected FiveConstructorsMod(int field1, String field2, double field3) <fold text='{...}' expand='true'>{
+            }</fold>
+            protected FiveConstructorsMod(int field1, String field2, double field3) <fold text='{...}' expand='true'>{
                 this.field1 = field1;
                 this.field2 = field2;
                 this.field3 = field3;
-            }</fold></fold><fold text='' expand='false'>
+            }</fold><fold text='' expand='false'>
             </fold><fold text='' expand='false'>public FiveConstructorsMod(int field1, String field2, double field3, boolean field4) <fold text='{...}' expand='true'>{
                 this.field1 = field1;
                 this.field2 = field2;

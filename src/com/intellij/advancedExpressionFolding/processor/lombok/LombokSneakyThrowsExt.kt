@@ -3,7 +3,6 @@ package com.intellij.advancedExpressionFolding.processor.lombok
 import com.intellij.advancedExpressionFolding.expression.Expression
 import com.intellij.advancedExpressionFolding.expression.semantic.lombok.MethodAnnotationExpression
 import com.intellij.advancedExpressionFolding.processor.controlflow.PsiTryStatementExt.isSimpleTryCatch
-import com.intellij.advancedExpressionFolding.processor.controlflow.PsiTryStatementExt.selectivelyAddException
 import com.intellij.advancedExpressionFolding.processor.core.BaseExtension
 import com.intellij.advancedExpressionFolding.processor.exprHide
 import com.intellij.advancedExpressionFolding.processor.exprList
@@ -13,6 +12,10 @@ import com.intellij.advancedExpressionFolding.processor.lombok.MethodBodyInspect
 import com.intellij.advancedExpressionFolding.processor.prevWhiteSpace
 import com.intellij.advancedExpressionFolding.processor.trailingCharsRange
 import com.intellij.openapi.util.TextRange
+import com.intellij.psi.CommonClassNames.JAVA_LANG_EXCEPTION
+import com.intellij.psi.CommonClassNames.JAVA_LANG_THROWABLE
+import com.intellij.psi.PsiCatchSection
+import com.intellij.psi.PsiDisjunctionType
 import com.intellij.psi.PsiMethod
 import com.intellij.psi.PsiTryStatement
 import com.intellij.psi.PsiWhiteSpace
@@ -26,14 +29,15 @@ object LombokSneakyThrowsExt : BaseExtension() {
 
     fun methodAnnotation(method: PsiMethod): Expression? {
         val tryStatement = method.wholeBodyRethrowingTry() ?: return null
-        val rethrown = tryStatement.catchSections.single().rethrownException ?: return null
+        val catchSection = tryStatement.catchSections.single()
+        catchSection.rethrownException ?: return null
         val tryBlock = tryStatement.tryBlock ?: return null
         val lBrace = tryBlock.lBrace ?: return null
         val rBrace = tryBlock.rBrace ?: return null
         val firstContent = PsiTreeUtil.skipWhitespacesForward(lBrace) ?: return null
         val lastContent = PsiTreeUtil.skipWhitespacesBackward(rBrace) ?: return null
 
-        val annotationText = if (rethrown.selectivelyAddException()) "@SneakyThrows($rethrown)" else "@SneakyThrows"
+        val annotationText = catchSection.sneakilyThrownTypes()?.let { "@SneakyThrows($it)" } ?: "@SneakyThrows"
         val group = group("@SneakyThrows-${method.hashCode()}")
         // Hidden in pieces split at the try block's braces, so they nest inside its own `{...}` fold instead of crossing it.
         val list = exprList(
@@ -47,6 +51,17 @@ object LombokSneakyThrowsExt : BaseExtension() {
         )
         list += tryStatement.dedentBody(firstContent.textRange.startOffset, lastContent.textRange.endOffset)
         return list.exprWrap(method, group)
+    }
+
+    /** Lombok's argument names the caught exceptions as class literals; a catch-all (`Exception`, `Throwable`) is the default. */
+    private fun PsiCatchSection.sneakilyThrownTypes(): String? {
+        val type = parameter?.type ?: return null
+        val caught = (type as? PsiDisjunctionType)?.disjunctions ?: listOf(type)
+        return caught.takeUnless { types ->
+            types.singleOrNull()?.canonicalText in setOf(JAVA_LANG_EXCEPTION, JAVA_LANG_THROWABLE)
+        }?.map { "${it.presentableText}.class" }?.let { classes ->
+            if (classes.size == 1) classes.single() else classes.joinToString(", ", "{", "}")
+        }
     }
 
     fun PsiTryStatement.isWholeMethodRethrow(): Boolean =

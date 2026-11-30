@@ -338,7 +338,7 @@ abstract class CheckboxesProvider {
             link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#lombok")
         }
 
-        registerCheckbox(state::lombokDirtyOff, "Don't fold Lombok dirty getters/setters") {
+        registerCheckbox(state::lombokDirtyOff, "Don't fold Lombok getters with a wrapper or lazy body") {
             example(LombokDirtyOffTestData::class)
             link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#lombokdirtyoff")
         }
@@ -412,7 +412,7 @@ abstract class CheckboxesProvider {
 
         registerCheckbox(
             state::interfaceExtensionProperties,
-            "Converts traditional getter and setter methods in interfaces into extension properties"
+            "Interface getters and setters as extension properties (plugin shortcut shown as @Getter/@Setter, not Lombok: Lombok does not support interfaces)"
         ) {
             example(InterfaceExtensionPropertiesTestData::class)
             link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#interfaceextensionproperties")

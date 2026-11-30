@@ -13,7 +13,7 @@ public class ExperimentalTestData {
 
     public class SneakyThrowsExample implements Runnable <fold text='{...}' expand='true'>{
 
-       <fold text=' @SneakyThrows ' expand='true'> </fold>public String utf8ToStringMultiline(byte[] bytes) <fold text='{...}' expand='true'>{
+       <fold text=' @SneakyThrows(UnsupportedEncodingException.class) ' expand='true'> </fold>public String utf8ToStringMultiline(byte[] bytes) <fold text='{...}' expand='true'>{
             <fold text='' expand='true'>try </fold><fold text='' expand='true'><fold text='{...}' expand='true'>{</fold><fold text='' expand='true'>
                 </fold><fold text='val' expand='false'>byte[]</fold> bytez = System<fold text='[' expand='false'>.getProperty(</fold>"sort-desc"<fold text=']' expand='false'>)</fold>.<fold text='b' expand='false'>getB</fold>ytes<fold text='' expand='false'>()</fold>;
             <fold text='' expand='true'>    </fold>return <fold text='' expand='false'>new </fold>String(bytez, "UTF-8");<fold text='' expand='true'>
@@ -22,7 +22,7 @@ public class ExperimentalTestData {
             }</fold></fold>
         }</fold>
 
-       <fold text=' @SneakyThrows(IllegalArgumentException) ' expand='true'> </fold>public int parseInteger(String value) <fold text='{...}' expand='true'>{
+       <fold text=' @SneakyThrows(NumberFormatException.class) ' expand='true'> </fold>public int parseInteger(String value) <fold text='{...}' expand='true'>{
             <fold text='' expand='true'>try </fold><fold text='' expand='true'><fold text='{...}' expand='true'>{</fold><fold text='' expand='true'>
                 </fold>return <fold text='' expand='false'>Integer.parseInt(</fold>value<fold text='.toInt()' expand='false'>)</fold>;<fold text='' expand='true'>
             </fold><fold text='' expand='true'>}</fold></fold><fold text='' expand='true'> catch <fold text='' expand='false'>(</fold>NumberFormatException e<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
@@ -32,12 +32,12 @@ public class ExperimentalTestData {
 
         public long parseLong(String value) <fold text='{...}' expand='true'>{
             long longValue;
-            <fold text='@SneakyThrows(IllegalArgumentException)' expand='true'>try</fold> <fold text='{...}' expand='true'>{
+            try <fold text='{...}' expand='true'>{
                 <fold text='val' expand='false'>Function<String, Long></fold> longFunction = Long::parseLong;
                 longValue = longFunction.apply(value);
-            }</fold><fold text='' expand='true'> </fold><fold text='' expand='true'>catch <fold text='' expand='false'>(</fold>NumberFormatException e<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
+            }</fold> catch <fold text='' expand='false'>(</fold>NumberFormatException e<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
                 throw <fold text='' expand='false'>new </fold>IllegalArgumentException(e);
-            }</fold></fold>
+            }</fold>
             <fold text='' expand='false'>System.out.</fold>println("longValue = <fold text='$' expand='false'>" + </fold>longValue<fold text='")' expand='false'>)</fold>;
             return longValue;
         }</fold>
@@ -51,7 +51,7 @@ public class ExperimentalTestData {
             }</fold></fold>
         }</fold>
 
-       <fold text=' @SneakyThrows ' expand='true'> </fold>public String utf8ToString(byte[] bytes) <fold text='{...}' expand='true'>{
+       <fold text=' @SneakyThrows(UnsupportedEncodingException.class) ' expand='true'> </fold>public String utf8ToString(byte[] bytes) <fold text='{...}' expand='true'>{
             <fold text='' expand='true'>try </fold><fold text='' expand='true'><fold text='{...}' expand='true'>{</fold><fold text='' expand='true'>
                 </fold>return <fold text='' expand='false'>new </fold>String(System<fold text='[' expand='false'>.getProperty(</fold>"sort-desc"<fold text=']' expand='false'>)</fold>.<fold text='b' expand='false'>getB</fold>ytes<fold text='' expand='false'>()</fold>, "UTF-8");<fold text='' expand='true'>
             </fold><fold text='' expand='true'>}</fold></fold><fold text='' expand='true'> catch <fold text='' expand='false'>(</fold>UnsupportedEncodingException e<fold text='' expand='false'>)</fold> <fold text='{...}' expand='true'>{
@@ -122,6 +122,29 @@ public class ExperimentalTestData {
             <fold text='' expand='false'>System.out.</fold>println(example<fold text='' expand='false'>.get()</fold>.<fold text='e' expand='false'>isE</fold>mpty<fold text='' expand='false'>()</fold>);
             example.set(example<fold text='' expand='false'>.get()</fold>);
             <fold text='val' expand='false'>String</fold> duplicate = example<fold text='' expand='false'>.get()</fold> + example<fold text='' expand='false'>.get()</fold>;
+        }</fold>
+    }</fold>
+
+    static class JsonNullableLikeWrapper<T> <fold text='{...}' expand='true'>{
+
+        private T held;
+
+        void set(T newValue)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
+            </fold></fold>this.held = newValue<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
+        </fold>}</fold>
+
+        T get()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
+            </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>held<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
+        </fold>}</fold>
+    }</fold>
+
+    static class WrapperUsage <fold text='{...}' expand='true'>{
+
+        void demo() <fold text='{...}' expand='true'>{
+            <fold text='val' expand='false'>JsonNullableLikeWrapper<String></fold> holder = <fold text='' expand='false'>new </fold>JsonNullableLikeWrapper<>();
+            holder.set("ok");
+            <fold text='val' expand='false'>String</fold> current = holder<fold text='' expand='false'>.get()</fold>;
+            holder.set(holder<fold text='' expand='false'>.get()</fold>);
         }</fold>
     }</fold>
 

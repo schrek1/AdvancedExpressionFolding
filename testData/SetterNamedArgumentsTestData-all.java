@@ -44,17 +44,17 @@ public class SetterNamedArgumentsTestData {
         <fold text='' expand='false'>System.out.</fold>println(empty);
     }</fold>
 
-   <fold text=' @NoArgsConstructor(default) @Getter @Setter @Constructor(default) ' expand='false'> </fold>static class Person <fold text='{...}' expand='true'>{
+   <fold text=' @NoArgsConstructor(package) @Getter @Setter ' expand='false'> </fold>static class Person <fold text='{...}' expand='true'>{
         private String name;
         private int age;
         private boolean active;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>Person() <fold text='{}' expand='true'>{
-        }</fold></fold><fold text='' expand='false'>
+        }</fold></fold>
 
-        </fold><fold text='' expand='false'>Person(String name)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
+        Person(String name)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
             </fold></fold>this.name = <fold text='<<' expand='false'>name</fold><fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
-        </fold>}</fold></fold><fold text='' expand='false'>
+        </fold>}</fold><fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public String getName()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
             </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>name<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>

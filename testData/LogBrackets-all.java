@@ -11,9 +11,9 @@ import java.io.PrintWriter;
 import java.util.Formatter;</fold>
 
 @SuppressWarnings("ALL")
-<fold text='@Log p' expand='false'>p</fold>ublic class LogBrackets {<fold text='' expand='false'>
+public class LogBrackets {
 
-    </fold><fold text='' expand='false'>private <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>Logger</fold> log = LoggerFactory.getLogger(LogBrackets.class);</fold>
+    private <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>Logger</fold> log = LoggerFactory.getLogger(LogBrackets.class);
     private <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>Marker</fold> MY_MARKER = MarkerFactory.getMarker("MY_MARKER");
 
     public Data logPrintfStyle(Data data) <fold text='{...}' expand='true'>{
