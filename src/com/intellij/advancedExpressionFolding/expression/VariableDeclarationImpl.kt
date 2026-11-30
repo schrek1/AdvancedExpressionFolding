@@ -1,6 +1,8 @@
 package com.intellij.advancedExpressionFolding.expression
 
+import com.intellij.advancedExpressionFolding.inlay.VirtualLines
 import com.intellij.lang.folding.FoldingDescriptor
+import com.intellij.ide.highlighter.JavaHighlightingColors
 import com.intellij.openapi.editor.Document
 import com.intellij.openapi.editor.FoldingGroup
 import com.intellij.openapi.util.TextRange
@@ -9,7 +11,8 @@ import com.intellij.psi.PsiElement
 class VariableDeclarationImpl(
     element: PsiElement,
     textRange: TextRange,
-    val isFinal: Boolean
+    val isFinal: Boolean,
+    private val keywordColour: Boolean = false,
 ) : Expression(element, textRange) {
 
     override fun supportsFoldRegions(document: Document, parent: Expression?): Boolean = true
@@ -19,7 +22,12 @@ class VariableDeclarationImpl(
         document: Document,
         parent: Expression?
     ): Array<FoldingDescriptor> {
-        val group = FoldingGroup.newGroup(VariableDeclarationImpl::class.java.name)
+        val name = VariableDeclarationImpl::class.java.name
+        val group = if (keywordColour) {
+            VirtualLines.colouredGroup(name, JavaHighlightingColors.KEYWORD)
+        } else {
+            FoldingGroup.newGroup(name)
+        }
         val placeholder = if (isFinal) "val" else "var"
         return arrayOf(FoldingDescriptor(element.node, textRange, group, placeholder))
     }

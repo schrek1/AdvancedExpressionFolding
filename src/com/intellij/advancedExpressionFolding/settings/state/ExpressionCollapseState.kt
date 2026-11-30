@@ -21,6 +21,7 @@ interface IExpressionCollapseState {
     var setterNamedArguments: Boolean
     var setterApplyBlock: Boolean
     var mapEntryLiterals: Boolean
+    var varKeywordColour: Boolean
 }
 
 data class ExpressionCollapseState(
@@ -44,4 +45,5 @@ data class ExpressionCollapseState(
     override var setterNamedArguments: Boolean = true,
     override var setterApplyBlock: Boolean = true,
     override var mapEntryLiterals: Boolean = true,
+    override var varKeywordColour: Boolean = true,
 ) : IExpressionCollapseState

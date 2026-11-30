@@ -538,6 +538,11 @@ abstract class CheckboxesProvider {
             example(SingleStatementIfOneLinerTestData::class)
             link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#singlestatementifoneliner")
         }
+
+        registerCheckbox(state::varKeywordColour, "Draw var/val in the keyword colour, not the grey of folded text") {
+            example(VarTestData::class)
+            link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#varkeywordcolour")
+        }
         // NEW OPTION
         registerCheckbox(state::memoryImprovement, "Memory improvements")
         registerCheckbox(state::experimental, "Experimental features") {
