@@ -120,4 +120,35 @@ class PlaceholderWordsTest : BaseTest() {
             assertNotNull(scheme.getAttributes(HighlighterColors.TEXT).foregroundColor)
         }
     }
+
+    @Test
+    fun keyFor_annotationShapedPlaceholders_annotationNameKeyArgumentsIncluded() {
+        runInEdtAndWait {
+            // GIVEN - the pseudo-annotation and generated constraint placeholders the plugin folds to
+            val scheme = scheme()
+            val annotations = listOf(
+                "@Getter", "@Setter ", "@Getter @Setter", "@Constructor(private)", "@Constructor(4-3,protected) ",
+                "@Getter(wrapper, lazy)", "(@Min(1) ", " @NotBlank ", "@SneakyThrows(IllegalArgumentException)", "@Min(1)", "@Size(min = 4, max = 12)",
+                "@HasBuilder(ClassWithBuilder) @Getter @Setter @Serial ",
+            )
+
+            // WHEN - their colour keys are looked up
+            val keys = annotations.map { annotation -> PlaceholderWords.keyFor(annotation, scheme) }
+
+            // THEN - all of them take the annotation name key
+            assertEquals(annotations.map { JavaHighlightingColors.ANNOTATION_NAME_ATTRIBUTES }, keys)
+        }
+    }
+
+    @Test
+    fun keyFor_textThatOnlyContainsAnAnnotation_hasNoColour() {
+        runInEdtAndWait {
+            // GIVEN - placeholders that merely contain an `@`
+            val scheme = scheme()
+            val placeholders = listOf("@", "@ Getter", "val @Getter", "@Getter val", "x@Getter", "@Getter(")
+
+            // WHEN / THEN - none of them gets a colour
+            placeholders.forEach { placeholder -> assertNull(PlaceholderWords.keyFor(placeholder, scheme), "'$placeholder'") }
+        }
+    }
 }

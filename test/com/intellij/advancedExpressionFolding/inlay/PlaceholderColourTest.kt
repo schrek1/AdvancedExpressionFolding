@@ -298,6 +298,45 @@ class PlaceholderColourTest : BaseTest() {
     }
 
     @Test
+    fun sync_annotationShapedFolds_paintedInAnnotationColourWholePlaceholderAndOnlyWhileTheOptionIsOn() {
+        runInEdtAndWait {
+            // GIVEN - two collapsed folds with annotation placeholders, one with an argument, and the word colours on
+            assignState(state::foldedWordColours)
+            fixture.configureByText("Shop.java", listOf("aaaaaaaaaaaaaaaaaaaa", "bbbbbbbbbbbbbbbbbbbb").joinToString(separator = "\n"))
+            val editor = fixture.editor
+            val foldingModel = editor.foldingModel as FoldingModelEx
+            foldingModel.runBatchFoldingOperation {
+                listOf("@Getter", "@Constructor(private)").forEachIndexed { line, placeholder ->
+                    val start = editor.document.getLineStartOffset(line)
+                    foldingModel.createFoldRegion(start, start + 20, placeholder, null, false)!!.isExpanded = false
+                }
+            }
+            val folds = foldingModel.allFoldRegions.sortedBy { it.startOffset }
+
+            // WHEN - the editor is painted
+            VirtualLines.sync(editor)
+            val annotation = editor.colorsScheme.getAttributes(JavaHighlightingColors.ANNOTATION_NAME_ATTRIBUTES).foregroundColor.rgb
+            val foldedGrey = editor.colorsScheme.getAttributes(EditorColors.FOLDED_TEXT_ATTRIBUTES).foregroundColor.rgb
+            val withOption = folds.map { fold -> pixelCounts(editor, fold) }
+
+            // THEN - both placeholders, argument included, show annotation-coloured glyphs and no folded-text grey
+            withOption.forEach { colours ->
+                assertTrue(colours.near(annotation) > colours.near(foldedGrey), "not drawn in the annotation colour: $colours")
+            }
+
+            // WHEN - the option is switched off and the folds are synced again
+            state.foldedWordColours = false
+            VirtualLines.sync(editor)
+            val withoutOption = folds.map { fold -> pixelCounts(editor, fold) }
+
+            // THEN - the placeholders are the grey of folded text again
+            withoutOption.forEach { colours ->
+                assertTrue(colours.near(foldedGrey) > colours.near(annotation), "not grey: $colours")
+            }
+        }
+    }
+
+    @Test
     fun uninstall_colouredFolds_removesTheHighlighters() {
         runInEdtAndWait {
             // GIVEN - collapsed declaration folds with their keyword highlighters
