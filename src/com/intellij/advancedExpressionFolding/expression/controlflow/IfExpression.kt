@@ -117,6 +117,7 @@ class IfExpression(
         val condition = ifStatement.condition ?: return
         val lParenth = ifStatement.lParenth ?: return
         val rParenth = ifStatement.rParenth ?: return
+        val lBrace = (ifStatement.thenBranch as? PsiBlockStatement)?.codeBlock?.lBrace
         val trailingSpace = document.getText(
             TextRange.create(lParenth.textRange.startOffset - 1, lParenth.textRange.startOffset)
         ) == " "
@@ -167,7 +168,26 @@ class IfExpression(
             val spacesAroundColon = document.getText(
                 TextRange.create(throwStatement.textRange.startOffset - 3, throwStatement.textRange.startOffset)
             ) == "   "
-            if (spacesAroundColon) {
+            if (lBrace != null) {
+                descriptors += FoldingDescriptor(
+                    psiElement.node,
+                    TextRange.create(rParenth.textRange.startOffset, lBrace.textRange.startOffset),
+                    group,
+                    ""
+                )
+                descriptors += FoldingDescriptor(
+                    psiElement.node,
+                    TextRange.create(lBrace.textRange.startOffset, throwStatement.textRange.startOffset),
+                    group,
+                    " : "
+                )
+                descriptors += FoldingDescriptor(
+                    psiElement.node,
+                    TextRange.create(throwStatement.textRange.startOffset, messageExpression.textRange.startOffset),
+                    group,
+                    ""
+                )
+            } else if (spacesAroundColon) {
                 descriptors += FoldingDescriptor(
                     psiElement.node,
                     TextRange.create(rParenth.textRange.endOffset - 1, throwStatement.textRange.startOffset - 3),
@@ -217,6 +237,29 @@ class IfExpression(
                     if (semicolonsCollapse) "" else ";"
                 )
             }
+        } else if (lBrace != null) {
+            // The IDE's own `{...}` block fold owns the braces, so every region here nests inside it.
+            descriptors += FoldingDescriptor(
+                psiElement.node,
+                TextRange.create(rParenth.textRange.startOffset, lBrace.textRange.startOffset),
+                group,
+                ""
+            )
+            descriptors += FoldingDescriptor(
+                psiElement.node,
+                TextRange.create(lBrace.textRange.startOffset, throwStatement.textRange.endOffset - 1),
+                group,
+                ""
+            )
+            descriptors += FoldingDescriptor(
+                psiElement.node,
+                TextRange.create(
+                    throwStatement.textRange.endOffset - if (semicolonsCollapse) 1 else 0,
+                    element.textRange.endOffset
+                ),
+                group,
+                ""
+            )
         } else {
             if (!semicolonsCollapse && throwStatement.text.endsWith(";")) {
                 descriptors += FoldingDescriptor(
