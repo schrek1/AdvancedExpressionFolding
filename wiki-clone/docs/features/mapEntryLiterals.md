@@ -26,6 +26,8 @@ Folds:
 
 Only `Map.entry(`, the comma and the closing parenthesis fold; key and value stay real code. A `Map.ofEntries`
 over an array or a variable stays as written.
+A `Map.entry(...)` call that spans several lines stays as written too, so the key never ends in `}:` with
+the value alone on the next line.
 
 Default: On
 Controlled by: `mapEntryLiterals`
