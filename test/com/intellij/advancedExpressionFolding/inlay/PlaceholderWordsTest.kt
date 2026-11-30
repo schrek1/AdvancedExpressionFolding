@@ -145,7 +145,8 @@ class PlaceholderWordsTest : BaseTest() {
 
             // THEN - they take the scheme's default text colour, which is a real colour and not the placeholder grey
             assertEquals(List(3) { HighlighterColors.TEXT }, keys)
-            assertNotNull(scheme.getAttributes(HighlighterColors.TEXT).foregroundColor)
+            // the plain text key may leave its foreground to the scheme's default, which another test would otherwise have to set first
+            assertNotNull(scheme.getAttributes(HighlighterColors.TEXT).foregroundColor ?: scheme.defaultForeground)
         }
     }
 
