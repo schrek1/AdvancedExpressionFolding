@@ -20,7 +20,7 @@ public class FieldShiftFields {
         this.userIdentifier = <<;
         this.child = <<;
         this.userIdentifier = child.<<;
-        this.userIdentifier = child.<<;
+        this.userIdentifier = child.userIdentifier;
     }
 
     public static FieldShiftFields mapPojoChain(FieldShiftFields source) {
@@ -88,28 +88,28 @@ public class FieldShiftFields {
         FieldShiftFields var1 = getters;
         var1.username = record.<<;
         FieldShiftFields var2 = var1;
-        var2.active = source.<<;
+        var2.active = source.active;
         FieldShiftFields result = new FieldShiftFields();
         result.username = record.userIdentifier;
         result.username = changer(record.username);
-        result.username = source.<<;
-        result.username = var1.child.<<;
+        result.username = source.username;
+        result.username = var1.child.username;
         result.username = source.username + "1";
         result.username = source.username + source.userIdentifier;
-        result.active = source.<<;
-        result.userIdentifier = source.<<;
+        result.active = source.active;
+        result.userIdentifier = source.userIdentifier;
         FieldShiftFields setters2 = new FieldShiftFields();
-        setters2.child = var1.<<;
+        setters2.child = var1.child;
         var1.userIdentifier = (source.username);
-        var1.username = source.<<;
+        var1.username = source.username;
         setters2.child;
-        setters2.active = getters.<<;
-        setters2.username = getters.<<;
+        setters2.active = getters.active;
+        setters2.username = getters.username;
         setters2.userIdentifier = record.<<;
-        result.child = setters2.<<;
+        result.child = setters2.child;
         FieldShiftFields childBuilder2 = new FieldShiftFields();
-        childBuilder2.username = source.<<;
-        result.child = childBuilder2.child.child.child.<<;
+        childBuilder2.username = source.username;
+        result.child = childBuilder2.child.child.child.child;
         return result;
     }
 

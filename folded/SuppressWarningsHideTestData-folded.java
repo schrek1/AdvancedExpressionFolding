@@ -30,7 +30,6 @@ public class SuppressWarningsHideTestData {
         System.out.println("Method called");
     }
 
-    @SuppressWarnings("deprecation")
     public void methodWithAnnotatedLocalVar() {
         @SuppressWarnings("unused")
         int unusedLocalVar = 42;

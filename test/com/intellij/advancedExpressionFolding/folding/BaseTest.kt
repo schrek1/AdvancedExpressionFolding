@@ -84,7 +84,7 @@ abstract class BaseTest : LightJavaCodeInsightFixtureTestCase5(TEST_JDK) {
         val testName = testNameArg ?: getTestName(false)
         val fileName = getTestFileName(testName)
         testWrapper(fileName, testName) {
-            fixture.testFoldingWithCollapseStatus(fileName)
+            runInEdtAndWait { testFoldingRegions(fileName, readOnly = false) }
         }
     }
 
@@ -92,10 +92,7 @@ abstract class BaseTest : LightJavaCodeInsightFixtureTestCase5(TEST_JDK) {
         val testName = getTestName(false)
         val fileName = getTestFileName(testName)
         testWrapper(fileName, testName) {
-            testReadOnlyFoldingRegions(
-                fileName,
-                null, true
-            )
+            testFoldingRegions(fileName, readOnly = true)
         }
     }
 
@@ -113,6 +110,9 @@ abstract class BaseTest : LightJavaCodeInsightFixtureTestCase5(TEST_JDK) {
         com.intellij.advancedExpressionFolding.store = store
         try {
             action.invoke()
+            if (!fileName.contains("-all")) {
+                verifyFoldedFile(fileName, StringUtil.convertLineSeparators(Files.readString(testDataFile.toPath())), store)
+            }
         } catch (e: FileComparisonFailedError) {
             val actual = e.actual.stringRepresentation
             Files.writeString(testDataFile.toPath(), actual)
@@ -132,6 +132,17 @@ abstract class BaseTest : LightJavaCodeInsightFixtureTestCase5(TEST_JDK) {
         }
     }
 
+    /** Fails, after rewriting it, when `folded/` no longer matches the folds the test just verified. */
+    private fun verifyFoldedFile(fileName: String, actual: String, store: FoldingDataStorage) {
+        val foldedFile = createOutputFile(fileName.replace("testData/", "folded/"), "-folded.java")
+        val expected = FoldingTemporaryTestEditor.getFoldedText(actual, store.createOrderedFoldingWrapper())
+        val current = if (foldedFile.exists()) Files.readString(foldedFile.toPath()) else null
+        if (current?.let(StringUtil::convertLineSeparators) != StringUtil.convertLineSeparators(expected)) {
+            Files.writeString(foldedFile.toPath(), expected)
+            throw AssertionError("${foldedFile.path} was out of date; it has been rewritten, commit it")
+        }
+    }
+
     private fun createFoldedFile(fileName: String, actual: String, wrapper: FoldingDescriptorExWrapper) {
         val foldingFile = fileName.replace("testData/", "folded/")
         Files.writeString(createOutputFile(foldingFile, "-folded.java").toPath(), FoldingTemporaryTestEditor.getFoldedText(actual, wrapper))
@@ -139,12 +150,13 @@ abstract class BaseTest : LightJavaCodeInsightFixtureTestCase5(TEST_JDK) {
 
     protected open fun getTestFileName(testName: String) = "testData/${testName.replaceFirstChar { it.uppercase() }}.java"
 
-    // TODO: Refactor this mess
-    private fun testReadOnlyFoldingRegions(
-        verificationFileName: String,
-        destinationFileName: String?,
-        doCheckCollapseStatus: Boolean
-    ) {
+    /**
+     * Compares the file with the folds the plugin produces, placeholder text included. The platform's own
+     * `testFoldingWithCollapseStatus` let a changed placeholder pass.
+     */
+    private fun testFoldingRegions(verificationFileName: String, readOnly: Boolean) {
+        val destinationFileName: String? = null
+        val doCheckCollapseStatus = true
         val verificationFile = File(verificationFileName)
         var expectedContent = FileUtil.loadFile(verificationFile)
         assertNotNull(expectedContent)
@@ -164,8 +176,10 @@ abstract class BaseTest : LightJavaCodeInsightFixtureTestCase5(TEST_JDK) {
             assertNotNull(file)
             fixture.configureFromExistingVirtualFile(file!!)
         }
-        WriteAction.run<IOException> {
-            fixture.file.virtualFile.isWritable = false
+        if (readOnly) {
+            WriteAction.run<IOException> {
+                fixture.file.virtualFile.isWritable = false
+            }
         }
         val actual = (fixture as CodeInsightTestFixtureImpl).getFoldingDescription(doCheckCollapseStatus, false)
         if (expectedContent != actual) {
