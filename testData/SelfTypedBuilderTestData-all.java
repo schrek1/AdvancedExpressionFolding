@@ -57,7 +57,7 @@ package data;
             NEW, SHIPPED
         }</fold>
 
-       <fold text=' @NoArgsConstructor(default) ' expand='false'> </fold>abstract static class AbstractOrderBuilder<C extends Order, B extends AbstractOrderBuilder<C, B>>
+       <fold text=' @NoArgsConstructor(package) ' expand='false'> </fold>abstract static class AbstractOrderBuilder<C extends Order, B extends AbstractOrderBuilder<C, B>>
                 extends BaseBuilder<C, B> <fold text='{...}' expand='true'>{
             private long id;
             private Status status;

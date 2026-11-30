@@ -12,17 +12,17 @@ import static java.util.regex.Pattern.compile;
  */
 public class ConstTestData {
 
-    default const PATTERN = Pattern.compile(".*");
-    default const Pattern PATTERN_STATIC_IMPORT = compile(".*");
+    const PATTERN = Pattern.compile(".*");
+    const Pattern PATTERN_STATIC_IMPORT = compile(".*");
 
-    default econst ENUM = EOrder.FIRST;
-    default const Orderable ENUM_BY_INTERFACE = EOrder.FIRST;
-    default econst EOrder ENUM_STATIC_IMPORT = SECOND;
+    econst ENUM = EOrder.FIRST;
+    const Orderable ENUM_BY_INTERFACE = EOrder.FIRST;
+    econst EOrder ENUM_STATIC_IMPORT = SECOND;
 
     const PUBLIC_STATIC_FINAL_VAR = "";
     private const PRIVATE_STATIC_FINAL_VAR = "";
     protected const PROTECTED_STATIC_FINAL_VAR = "";
-    default const DEFAULT_STATIC_FINAL_VAR = "";
+    const DEFAULT_STATIC_FINAL_VAR = "";
 
     const String STRING_JOINER = "" + "1";
     const String STRING_JOINER2 = "" + DEFAULT_STATIC_FINAL_VAR;
@@ -65,27 +65,27 @@ public class ConstTestData {
     final private String FINAL_PRIVATE_VAR = "";
     final protected String FINAL_PROTECTED_VAR = "";
 
-    default const String DEFAULT_STATIC_FINAL_VAR_REF = DEFAULT_STATIC_FINAL_VAR;
+    const String DEFAULT_STATIC_FINAL_VAR_REF = DEFAULT_STATIC_FINAL_VAR;
 
-    default const VERSION = 1;
-    default const VERSION_REF = VERSION;
+    const VERSION = 1;
+    const VERSION_REF = VERSION;
 
     @SuppressWarnings("ALL")
     class ConstsWithAnnotation {
         @Deprecated
-        default const PATTERN = Pattern.compile(".*");
+        const PATTERN = Pattern.compile(".*");
 
         @Deprecated
-        default const Pattern PATTERN_STATIC_IMPORT = compile(".*");
+        const Pattern PATTERN_STATIC_IMPORT = compile(".*");
 
         @Deprecated
-        default econst ENUM = EOrder.FIRST;
+        econst ENUM = EOrder.FIRST;
 
         @Deprecated
-        default const Orderable ENUM_BY_INTERFACE = EOrder.FIRST;
+        const Orderable ENUM_BY_INTERFACE = EOrder.FIRST;
 
         @Deprecated
-        default econst EOrder ENUM_STATIC_IMPORT = SECOND;
+        econst EOrder ENUM_STATIC_IMPORT = SECOND;
 
         @Deprecated
         const PUBLIC_STATIC_FINAL_VAR = "";
@@ -97,7 +97,7 @@ public class ConstTestData {
         protected const PROTECTED_STATIC_FINAL_VAR = "";
 
         @Deprecated
-        default const DEFAULT_STATIC_FINAL_VAR = "";
+        const DEFAULT_STATIC_FINAL_VAR = "";
 
         @Deprecated
         const String STRING_JOINER = "" + "1";
@@ -193,13 +193,13 @@ public class ConstTestData {
         final protected String FINAL_PROTECTED_VAR = "";
 
         @Deprecated
-        default const String DEFAULT_STATIC_FINAL_VAR_REF = DEFAULT_STATIC_FINAL_VAR;
+        const String DEFAULT_STATIC_FINAL_VAR_REF = DEFAULT_STATIC_FINAL_VAR;
 
         @Deprecated
-        default const VERSION = 1;
+        const VERSION = 1;
 
         @Deprecated
-        default const VERSION_REF = VERSION;
+        const VERSION_REF = VERSION;
     }
 
 

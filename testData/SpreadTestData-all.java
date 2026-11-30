@@ -53,14 +53,14 @@ public class SpreadTestData {
         </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>Stream.of(data)<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
     </fold>}</fold>
 
-   <fold text=' @Getter @Setter @Constructor ' expand='false'> </fold>static class Data <fold text='{...}' expand='true'>{
+   <fold text=' @Getter @Setter ' expand='false'> </fold>static class Data <fold text='{...}' expand='true'>{
         Data data;
         boolean ok;
-        String string;<fold text='' expand='false'>
+        String string;
 
-        </fold><fold text='' expand='false'>public Data(Data data)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
+        public Data(Data data)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
             </fold></fold>this.data = <fold text='<<' expand='false'>data</fold><fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
-        </fold>}</fold></fold><fold text='' expand='false'>
+        </fold>}</fold><fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public Data getData()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
                 </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>data<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>

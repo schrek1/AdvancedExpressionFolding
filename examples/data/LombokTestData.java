@@ -1284,6 +1284,26 @@ public class LombokTestData {
             }
         }
 
+        public class ReorderedAllArgsConstructor {
+            private String field1;
+            private int field2;
+
+            public ReorderedAllArgsConstructor(int field2, String field1) {
+                this.field1 = field1;
+                this.field2 = field2;
+            }
+        }
+
+        public class ReorderedAllFinalConstructor {
+            private final String field1;
+            private final int field2;
+
+            public ReorderedAllFinalConstructor(int field2, String field1) {
+                this.field1 = field1;
+                this.field2 = field2;
+            }
+        }
+
     }
 
     class Builders {

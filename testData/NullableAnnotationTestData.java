@@ -143,13 +143,13 @@ public class NullableAnnotationTestData {
 
         public class HasGetterSetter <fold text='{...}' expand='true'>{
             <fold text='' expand='false'>@Nullable</fold>
-           <fold text=' @Getter(dirty) @Setter ' expand='false'> </fold>private String<fold text='? ' expand='false'> </fold>field;
-            private String bla;<fold text='' expand='false'>
+           <fold text=' @Setter ' expand='false'> </fold>private String<fold text='? ' expand='false'> </fold>field;
+            private String bla;
 
-            </fold><fold text='' expand='false'>public <fold text='' expand='false'>@Nullable</fold> String<fold text='? ' expand='false'> </fold>getField() <fold text='{...}' expand='true'>{
+            public <fold text='' expand='false'>@Nullable</fold> String<fold text='? ' expand='false'> </fold>getField() <fold text='{...}' expand='true'>{
                 new HashMap<String, String>().put("a", "b");
                 return field;
-            }</fold></fold><fold text='' expand='false'>
+            }</fold><fold text='' expand='false'>
 
             </fold><fold text='' expand='false'>public void setField(<fold text='' expand='false'>@Nullable</fold><fold text='' expand='false'> </fold>String<fold text='? ' expand='false'> </fold>field)<fold text=' { ' expand='false'> {
                 </fold>this.field = field;<fold text=' }' expand='false'>

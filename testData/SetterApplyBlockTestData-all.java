@@ -51,17 +51,17 @@ public class SetterApplyBlockTestData {
         noArguments.setR</fold>etries<fold text=' = ' expand='false'>(</fold>4);
     }</fold>
 
-   <fold text=' @NoArgsConstructor(default) @Getter @Constructor(default) ' expand='false'> </fold>static class Client <fold text='{...}' expand='true'>{
+   <fold text=' @NoArgsConstructor(package) @Getter ' expand='false'> </fold>static class Client <fold text='{...}' expand='true'>{
         private String name;
        <fold text=' @Setter ' expand='false'> </fold>private int timeout;
        <fold text=' @Setter ' expand='false'> </fold>private int retries;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>Client() <fold text='{}' expand='true'>{
-        }</fold></fold><fold text='' expand='false'>
+        }</fold></fold>
 
-        </fold><fold text='' expand='false'>Client(String name)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
+        Client(String name)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
             </fold></fold>this.name = <fold text='<<' expand='false'>name</fold><fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
-        </fold>}</fold></fold><fold text='' expand='false'>
+        </fold>}</fold><fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public String getName()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
             </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>name<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>

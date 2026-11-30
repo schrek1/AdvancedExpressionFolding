@@ -7,7 +7,7 @@ description: Preview how classic POJOs collapse into Lombok annotations without 
 
 Enabling **lombok** activates an emulator that recognises standard Java boilerplate and replaces it with the Lombok annotations you would normally hand-write. The folding is visual only—the underlying code stays untouched—so teams can enjoy concise views even when Lombok is not available on the classpath.
 
-> Dirty getters and setters that deviate from the default implementation are marked with `@Getter(dirty)` / `@Setter(dirty)` so you can spot them instantly.
+> Only accessors with the body Lombok generates are folded. A getter or setter with another body stays visible code; `@Getter(lazy = true)` stands for a hand-written lazy getter.
 
 ## Builders
 
@@ -261,7 +261,7 @@ public static class ValueArgs {
 }
 ```
 
-`@LightValue` follows the same pattern but omits `equals`/`hashCode` when the original class does not supply them.
+A class with getters and a required-args constructor, but no `equals`/`hashCode`/`toString`, shows `@RequiredArgsConstructor @Getter`.
 
 ## Constructors and logging
 
@@ -331,7 +331,7 @@ public class LogJava {
 }
 ```
 
-`@Constructor` markers highlight which fields participate in which constructor overloads, and the folding honours any explicit visibility modifiers.
+Only constructors Lombok can generate are folded (`@NoArgsConstructor`, `@AllArgsConstructor`, `@RequiredArgsConstructor`; the parameters must follow the field declaration order). Package-private access shows as `(package)`, `private` and `protected` as written. Any other constructor stays visible. A logger field shows the annotation of its framework (`@Log`, `@Slf4j`, `@Log4j2`, ...); a field not named `log` adds the plugin's `name = ...` argument.
 
 ## Field-level annotations
 

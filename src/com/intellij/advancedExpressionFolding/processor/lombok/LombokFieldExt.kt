@@ -2,8 +2,6 @@ package com.intellij.advancedExpressionFolding.processor.lombok
 
 import com.intellij.advancedExpressionFolding.processor.*
 import com.intellij.advancedExpressionFolding.processor.lombok.AnnotationExt.ClassLevelAnnotation
-import com.intellij.advancedExpressionFolding.processor.lombok.LombokConstructorExt.singleConstructor
-import com.intellij.advancedExpressionFolding.processor.lombok.LombokConstructorExt.singleConstructorManyFields
 import com.intellij.advancedExpressionFolding.processor.lombok.LombokFoldingAnnotation.*
 import com.intellij.advancedExpressionFolding.processor.lombok.MethodType.*
 import com.intellij.advancedExpressionFolding.processor.util.GenericCallback
@@ -19,19 +17,6 @@ object LombokFieldExt : ILombokState by State()(),
 
     override val callbackKey: Key<() -> List<FieldLevelAnnotation>> by lazy {
         Key.create("lombok-field-callback")
-    }
-
-    fun fieldOptimizations(fieldLevelAnnotations: MutableList<FieldLevelAnnotation>) {
-        fieldLevelAnnotations.filter {
-            it.classAnnotation == LOMBOK_FIELD_CONSTRUCTOR
-        }.takeIf {
-            it.isNotEmpty()
-        }?.run {
-            when (size) {
-                1 -> singleConstructor(fieldLevelAnnotations)
-                else -> singleConstructorManyFields(fieldLevelAnnotations)
-            }
-        }
     }
 
     fun fieldOptimizationsPerField(fieldLevelMap: Map<PsiField, MutableList<FieldLevelAnnotation>>): Map<PsiField, List<FieldLevelAnnotation>> {
@@ -50,8 +35,6 @@ object LombokFieldExt : ILombokState by State()(),
                 }.toSet()
 
             LombokFoldingAnnotation.entries
-                .asSequence()
-                .filterNot { it == LOMBOK_VALUE_SIMPLE }
                 .forEach { groupingAnnotation ->
                     groupFields(groupingAnnotation, field, usedAnnotations, list)
                 }
@@ -105,8 +88,17 @@ object LombokFieldExt : ILombokState by State()(),
         }?.joinToString(separator = ",")?.let {
             "($it)"
         } ?: ""
-        return classAnnotation.annotation + arguments
+        return fieldAnnotationText() + arguments
     }
+
+    /** On a field Lombok's `@ToString` / `@EqualsAndHashCode` are not allowed; `.Include` marks a field as part of them. */
+    private fun FieldLevelAnnotation.fieldAnnotationText() = when (classAnnotation) {
+        LOMBOK_TO_STRING, LOMBOK_EQUALS_AND_HASHCODE -> classAnnotation.annotation + ".Include"
+        else -> classAnnotation.annotation
+    }
+
+    /** A method with another body than Lombok generates stays visible; only `wrapper` and `lazy` getters are folded. */
+    private val DIRTY_ARGUMENTS = setOf("dirty", "dirtyNoReference")
 
     fun foldProperties(
         methodTypeToMethodsMap: Map<MethodType, List<PsiMethod>>,
@@ -149,12 +141,11 @@ object LombokFieldExt : ILombokState by State()(),
                 } else {
                     properties.mapNotNull { (field, method) ->
                         val dirty = dirtyFields[field] ?: false
-                        if (dirty && lombokDirtyOff) {
+                        val argument = methodType.createFieldArgument(dirty, field, method)
+                        if (dirty && (lombokDirtyOff || argument in DIRTY_ARGUMENTS)) {
                             null
                         } else {
-                            val arguments =
-                                methodType.createFieldArgument(dirty, field, method)?.let(::listOf) ?: emptyList()
-                            FieldLevelAnnotation(annotation, field, listOf(method), arguments)
+                            FieldLevelAnnotation(annotation, field, listOf(method), listOfNotNull(argument))
                         }
                     }.forEach(fieldLevelAnnotations::add)
 

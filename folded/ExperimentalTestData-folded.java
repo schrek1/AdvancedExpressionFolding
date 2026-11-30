@@ -14,41 +14,56 @@ public class ExperimentalTestData {
     public class SneakyThrowsExample implements Runnable {
 
         public String utf8ToStringMultiline(byte[] bytes) {
-            @SneakyThrows {
+            try {
                 byte[] bytez = System["sort-desc"].bytes;
                 return new String(bytez, "UTF-8");
+            } catch (UnsupportedEncodingException e) {
+                throw new RuntimeException(e);
             }
         }
 
         public int parseInteger(String value) {
-            @SneakyThrows(IllegalArgumentException)
-            return Integer.parseInt(value);
+            try {
+                return Integer.parseInt(value);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException(e);
+            }
         }
 
         public long parseLong(String value) {
             long longValue;
-            @SneakyThrows(IllegalArgumentException) {
+            try {
                 Function<String, Long> longFunction = Long::parseLong;
                 longValue = longFunction.apply(value);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException(e);
             }
             System.out.println("longValue = " + longValue);
             return longValue;
         }
 
         public void runMultiline() {
-            @SneakyThrows {
+            try {
                 var throwable = new Throwable();
                 throw throwable;
+            } catch (Throwable t) {
+                throw new IllegalStateException(t);
             }
         }
 
         public String utf8ToString(byte[] bytes) {
-            @SneakyThrows
-            return new String(System["sort-desc"].bytes, "UTF-8");
+            try {
+                return new String(System["sort-desc"].bytes, "UTF-8");
+            } catch (UnsupportedEncodingException e) {
+                throw new RuntimeException(e);
+            }
         }
         public void run() {
-            @SneakyThrows
+            try {
             throw new Throwable();
+            } catch (Throwable t) {
+                throw new IllegalStateException(t);
+            }
         }
 
         class Nagative {

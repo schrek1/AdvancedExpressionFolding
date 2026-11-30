@@ -6,9 +6,9 @@ import org.slf4j.Marker;
 import org.slf4j.MarkerFactory;</fold>
 
 @SuppressWarnings("ALL")
-<fold text='@Log p' expand='false'>p</fold>ublic class LogFoldingKeepMessageTextTestData {<fold text='' expand='false'>
+public class LogFoldingKeepMessageTextTestData {
 
-    </fold><fold text='' expand='false'>private <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>Logger</fold> log = LoggerFactory.getLogger(LogFoldingKeepMessageTextTestData.class);</fold>
+    private <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>Logger</fold> log = LoggerFactory.getLogger(LogFoldingKeepMessageTextTestData.class);
     private <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>Marker</fold> AUDIT = MarkerFactory.getMarker("AUDIT");
 
     public void updateSettings(String shopId, Settings previous, Settings updated, String user, long elapsed, int retries) <fold text='{...}' expand='true'>{

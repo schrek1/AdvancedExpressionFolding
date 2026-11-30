@@ -77,16 +77,16 @@ public class ConstructorReferenceNotationTestData {
         private <fold text='const' expand='false'>static final</fold> ConstClass DEFAULT =<fold text=' ::' expand='true'> </fold>new<fold text='' expand='true'> </fold><fold text='' expand='true'>ConstClass</fold><fold text='' expand='true'>()</fold>;
     }</fold>
 
-   <fold text=' @NoArgsConstructor @AllArgsConstructor @Constructor ' expand='false'> </fold>static class ConstClass <fold text='{...}' expand='true'>{
+   <fold text=' @NoArgsConstructor @AllArgsConstructor ' expand='false'> </fold>static class ConstClass <fold text='{...}' expand='true'>{
         boolean ok;
-       <fold text=' @ToString ' expand='false'> </fold>String string;<fold text='' expand='false'>
+       <fold text=' @ToString.Include ' expand='false'> </fold>String string;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public ConstClass() <fold text='{}' expand='true'>{
-        }</fold></fold><fold text='' expand='false'>
+        }</fold></fold>
 
-        </fold><fold text='' expand='false'>public ConstClass(boolean ok)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
+        public ConstClass(boolean ok)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
             </fold></fold>this.ok = <fold text='<<' expand='false'>ok</fold><fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
-        </fold>}</fold></fold><fold text='' expand='false'>
+        </fold>}</fold><fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public ConstClass(boolean ok, String string) <fold text='{...}' expand='true'>{
             this.ok = <fold text='<<' expand='false'>ok</fold>;

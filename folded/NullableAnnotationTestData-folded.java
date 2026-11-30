@@ -111,8 +111,13 @@ public class NullableAnnotationTestData {
 
         public class HasGetterSetter {
             
-            @Getter(dirty) @Setter private String? field;
+            @Setter private String? field;
             private String bla;
+
+            public  String? getField() {
+                new HashMap<String, String>().put("a", "b");
+                return field;
+            }
         }
     }
 

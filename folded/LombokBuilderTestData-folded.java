@@ -2,17 +2,17 @@ package data;
 
 public class LombokBuilderTestData {
 
-    @Builder @RequiredArgsConstructor(default) static class Person {
+    @Builder @RequiredArgsConstructor(package) static class Person {
         private final String name;
         private final int age;
     }
 
-    @Builder @AllArgsConstructor(default) public static class Order {
+    @Builder @AllArgsConstructor(package) public static class Order {
         private String number;
         private long amount;
     }
 
-    @HasBuilder(Builder) @RequiredArgsConstructor(default) static class ValidatedStock {
+    @HasBuilder(Builder) @RequiredArgsConstructor(package) static class ValidatedStock {
         private final String sku;
         private final int quantity;
 
@@ -43,7 +43,7 @@ public class LombokBuilderTestData {
         }
     }
 
-    @HasBuilder(Builder) @RequiredArgsConstructor(default) static class DefaultedStock {
+    @HasBuilder(Builder) @RequiredArgsConstructor(package) static class DefaultedStock {
         private final String sku;
         private final int quantity;
 
@@ -71,7 +71,7 @@ public class LombokBuilderTestData {
         }
     }
 
-    @HasBuilder(Builder) @RequiredArgsConstructor(default) static class Shop {
+    @HasBuilder(Builder) @RequiredArgsConstructor(package) static class Shop {
         private final String name;
         private final String city;
 
@@ -104,9 +104,14 @@ public class LombokBuilderTestData {
         }
     }
 
-    @HasBuilder(Builder) @RequiredArgsConstructor(default) static class SwappedShop {
+    @HasBuilder(Builder) static class SwappedShop {
         private final String name;
         private final String city;
+
+        SwappedShop(String city, String name) {
+            this.name = name;
+            this.city = city;
+        }
 
         static Builder builder() {
             return new Builder();

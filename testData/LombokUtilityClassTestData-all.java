@@ -24,7 +24,7 @@ public class LombokUtilityClassTestData {
     }</fold>
 
    <fold text=' @UtilityClass ' expand='false'> </fold>static <fold text='' expand='false'>final</fold><fold text='' expand='false'> </fold>class StockLimits <fold text='{...}' expand='true'>{
-        <fold text='' expand='false'><fold text='default const' expand='false'>static</fold><fold text='' expand='false'> </fold>final </fold><fold text='' expand='false'>int</fold> MAX_ITEMS = 100;
+        <fold text='' expand='false'><fold text='const' expand='false'>static</fold><fold text='' expand='false'> </fold>final </fold><fold text='' expand='false'>int</fold> MAX_ITEMS = 100;
         private <fold text='' expand='false'><fold text='const' expand='false'>static</fold><fold text='' expand='false'> </fold>final </fold><fold text='' expand='false'>int</fold> MIN_ITEMS = 1;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>private StockLimits() <fold text='{}' expand='true'>{

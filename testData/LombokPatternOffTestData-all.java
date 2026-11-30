@@ -606,7 +606,7 @@ public class LombokPatternOffTestData {
 
         public class LogCustomNameDeprecated <fold text='{...}' expand='true'>{
             @Deprecated
-            <fold text='default const' expand='false'>static final </fold><fold text='' expand='false'>Logger</fold> xlogger = Logger.getLogger("LogAnnotation.class");
+            <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>Logger</fold> xlogger = Logger.getLogger("LogAnnotation.class");
         }</fold>
 
         public class TripleLogJava <fold text='{...}' expand='true'>{

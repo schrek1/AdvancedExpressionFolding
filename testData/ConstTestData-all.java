@@ -12,17 +12,17 @@ import static java.util.regex.Pattern.compile;</fold>
  */</fold>
 public class ConstTestData {
 
-    <fold text='default const' expand='false'>static final </fold><fold text='' expand='false'>Pattern</fold> PATTERN = Pattern.compile(".*");
-    <fold text='default const' expand='false'>static final</fold> Pattern PATTERN_STATIC_IMPORT = compile(".*");
+    <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>Pattern</fold> PATTERN = Pattern.compile(".*");
+    <fold text='const' expand='false'>static final</fold> Pattern PATTERN_STATIC_IMPORT = compile(".*");
 
-    <fold text='default econst' expand='false'>static final </fold><fold text='' expand='false'>EOrder</fold> ENUM = EOrder.FIRST;
-    <fold text='default const' expand='false'>static final</fold> Orderable ENUM_BY_INTERFACE = EOrder.FIRST;
-    <fold text='default econst' expand='false'>static final</fold> EOrder ENUM_STATIC_IMPORT = SECOND;
+    <fold text='econst' expand='false'>static final </fold><fold text='' expand='false'>EOrder</fold> ENUM = EOrder.FIRST;
+    <fold text='const' expand='false'>static final</fold> Orderable ENUM_BY_INTERFACE = EOrder.FIRST;
+    <fold text='econst' expand='false'>static final</fold> EOrder ENUM_STATIC_IMPORT = SECOND;
 
     <fold text='const' expand='false'>public static final </fold><fold text='' expand='false'>String</fold> PUBLIC_STATIC_FINAL_VAR = "";
     private <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>String</fold> PRIVATE_STATIC_FINAL_VAR = "";
     protected <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>String</fold> PROTECTED_STATIC_FINAL_VAR = "";
-    <fold text='default const' expand='false'>static final </fold><fold text='' expand='false'>String</fold> DEFAULT_STATIC_FINAL_VAR = "";
+    <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>String</fold> DEFAULT_STATIC_FINAL_VAR = "";
 
     <fold text='const' expand='false'>public static final</fold> String STRING_JOINER = "<fold text='' expand='false'>" + "</fold>1";
     <fold text='const' expand='false'>public static final</fold> String STRING_JOINER2 = "<fold text='$' expand='false'>" + </fold>DEFAULT_STATIC_FINAL_VAR<fold text='";' expand='false'>;</fold>
@@ -65,27 +65,27 @@ public class ConstTestData {
     final private String FINAL_PRIVATE_VAR = "";
     final protected String FINAL_PROTECTED_VAR = "";
 
-    <fold text='default const' expand='false'>static final</fold> String DEFAULT_STATIC_FINAL_VAR_REF = DEFAULT_STATIC_FINAL_VAR;
+    <fold text='const' expand='false'>static final</fold> String DEFAULT_STATIC_FINAL_VAR_REF = DEFAULT_STATIC_FINAL_VAR;
 
-    <fold text='default const' expand='false'>static final </fold><fold text='' expand='false'>int</fold> VERSION = 1;
-    <fold text='default const' expand='false'>static final </fold><fold text='' expand='false'>int</fold> VERSION_REF = VERSION;
+    <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>int</fold> VERSION = 1;
+    <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>int</fold> VERSION_REF = VERSION;
 
     @SuppressWarnings("ALL")
     class ConstsWithAnnotation <fold text='{...}' expand='true'>{
         @Deprecated
-        <fold text='default const' expand='false'>static final </fold><fold text='' expand='false'>Pattern</fold> PATTERN = Pattern.compile(".*");
+        <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>Pattern</fold> PATTERN = Pattern.compile(".*");
 
         @Deprecated
-        <fold text='default const' expand='false'>static final</fold> Pattern PATTERN_STATIC_IMPORT = compile(".*");
+        <fold text='const' expand='false'>static final</fold> Pattern PATTERN_STATIC_IMPORT = compile(".*");
 
         @Deprecated
-        <fold text='default econst' expand='false'>static final </fold><fold text='' expand='false'>EOrder</fold> ENUM = EOrder.FIRST;
+        <fold text='econst' expand='false'>static final </fold><fold text='' expand='false'>EOrder</fold> ENUM = EOrder.FIRST;
 
         @Deprecated
-        <fold text='default const' expand='false'>static final</fold> Orderable ENUM_BY_INTERFACE = EOrder.FIRST;
+        <fold text='const' expand='false'>static final</fold> Orderable ENUM_BY_INTERFACE = EOrder.FIRST;
 
         @Deprecated
-        <fold text='default econst' expand='false'>static final</fold> EOrder ENUM_STATIC_IMPORT = SECOND;
+        <fold text='econst' expand='false'>static final</fold> EOrder ENUM_STATIC_IMPORT = SECOND;
 
         @Deprecated
         <fold text='const' expand='false'>public static final </fold><fold text='' expand='false'>String</fold> PUBLIC_STATIC_FINAL_VAR = "";
@@ -97,7 +97,7 @@ public class ConstTestData {
         protected <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>String</fold> PROTECTED_STATIC_FINAL_VAR = "";
 
         @Deprecated
-        <fold text='default const' expand='false'>static final </fold><fold text='' expand='false'>String</fold> DEFAULT_STATIC_FINAL_VAR = "";
+        <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>String</fold> DEFAULT_STATIC_FINAL_VAR = "";
 
         @Deprecated
         <fold text='const' expand='false'>public static final</fold> String STRING_JOINER = "<fold text='' expand='false'>" + "</fold>1";
@@ -193,13 +193,13 @@ public class ConstTestData {
         final protected String FINAL_PROTECTED_VAR = "";
 
         @Deprecated
-        <fold text='default const' expand='false'>static final</fold> String DEFAULT_STATIC_FINAL_VAR_REF = DEFAULT_STATIC_FINAL_VAR;
+        <fold text='const' expand='false'>static final</fold> String DEFAULT_STATIC_FINAL_VAR_REF = DEFAULT_STATIC_FINAL_VAR;
 
         @Deprecated
-        <fold text='default const' expand='false'>static final </fold><fold text='' expand='false'>int</fold> VERSION = 1;
+        <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>int</fold> VERSION = 1;
 
         @Deprecated
-        <fold text='default const' expand='false'>static final </fold><fold text='' expand='false'>int</fold> VERSION_REF = VERSION;
+        <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>int</fold> VERSION_REF = VERSION;
     }</fold>
 
 

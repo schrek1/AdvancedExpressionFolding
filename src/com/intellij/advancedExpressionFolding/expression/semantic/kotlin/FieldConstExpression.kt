@@ -37,10 +37,6 @@ class FieldConstExpression(
                 it
             }
         }
-        val default = !sortedKeywords.any {
-            it == null || it.isPublic()
-        }
-
         val baseTextRange = if (sortedKeywords.firstOrNull() == null && keywords.isNotEmpty()) {
             TextRange(keywords.first().end() + 1, modifiers.end())
         } else if (keywords.isNotEmpty()){
@@ -62,15 +58,8 @@ class FieldConstExpression(
                 baseTextRange + (0..1)
             }
 
-            val constText = typeSuffix.takeIf {
-                default
-            }?.let {
-                "default $it"
-            } ?: typeSuffix
-
-            val typeSuffix =
-                fold(modifiers, textRange, constText, group)
-            val elements = mutableListOf(typeSuffix)
+            val constFold = fold(modifiers, textRange, typeSuffix, group)
+            val elements = mutableListOf(constFold)
             if (typeElement != null) {
                 elements += fold(typeElement, typeElement.textRange, "", group)
             }

@@ -9,11 +9,11 @@ public class LombokSneakyThrowsTestData {
 
     private String json = "{}";
 
-    @SneakyThrows void save(Path file) {
+    @SneakyThrows(IOException.class) void save(Path file) {
         Files.writeString(file, json);
     }
 
-    @SneakyThrows public String load(Path file) {
+    @SneakyThrows(IOException.class) public String load(Path file) {
         String content = Files.readString(file);
         if (content.isBlank()) {
             return json;
@@ -21,11 +21,11 @@ public class LombokSneakyThrowsTestData {
         return content;
     }
 
-    @SneakyThrows public void copy(Path from, Path to) {
+    @SneakyThrows({IOException.class, SecurityException.class}) public void copy(Path from, Path to) {
         Files.copy(from, to);
     }
 
-    @SneakyThrows(UncheckedIOException) public void delete(Path file) {
+    @SneakyThrows(IOException.class) public void delete(Path file) {
         Files.delete(file);
     }
 

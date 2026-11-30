@@ -403,7 +403,7 @@ Replaces the 'final' modifier with a lock emoji.
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/FinalEmojiTestData-folded.java)
 
 ## lombokDirtyOff
-### Don't fold lombok dirty getters/setters
+### Don't fold Lombok getters with a wrapper or lazy body
 Prevents folding of Lombok-generated getters and setters that have been modified.
 - [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/LombokDirtyOffTestData.java)
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/LombokDirtyOffTestData-folded.java)
@@ -477,7 +477,7 @@ Replaces certain code elements with emojis.
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/EmojifyTestData-folded.java)
 
 ## interfaceExtensionProperties
-### Converts traditional getter and setter methods in interfaces into extension properties
+### Interface getters and setters as extension properties (plugin shortcut shown as @Getter/@Setter, not Lombok: Lombok does not support interfaces)
 Applies conversions to interface extension properties.
 - [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/InterfaceExtensionPropertiesTestData.java)
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/InterfaceExtensionPropertiesTestData-folded.java)
