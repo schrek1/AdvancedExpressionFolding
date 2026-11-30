@@ -210,6 +210,29 @@ class PlaceholderWordsTest : BaseTest() {
     }
 
     @Test
+    fun segmentsFor_foldedCalls_onlyTheNameInTheFunctionColourDotAndBracketsPunctuation() {
+        runInEdtAndWait {
+            // GIVEN - a scheme where the Kotlin extension key, the Java call key, the dot and the brackets all differ
+            val scheme = schemeWithDistinctColours()
+            val kotlinKey = TextAttributesKey.find("KOTLIN_EXTENSION_FUNCTION_CALL")
+            scheme.setAttributes(kotlinKey, TextAttributes(Color(0xee, 0xc6, 0x6d), null, null, null, Font.PLAIN))
+            val dot = DefaultLanguageHighlighterColors.DOT
+            val brackets = DefaultLanguageHighlighterColors.PARENTHESES
+            val javaCall = DefaultLanguageHighlighterColors.FUNCTION_CALL
+
+            // WHEN - the pieces of a Kotlin extension call, a member call and a bare name are looked up
+            val extensionCall = PlaceholderWords.segmentsFor(".isNullOrBlank()", scheme, inInterpolation = false)
+            val memberCall = PlaceholderWords.segmentsFor("copy(", scheme, inInterpolation = false)
+            val bareName = PlaceholderWords.segmentsFor("maxOf", scheme, inInterpolation = false)
+
+            // THEN - the dot and brackets are punctuation, only the name has the function colour; a bare name is no split
+            assertEquals(listOf("." to dot, "isNullOrBlank" to kotlinKey, "()" to brackets), extensionCall)
+            assertEquals(listOf("copy" to javaCall, "(" to brackets), memberCall)
+            assertNull(bareName)
+        }
+    }
+
+    @Test
     fun segmentsFor_templateFragments_entriesInEntryColourStringTextInStringColour() {
         runInEdtAndWait {
             // GIVEN - fragments of interpolated strings and logger folds

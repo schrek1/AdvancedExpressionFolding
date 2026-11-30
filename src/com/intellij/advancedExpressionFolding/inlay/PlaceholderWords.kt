@@ -52,6 +52,8 @@ internal object PlaceholderWords {
     private val annotations = Regex("""\(?(@\w+(\.\w+)*(\(.*?\))?\s*)+""")
 
     // a run of blanks, a word, an operator the placeholders use, a number, or any other single character
+    private val functionCall = Regex("""(\.)?([A-Za-z_]\w*)(\(\)|\()?""")
+
     private val tokens = Regex("""\s+|!in|!is|[A-Za-z_]\w*|\?[.:]|->|\d+|.""")
 
     fun keyFor(placeholder: String, scheme: EditorColorsScheme): TextAttributesKey? {
@@ -85,7 +87,23 @@ internal object PlaceholderWords {
     fun segmentsFor(placeholder: String, scheme: EditorColorsScheme, inInterpolation: Boolean): List<PlaceholderSegment>? =
         templateSegments(placeholder, scheme, inInterpolation)
             ?: annotationInParameterList(placeholder, scheme)
+            ?: functionNameSegments(placeholder, scheme)
             ?: codeSegments(placeholder, scheme)
+
+    /** A folded call (`.isNullOrBlank()`, `copy(`): only the name takes the function colour, the dot and the brackets are punctuation as in real code. */
+    private fun functionNameSegments(placeholder: String, scheme: EditorColorsScheme): List<PlaceholderSegment>? {
+        val (dot, name, brackets) = functionCall.matchEntire(placeholder)?.destructured ?: return null
+        if (dot.isEmpty() && brackets.isEmpty()) {
+            return null
+        }
+        val nameKey = PlaceholderTokens.keyFor(placeholder, scheme, false) ?: return null
+        val pieces = SegmentBuilder()
+        fun punctuation(token: String) = PlaceholderTokens.keyFor(token, scheme, false) ?: HighlighterColors.TEXT
+        dot.forEach { char -> pieces.add(char.toString(), punctuation(char.toString())) }
+        pieces.add(name, nameKey)
+        brackets.forEach { char -> pieces.add(char.toString(), punctuation(char.toString())) }
+        return pieces.build()
+    }
 
     /** The `(` of the parameter list that the constraint folds swallow: `(@Min(1) ` is a plain bracket, then the annotations. */
     private fun annotationInParameterList(placeholder: String, scheme: EditorColorsScheme): List<PlaceholderSegment>? =
