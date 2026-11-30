@@ -84,6 +84,9 @@ internal object PlaceholderTokens {
         }
 
     private fun nameKey(text: String, scheme: EditorColorsScheme): TextAttributesKey? {
+        if (text == "val" || text == "var") {
+            return null // coloured, when the option is on, by the declaration's own fold
+        }
         if (text in functionWords) {
             return PlaceholderWords.withColour(scheme, PlaceholderWords.functionKey(scheme))
         }
