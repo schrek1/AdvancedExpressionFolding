@@ -78,18 +78,26 @@ class PlaceholderWordsTest : BaseTest() {
     }
 
     @Test
-    fun keyFor_stdlibFunctionWords_kotlinExtensionCallKeyWhenSchemeDefinesItElseFunctionCall() {
+    fun keyFor_stdlibFunctionWords_kotlinKeyForExtensionsJavaCallKeyForTopLevelFunctions() {
         runInEdtAndWait {
-            // GIVEN - a scheme that gives the Kotlin extension-call key its own attributes
+            // GIVEN - a scheme that gives the Kotlin extension-call key and the Java call key their own attributes
             val scheme = scheme()
             val kotlinKey = TextAttributesKey.find("KOTLIN_EXTENSION_FUNCTION_CALL")
+            scheme.setAttributes(DefaultLanguageHighlighterColors.FUNCTION_CALL, TextAttributes(Color(0x44, 0x55, 0x66), null, null, null, Font.PLAIN))
             scheme.setAttributes(kotlinKey, TextAttributes(Color(0x11, 0x22, 0x33), null, null, null, Font.PLAIN))
 
             // WHEN - the function words are looked up
-            val keys = listOf("repeat", "let", "with", "run", "apply", "also", "lazy").map { PlaceholderWords.keyFor(it, scheme) }
+            val extensions = listOf("let", "with", "run", "apply", "also", "repeat", "lazy").associateWith { PlaceholderWords.keyFor(it, scheme) }
 
-            // THEN - they take that key
-            assertEquals(List(7) { kotlinKey }, keys)
+            // THEN - the stdlib extensions take the Kotlin key, the top-level functions the Java method-call key
+            assertEquals(
+                mapOf(
+                    "let" to kotlinKey, "run" to kotlinKey, "apply" to kotlinKey, "also" to kotlinKey,
+                    "with" to DefaultLanguageHighlighterColors.FUNCTION_CALL, "repeat" to DefaultLanguageHighlighterColors.FUNCTION_CALL,
+                    "lazy" to DefaultLanguageHighlighterColors.FUNCTION_CALL,
+                ),
+                extensions,
+            )
         }
     }
 
@@ -198,6 +206,29 @@ class PlaceholderWordsTest : BaseTest() {
                 listOf("(" to DefaultLanguageHighlighterColors.PARENTHESES, "@Min(1) " to JavaHighlightingColors.ANNOTATION_NAME_ATTRIBUTES),
                 segments,
             )
+        }
+    }
+
+    @Test
+    fun segmentsFor_foldedCalls_onlyTheNameInTheFunctionColourDotAndBracketsPunctuation() {
+        runInEdtAndWait {
+            // GIVEN - a scheme where the Kotlin extension key, the Java call key, the dot and the brackets all differ
+            val scheme = schemeWithDistinctColours()
+            val kotlinKey = TextAttributesKey.find("KOTLIN_EXTENSION_FUNCTION_CALL")
+            scheme.setAttributes(kotlinKey, TextAttributes(Color(0xee, 0xc6, 0x6d), null, null, null, Font.PLAIN))
+            val dot = DefaultLanguageHighlighterColors.DOT
+            val brackets = DefaultLanguageHighlighterColors.PARENTHESES
+            val javaCall = DefaultLanguageHighlighterColors.FUNCTION_CALL
+
+            // WHEN - the pieces of a Kotlin extension call, a member call and a bare name are looked up
+            val extensionCall = PlaceholderWords.segmentsFor(".isNullOrBlank()", scheme, inInterpolation = false)
+            val memberCall = PlaceholderWords.segmentsFor("copy(", scheme, inInterpolation = false)
+            val bareName = PlaceholderWords.segmentsFor("maxOf", scheme, inInterpolation = false)
+
+            // THEN - the dot and brackets are punctuation, only the name has the function colour; a bare name is no split
+            assertEquals(listOf("." to dot, "isNullOrBlank" to kotlinKey, "()" to brackets), extensionCall)
+            assertEquals(listOf("copy" to javaCall, "(" to brackets), memberCall)
+            assertNull(bareName)
         }
     }
 

@@ -33,6 +33,14 @@ internal object PlaceholderWords {
         "return", "case", "default", "as", "rethrow",
     )
     private val functions = setOf("repeat", "let", "with", "run", "apply", "also", "lazy", "error")
+
+    // stdlib extension functions: only these are real Kotlin extensions and keep its colour; members (`copy(`) and
+    // top-level functions (`maxOf`, `require`, `TODO`) read as the Java method calls around them
+    private val kotlinExtensions = setOf(
+        "let", "run", "apply", "also", "any", "all", "none", "first", "last",
+        "lowercase", "uppercase", "isNotEmpty", "isNullOrEmpty", "isNullOrBlank", "isNotBlank",
+        "toInt", "toLong", "toDouble", "toFloat", "toShort", "toByte", "toBoolean", "toList", "toSet",
+    )
     private val infixFunctions = setOf("step", "downTo", "until")
 
     // alone they are painted by their own fold group (`varKeywordColour`); only inside a longer placeholder (`val (`) they are words here
@@ -44,6 +52,8 @@ internal object PlaceholderWords {
     private val annotations = Regex("""\(?(@\w+(\.\w+)*(\(.*?\))?\s*)+""")
 
     // a run of blanks, a word, an operator the placeholders use, a number, or any other single character
+    private val functionCall = Regex("""(\.)?([A-Za-z_]\w*)(\(\)|\()?""")
+
     private val tokens = Regex("""\s+|!in|!is|[A-Za-z_]\w*|\?[.:]|->|\d+|.""")
 
     fun keyFor(placeholder: String, scheme: EditorColorsScheme): TextAttributesKey? {
@@ -58,8 +68,8 @@ internal object PlaceholderWords {
 
     private fun wordKey(word: String, scheme: EditorColorsScheme): TextAttributesKey? = when (word) {
         in keywords -> JavaHighlightingColors.KEYWORD
-        in functions -> withColour(scheme, functionKey(scheme))
-        in infixFunctions -> withColour(scheme, definedKey(scheme, CUSTOM_KOTLIN_INFIX_FUN) ?: functionKey(scheme))
+        in functions -> withColour(scheme, functionKey(scheme, word))
+        in infixFunctions -> withColour(scheme, definedKey(scheme, CUSTOM_KOTLIN_INFIX_FUN) ?: functionKey(scheme, word))
         "it" -> withColour(scheme, definedKey(scheme, KOTLIN_CLOSURE_DEFAULT_PARAMETER) ?: DefaultLanguageHighlighterColors.PARAMETER)
         else -> null
     }
@@ -77,7 +87,23 @@ internal object PlaceholderWords {
     fun segmentsFor(placeholder: String, scheme: EditorColorsScheme, inInterpolation: Boolean): List<PlaceholderSegment>? =
         templateSegments(placeholder, scheme, inInterpolation)
             ?: annotationInParameterList(placeholder, scheme)
+            ?: functionNameSegments(placeholder, scheme)
             ?: codeSegments(placeholder, scheme)
+
+    /** A folded call (`.isNullOrBlank()`, `copy(`): only the name takes the function colour, the dot and the brackets are punctuation as in real code. */
+    private fun functionNameSegments(placeholder: String, scheme: EditorColorsScheme): List<PlaceholderSegment>? {
+        val (dot, name, brackets) = functionCall.matchEntire(placeholder)?.destructured ?: return null
+        if (dot.isEmpty() && brackets.isEmpty()) {
+            return null
+        }
+        val nameKey = PlaceholderTokens.keyFor(placeholder, scheme, false) ?: return null
+        val pieces = SegmentBuilder()
+        fun punctuation(token: String) = PlaceholderTokens.keyFor(token, scheme, false) ?: HighlighterColors.TEXT
+        dot.forEach { char -> pieces.add(char.toString(), punctuation(char.toString())) }
+        pieces.add(name, nameKey)
+        brackets.forEach { char -> pieces.add(char.toString(), punctuation(char.toString())) }
+        return pieces.build()
+    }
 
     /** The `(` of the parameter list that the constraint folds swallow: `(@Min(1) ` is a plain bracket, then the annotations. */
     private fun annotationInParameterList(placeholder: String, scheme: EditorColorsScheme): List<PlaceholderSegment>? =
@@ -192,8 +218,12 @@ internal object PlaceholderWords {
     internal fun withColour(scheme: EditorColorsScheme, key: TextAttributesKey): TextAttributesKey =
         if (scheme.getAttributes(key)?.foregroundColor != null) key else HighlighterColors.TEXT
 
-    internal fun functionKey(scheme: EditorColorsScheme): TextAttributesKey =
-        definedKey(scheme, KOTLIN_EXTENSION_FUNCTION_CALL) ?: DefaultLanguageHighlighterColors.FUNCTION_CALL
+    /** A folded function [name] (`.isNullOrBlank()`, `copy(`, `maxOf`) takes the Kotlin extension colour only for a stdlib extension, else the Java method-call colour. */
+    internal fun functionKey(scheme: EditorColorsScheme, name: String): TextAttributesKey {
+        val bare = name.trim().removePrefix(".").substringBefore('(')
+        return definedKey(scheme, KOTLIN_EXTENSION_FUNCTION_CALL).takeIf { bare in kotlinExtensions }
+            ?: DefaultLanguageHighlighterColors.FUNCTION_CALL
+    }
 
     /** The key called [name] when [scheme] gives it a colour, directly or through its fallback; an unknown key has none. */
     internal fun definedKey(scheme: EditorColorsScheme, name: String): TextAttributesKey? =
