@@ -8,7 +8,7 @@ import com.intellij.openapi.editor.colors.TextAttributesKey
 
 /**
  * The editor colour of a fold placeholder that is one token of Kotlin-like code that [PlaceholderWords] does not cover:
- * an operator, a bracket, a number, a call or property name, a string-template entry. It is the colour the same token
+ * an operator, a bracket, a number, a call or property name, the placeholder of a string interpolation. It is the colour the same token
  * has in real source, so a folded line is not a patchwork of grey and coloured text.
  *
  * Only for placeholders of this plugin's own folds; a placeholder that mixes token kinds (`?.let { return it }`) has no
@@ -40,12 +40,10 @@ internal object PlaceholderTokens {
     private val nameOrCall = Regex("(\\.)?([A-Za-z_][A-Za-z0-9_]*)(\\(\\)|\\()?")
     private val punctuation = Regex("[(){}\\[\\];,]+")
 
-    private val templateEntries = Regex("(\\$\\{[^{}]*}|\\$[A-Za-z_][A-Za-z0-9_]*|\\$\\{?|})+")
-    private val aroundTemplateEntries = Regex("[()\";,.\\\\ ]")
-
     /**
-     * @param inInterpolation the fold is a string interpolation or a folded log message; only there `$`, `${` and `}`
-     * are template entries (a lone `}` is a lambda brace elsewhere)
+     * @param inInterpolation the fold is a string interpolation or a folded log message: its `$`, `${`, `}` and quotes are
+     * part of the string, so the placeholder is drawn as string (a lone `}` is a lambda brace elsewhere). A separate
+     * colour for the template entries needs a multi-colour placeholder painter.
      */
     fun keyFor(placeholder: String, scheme: EditorColorsScheme, inInterpolation: Boolean): TextAttributesKey? {
         if (dateLiteralPart.matches(placeholder)) {
@@ -54,19 +52,11 @@ internal object PlaceholderTokens {
         val text = placeholder.trim()
         return when {
             text.isEmpty() -> null
-            inInterpolation && ('$' in text || '"' in text || text == "}") -> templateOrString(text, scheme)
+            inInterpolation && ('$' in text || '"' in text || text == "}") ->
+                native(scheme, "KOTLIN_STRING", DefaultLanguageHighlighterColors.STRING)
             numberLiteral.matches(text) -> native(scheme, "KOTLIN_NUMBER", DefaultLanguageHighlighterColors.NUMBER)
             timeUnit.matches(text) -> native(scheme, "KOTLIN_EXTENSION_PROPERTY", DefaultLanguageHighlighterColors.INSTANCE_FIELD)
             else -> punctuationOrOperator(text, scheme) ?: nameKey(text, scheme)
-        }
-    }
-
-    private fun templateOrString(text: String, scheme: EditorColorsScheme): TextAttributesKey {
-        val withoutAround = text.replace(aroundTemplateEntries, "")
-        return if (withoutAround.isNotEmpty() && templateEntries.matches(withoutAround)) {
-            native(scheme, "KOTLIN_STRING_ESCAPE", DefaultLanguageHighlighterColors.VALID_STRING_ESCAPE)
-        } else {
-            native(scheme, "KOTLIN_STRING", DefaultLanguageHighlighterColors.STRING)
         }
     }
 

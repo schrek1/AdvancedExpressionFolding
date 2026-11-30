@@ -374,9 +374,8 @@ class PlaceholderColourTest : BaseTest() {
                     "} }",
             )
             val editor = fixture.editor
-            val templateEntry = DefaultLanguageHighlighterColors.VALID_STRING_ESCAPE
-            val methodCall = TextAttributesKey.find("JAVA_METHOD_CALL")
-            listOf(templateEntry, DefaultLanguageHighlighterColors.STRING, methodCall).forEachIndexed { index, key ->
+                        val methodCall = TextAttributesKey.find("JAVA_METHOD_CALL")
+            listOf(DefaultLanguageHighlighterColors.STRING, methodCall).forEachIndexed { index, key ->
                 editor.colorsScheme.setAttributes(key, TextAttributes(Color(0x20 * (index + 1), 0x80, 0x40), null, null, null, Font.PLAIN))
             }
             EditorTestUtil.buildInitialFoldingsInBackground(editor)
@@ -385,11 +384,11 @@ class PlaceholderColourTest : BaseTest() {
             // WHEN - the highlighters are synced with the collapsed folds
             VirtualLines.sync(editor)
 
-            // THEN - `$` is a template entry, the closing `")` is string, the getter's letter is a method call
+            // THEN - `$` and the closing `")` are string, the getter's letter is a method call
             val keyByPlaceholder = editor.foldingModel.allFoldRegions.filter { !it.isExpanded }.associate { fold ->
                 fold.placeholderText to keyOf(editor, fold)
             }
-            assertEquals(templateEntry, keyByPlaceholder["$"], "$keyByPlaceholder")
+            assertEquals(DefaultLanguageHighlighterColors.STRING, keyByPlaceholder["$"], "$keyByPlaceholder")
             assertEquals(DefaultLanguageHighlighterColors.STRING, keyByPlaceholder["\")"], "$keyByPlaceholder")
             assertEquals(methodCall, keyByPlaceholder["n"], "$keyByPlaceholder")
             // the text between the folds is not part of any placeholder highlighter

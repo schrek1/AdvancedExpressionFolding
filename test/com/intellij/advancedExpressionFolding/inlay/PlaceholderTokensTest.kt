@@ -66,25 +66,25 @@ class PlaceholderTokensTest : BaseTest() {
     @Test
     fun keyFor_kotlinKeyDefinedByScheme_kotlinKeyWins() {
         runInEdtAndWait {
-            // GIVEN - a scheme that colours the Kotlin safe-access, template-entry and brace keys
+            // GIVEN - a scheme that colours the Kotlin safe-access, string and brace keys
             val scheme = scheme()
             val safeAccess = TextAttributesKey.find("KOTLIN_SAFE_ACCESS")
-            val templateEntry = TextAttributesKey.find("KOTLIN_STRING_ESCAPE")
+            val stringKey = TextAttributesKey.find("KOTLIN_STRING")
             val braces = TextAttributesKey.find("KOTLIN_BRACES")
-            listOf(safeAccess, templateEntry, braces).forEachIndexed { index, key -> scheme.setAttributes(key, plain(0xa0 + index)) }
+            listOf(safeAccess, stringKey, braces).forEachIndexed { index, key -> scheme.setAttributes(key, plain(0xa0 + index)) }
 
             // WHEN - the colour keys are looked up
             val safeAccessKey = PlaceholderTokens.keyFor("?.", scheme, false)
-            val templateKey = PlaceholderTokens.keyFor("$", scheme, true)
+            val interpolationKey = PlaceholderTokens.keyFor("$", scheme, true)
             val bracesKey = PlaceholderTokens.keyFor(" { ", scheme, false)
 
             // THEN - the Kotlin keys are used
-            assertEquals(listOf(safeAccess, templateEntry, braces), listOf(safeAccessKey, templateKey, bracesKey))
+            assertEquals(listOf(safeAccess, stringKey, braces), listOf(safeAccessKey, interpolationKey, bracesKey))
         }
     }
 
     @Test
-    fun keyFor_templateEntriesOfAnInterpolation_templateEntryKey() {
+    fun keyFor_templateEntriesOfAnInterpolation_stringKeyLikeTheRestOfThePlaceholder() {
         runInEdtAndWait {
             // GIVEN - the `$`, `${` and `}` of an interpolated string, with the quote and parenthesis a fold may carry along
             val scheme = scheme()
@@ -93,8 +93,8 @@ class PlaceholderTokensTest : BaseTest() {
             // WHEN - their colour keys are looked up inside an interpolation
             val keys = keys(scheme, entries, inInterpolation = true)
 
-            // THEN - they take the template-entry key
-            assertEquals(List(entries.size) { DefaultLanguageHighlighterColors.VALID_STRING_ESCAPE }, keys)
+            // THEN - they take the string key; a separate template-entry colour needs a multi-colour placeholder painter
+            assertEquals(List(entries.size) { DefaultLanguageHighlighterColors.STRING }, keys)
         }
     }
 
