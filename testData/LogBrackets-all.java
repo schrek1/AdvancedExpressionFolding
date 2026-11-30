@@ -110,7 +110,7 @@ public class LogBrackets {
         log.info("Shop {} <fold text='${' expand='false'>" + </fold>1<fold text='}' expand='false'> + "</fold> stays", name);
     }</fold>
 
-   <fold text=' @Getter ' expand='false'> </fold>public static class Data <fold text='{...}' expand='true'>{
+    public static class Data <fold text='{...}' expand='true'>{
         private Data data;
         private String name;<fold text='' expand='false'>
 

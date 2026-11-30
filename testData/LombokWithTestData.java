@@ -1,6 +1,6 @@
 package data;
 
-<fold text='@Getter @With p' expand='false'>p</fold>ublic class LombokWithTestData {
+public class LombokWithTestData {
     LombokWithTestData data;
     boolean ok;<fold text='' expand='false'>
 

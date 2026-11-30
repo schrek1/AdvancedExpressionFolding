@@ -33,7 +33,7 @@ public class SingletonObjectTestData {
     }</fold>
 
     // Not folded: lazy initialization
-   <fold text=' @NoArgsConstructor(private) ' expand='false'> </fold>static class LazyCatalog <fold text='{...}' expand='true'>{
+    static class LazyCatalog <fold text='{...}' expand='true'>{
         private static LazyCatalog instance;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>private LazyCatalog() {}</fold>
@@ -47,7 +47,7 @@ public class SingletonObjectTestData {
     }</fold>
 
     // Not folded: no getter
-   <fold text=' @NoArgsConstructor(private) ' expand='false'> </fold>static class PublicInstance <fold text='{...}' expand='true'>{
+    static class PublicInstance <fold text='{...}' expand='true'>{
         public <fold text='const' expand='false'>static final</fold> PublicInstance INSTANCE =<fold text=' ::' expand='true'> </fold>new<fold text='' expand='true'> </fold><fold text='' expand='true'>PublicInstance</fold><fold text='' expand='true'>()</fold>;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>private PublicInstance() {}</fold>
@@ -69,7 +69,7 @@ public class SingletonObjectTestData {
     }</fold>
 
     // Not folded: the constructor is public
-   <fold text=' @NoArgsConstructor ' expand='false'> </fold>static class Config <fold text='{...}' expand='true'>{
+    static class Config <fold text='{...}' expand='true'>{
         private <fold text='const' expand='false'>static final</fold> Config DEFAULT =<fold text=' ::' expand='true'> </fold>new<fold text='' expand='true'> </fold><fold text='' expand='true'>Config</fold><fold text='' expand='true'>()</fold>;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public Config() {}</fold>
@@ -80,7 +80,7 @@ public class SingletonObjectTestData {
     }</fold>
 
     // Not folded: utility class without an instance
-   <fold text=' @UtilityClass ' expand='false'> </fold>static <fold text='' expand='false'>final</fold><fold text='' expand='false'> </fold>class Prices <fold text='{...}' expand='true'>{<fold text='' expand='false'>
+    static <fold text='' expand='false'>final</fold><fold text='' expand='false'> </fold>class Prices <fold text='{...}' expand='true'>{<fold text='' expand='false'>
         </fold><fold text='' expand='false'>private Prices()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
             </fold></fold><fold text='TODO' expand='false'>throw new UnsupportedOperationException</fold>()<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
         </fold>}</fold></fold>

@@ -2,17 +2,17 @@ package data;
 
 public class LombokBuilderTestData {
 
-    @Builder @RequiredArgsConstructor(package) static class Person {
+    static class Person {
         private final String name;
         private final int age;
     }
 
-    @Builder @AllArgsConstructor(package) public static class Order {
+    public static class Order {
         private String number;
         private long amount;
     }
 
-    @HasBuilder(Builder) @RequiredArgsConstructor(package) static class ValidatedStock {
+    static class ValidatedStock {
         private final String sku;
         private final int quantity;
 
@@ -43,7 +43,7 @@ public class LombokBuilderTestData {
         }
     }
 
-    @HasBuilder(Builder) @RequiredArgsConstructor(package) static class DefaultedStock {
+    static class DefaultedStock {
         private final String sku;
         private final int quantity;
 
@@ -71,7 +71,7 @@ public class LombokBuilderTestData {
         }
     }
 
-    @HasBuilder(Builder) @RequiredArgsConstructor(package) static class Shop {
+    static class Shop {
         private final String name;
         private final String city;
 

@@ -133,7 +133,7 @@ Child: {}
         return data;
     }</fold>
 
-   <fold text=' @Getter ' expand='false'> </fold>public static class Data <fold text='{...}' expand='true'>{
+    public static class Data <fold text='{...}' expand='true'>{
         private LogBrackets.Data data;
         private String name;<fold text='' expand='false'>
 

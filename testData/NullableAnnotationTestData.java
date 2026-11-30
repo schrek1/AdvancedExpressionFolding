@@ -103,7 +103,7 @@ public class NullableAnnotationTestData {
     public record UserDataRecord(<fold text='' expand='false'>@Nonnull</fold><fold text='' expand='false'> </fold>String<fold text='!! ' expand='false'> </fold>username, boolean active, <fold text='' expand='false'>@Nullable</fold><fold text='' expand='false'> </fold>String<fold text='? ' expand='false'> </fold>userIdentifier, <fold text='' expand='false'>@NotNull</fold><fold text='' expand='false'> </fold>String<fold text='!! ' expand='false'> </fold>username2) <fold text='{...}' expand='true'>{
     }</fold>
 
-   <fold text=' @Getter ' expand='false'> </fold>class GetterNullable <fold text='{...}' expand='true'>{
+    class GetterNullable <fold text='{...}' expand='true'>{
         NullableAnnotationTestData getterNullable;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'><fold text='' expand='false'>@Nullable</fold>
@@ -112,7 +112,7 @@ public class NullableAnnotationTestData {
         }</fold></fold>
     }</fold>
 
-   <fold text=' @Setter ' expand='false'> </fold>class SetterNullable <fold text='{...}' expand='true'>{
+    class SetterNullable <fold text='{...}' expand='true'>{
         NullableAnnotationTestData setterNullable;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public void setSetterNullable(<fold text='' expand='false'>@Nonnull</fold><fold text='' expand='false'> </fold>NullableAnnotationTestData<fold text='!! ' expand='false'> </fold>setterNullable) <fold text='{...}' expand='true'>{

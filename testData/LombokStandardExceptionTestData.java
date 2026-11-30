@@ -2,14 +2,14 @@ package data;
 
 public class LombokStandardExceptionTestData {
 
-   <fold text=' @StandardException ' expand='false'> </fold>public static class PaymentException extends RuntimeException <fold text='{...}' expand='true'>{<fold text='' expand='false'>
+    public static class PaymentException extends RuntimeException <fold text='{...}' expand='true'>{<fold text='' expand='false'>
         </fold><fold text='' expand='false'>public PaymentException() <fold text='{...}' expand='true'>{ super(); }</fold></fold><fold text='' expand='false'>
         </fold><fold text='' expand='false'>public PaymentException(String message) <fold text='{...}' expand='true'>{ super(message); }</fold></fold><fold text='' expand='false'>
         </fold><fold text='' expand='false'>public PaymentException(Throwable cause) <fold text='{...}' expand='true'>{ super(cause); }</fold></fold><fold text='' expand='false'>
         </fold><fold text='' expand='false'>public PaymentException(String message, Throwable cause) <fold text='{...}' expand='true'>{ super(message, cause); }</fold></fold>
     }</fold>
 
-   <fold text=' @StandardException @Serial ' expand='false'> </fold>public static class StockException extends Exception <fold text='{...}' expand='true'>{<fold text='' expand='false'>
+    public static class StockException extends Exception <fold text='{...}' expand='true'>{<fold text='' expand='false'>
         </fold><fold text='' expand='false'>private static final long serialVersionUID = 1L;</fold><fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public StockException() <fold text='{}' expand='true'>{
@@ -28,7 +28,7 @@ public class LombokStandardExceptionTestData {
         }</fold></fold>
     }</fold>
 
-   <fold text=' @StandardException ' expand='false'> </fold>public static class OrderException extends RuntimeException <fold text='{...}' expand='true'>{<fold text='' expand='false'>
+    public static class OrderException extends RuntimeException <fold text='{...}' expand='true'>{<fold text='' expand='false'>
         </fold><fold text='' expand='false'>public OrderException() <fold text='{...}' expand='true'>{ super(); }</fold></fold><fold text='' expand='false'>
         </fold><fold text='' expand='false'>public OrderException(String message) <fold text='{...}' expand='true'>{ super(message); }</fold></fold><fold text='' expand='false'>
         </fold><fold text='' expand='false'>public OrderException(Throwable cause) <fold text='{...}' expand='true'>{ super(cause); }</fold></fold><fold text='' expand='false'>
@@ -39,7 +39,7 @@ public class LombokStandardExceptionTestData {
         }</fold>
     }</fold>
 
-   <fold text=' @NoArgsConstructor ' expand='false'> </fold>public static class ShippingException extends RuntimeException <fold text='{...}' expand='true'>{<fold text='' expand='false'>
+    public static class ShippingException extends RuntimeException <fold text='{...}' expand='true'>{<fold text='' expand='false'>
         </fold><fold text='' expand='false'>public ShippingException() <fold text='{...}' expand='true'>{ super(); }</fold></fold>
         public ShippingException(String message) <fold text='{...}' expand='true'>{ super("Shipping failed: " + message); }</fold>
         public ShippingException(Throwable cause) <fold text='{...}' expand='true'>{ super(cause); }</fold>
@@ -51,14 +51,14 @@ public class LombokStandardExceptionTestData {
         public PartialException(String message, Throwable cause) <fold text='{...}' expand='true'>{ super(message, cause); }</fold>
     }</fold>
 
-   <fold text=' @NoArgsConstructor(protected) ' expand='false'> </fold>public static class InternalException extends RuntimeException <fold text='{...}' expand='true'>{<fold text='' expand='false'>
+    public static class InternalException extends RuntimeException <fold text='{...}' expand='true'>{<fold text='' expand='false'>
         </fold><fold text='' expand='false'>protected InternalException() <fold text='{...}' expand='true'>{ super(); }</fold></fold>
         protected InternalException(String message) <fold text='{...}' expand='true'>{ super(message); }</fold>
         protected InternalException(Throwable cause) <fold text='{...}' expand='true'>{ super(cause); }</fold>
         protected InternalException(String message, Throwable cause) <fold text='{...}' expand='true'>{ super(message, cause); }</fold>
     }</fold>
 
-   <fold text=' @NoArgsConstructor ' expand='false'> </fold>public static class CommentedException extends RuntimeException <fold text='{...}' expand='true'>{<fold text='' expand='false'>
+    public static class CommentedException extends RuntimeException <fold text='{...}' expand='true'>{<fold text='' expand='false'>
         </fold><fold text='' expand='false'>public CommentedException() <fold text='{...}' expand='true'>{ super(); }</fold></fold>
         public CommentedException(String message) <fold text='{...}' expand='true'>{
             // keep the message as it comes from the shop
@@ -68,14 +68,14 @@ public class LombokStandardExceptionTestData {
         public CommentedException(String message, Throwable cause) <fold text='{...}' expand='true'>{ super(message, cause); }</fold>
     }</fold>
 
-   <fold text=' @NoArgsConstructor ' expand='false'> </fold>public static class Notice <fold text='{...}' expand='true'>{<fold text='' expand='false'>
+    public static class Notice <fold text='{...}' expand='true'>{<fold text='' expand='false'>
         </fold><fold text='' expand='false'>public Notice() <fold text='{}' expand='true'>{ }</fold></fold>
         public Notice(String message) <fold text='{}' expand='true'>{ }</fold>
         public Notice(Throwable cause) <fold text='{}' expand='true'>{ }</fold>
         public Notice(String message, Throwable cause) <fold text='{}' expand='true'>{ }</fold>
     }</fold>
 
-   <fold text=' @NoArgsConstructor ' expand='false'> </fold>public static class PersonNotice extends Notice <fold text='{...}' expand='true'>{<fold text='' expand='false'>
+    public static class PersonNotice extends Notice <fold text='{...}' expand='true'>{<fold text='' expand='false'>
         </fold><fold text='' expand='false'>public PersonNotice() <fold text='{...}' expand='true'>{ super(); }</fold></fold>
         public PersonNotice(String message) <fold text='{...}' expand='true'>{ super(message); }</fold>
         public PersonNotice(Throwable cause) <fold text='{...}' expand='true'>{ super(cause); }</fold>

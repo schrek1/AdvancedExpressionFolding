@@ -14,7 +14,7 @@ public class LombokDirtyOffTestData {
             return dirty;
         }
 
-        @EqualsAndHashCode public class DirtyData {
+        public class DirtyData {
             boolean dirty;
             @Getter private boolean ok;
 
@@ -44,7 +44,7 @@ public class LombokDirtyOffTestData {
             this.dirty = dirty2;
         }
 
-        @Getter @EqualsAndHashCode public class DirtyData {
+        public class DirtyData {
             boolean dirty;
             @Setter private boolean ok;
 

@@ -7,7 +7,7 @@ import java.util.List;
 
 public class LombokUtilityClassTestData {
 
-    @UtilityClass public static class Money {
+    public static class Money {
         public final int SCALE = 2;
 
         public BigDecimal round(BigDecimal value) {
@@ -19,7 +19,7 @@ public class LombokUtilityClassTestData {
         }
     }
 
-    @UtilityClass static class StockLimits {
+    static class StockLimits {
         final int MAX_ITEMS = 100;
         private final int MIN_ITEMS = 1;
 
@@ -33,7 +33,7 @@ public class LombokUtilityClassTestData {
     }
 
     // singleton: an INSTANCE of its own type, left to the `object` folding
-    @NoArgsConstructor(private) public static final class OrderRegistry {
+    public static final class OrderRegistry {
         public static final OrderRegistry INSTANCE = new OrderRegistry();
         private static final List<String> orders = new ArrayList<>();
 

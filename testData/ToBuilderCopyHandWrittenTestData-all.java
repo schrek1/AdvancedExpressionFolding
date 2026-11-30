@@ -26,7 +26,7 @@ public class ToBuilderCopyHandWrittenTestData {
         </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>1L<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
     </fold>}</fold>
 
-   <fold text=' @HasBuilder(Builder) @RequiredArgsConstructor(package) ' expand='false'> </fold>static class Shipping <fold text='{...}' expand='true'>{
+    static class Shipping <fold text='{...}' expand='true'>{
         private final long shippedAt;
        <fold text=' @Getter ' expand='false'> </fold>private final long offeredTotal;
        <fold text=' @Getter ' expand='false'> </fold>private final long offeredFee;<fold text='' expand='false'>
@@ -64,7 +64,7 @@ public class ToBuilderCopyHandWrittenTestData {
         }</fold>
     }</fold>
 
-   <fold text=' @HasBuilder(Builder) @RequiredArgsConstructor(package) ' expand='false'> </fold>static class Order <fold text='{...}' expand='true'>{
+    static class Order <fold text='{...}' expand='true'>{
         private final Shipping shippingInfo;
         private final long totalAmount;
         private final long fee;

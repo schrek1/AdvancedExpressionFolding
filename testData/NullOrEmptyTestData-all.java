@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Optional;</fold>
 
 @SuppressWarnings("ALL")
-<fold text='@Getter p' expand='false'>p</fold>ublic class NullOrEmptyTestData {
+public class NullOrEmptyTestData {
     private String title;
     private List<String> tags;
 

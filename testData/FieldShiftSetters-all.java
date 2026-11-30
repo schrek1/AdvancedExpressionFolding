@@ -2,7 +2,7 @@ package data;
 
 import java.util.List;
 
-<fold text='@NoArgsConstructor @Getter p' expand='false'>p</fold>ublic class FieldShiftSetters {
+public class FieldShiftSetters {
    <fold text=' @Setter @Setter ' expand='false'> </fold>private String username;
    <fold text=' @Setter @With ' expand='false'> </fold>private boolean active;
    <fold text=' @Setter @With ' expand='false'> </fold>private String userIdentifier;
@@ -132,7 +132,7 @@ import java.util.List;
         </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>this.child<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
     </fold>}</fold></fold>
 
-   <fold text=' @NoArgsConstructor @Getter @Setter ' expand='false'> </fold>public static class UserData2 <fold text='{...}' expand='true'>{
+    public static class UserData2 <fold text='{...}' expand='true'>{
         private String username;
         private boolean active;
         private String userIdentifier;<fold text='' expand='false'>

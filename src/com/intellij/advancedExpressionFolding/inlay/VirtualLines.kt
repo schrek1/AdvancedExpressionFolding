@@ -57,6 +57,7 @@ object VirtualLines {
         val firstLineSuffix: VirtualLine?,
         val extraLastLine: VirtualLine?,
         val placeholderColour: TextAttributesKey?,
+        val aboveAt: Int?,
     )
 
     // written by the folding builder in a background read action, read on the EDT
@@ -74,6 +75,8 @@ object VirtualLines {
      * @param firstLineSuffix text drawn after the end of the line of the group's first region
      * @param extraLastLine line drawn below the group's last line, one indent right of the first line's column and
      * above [below] (e.g. `else -> return z` for text the group hides on the last line)
+     * @param aboveAt offset on the line that [above] is drawn over, in that line's column (default: the line of the
+     * group's first region); for text that belongs above a declaration whose own line holds no region
      */
     fun group(
         name: String,
@@ -85,8 +88,9 @@ object VirtualLines {
         firstLineSuffix: VirtualLine? = null,
         extraLastLine: VirtualLine? = null,
         placeholderColour: TextAttributesKey? = null,
+        aboveAt: Int? = null,
     ): FoldingGroup = FoldingGroup.newGroup(name).also {
-        specs[it] = Spec(above, below, lastLinePrefix, trailingLines, indent, firstLineSuffix, extraLastLine, placeholderColour)
+        specs[it] = Spec(above, below, lastLinePrefix, trailingLines, indent, firstLineSuffix, extraLastLine, placeholderColour, aboveAt)
     }
 
     /**
@@ -193,7 +197,16 @@ object VirtualLines {
                     codeStart(document.getLineStartOffset(line), document.getLineEndOffset(line), chars)
                 }
                 fun column(line: Int) = codeStarts[line]?.let { editor.offsetToLogicalPosition(it).column } ?: 0
-                spec.above?.let { wanted += LineRenderer(document.getLineStartOffset(firstLine), it, true, column(firstLine)) }
+                spec.above?.let {
+                    val aboveLine = spec.aboveAt?.let { offset -> document.getLineNumber(offset.coerceIn(0, document.textLength)) } ?: firstLine
+                    val aboveColumn = if (aboveLine == firstLine) {
+                        column(firstLine)
+                    } else {
+                        codeStart(document.getLineStartOffset(aboveLine), document.getLineEndOffset(aboveLine), chars)
+                            ?.let { start -> editor.offsetToLogicalPosition(start).column } ?: 0
+                    }
+                    wanted += LineRenderer(document.getLineStartOffset(aboveLine), it, true, aboveColumn)
+                }
                 spec.extraLastLine?.let {
                     wanted += LineRenderer(
                         document.getLineEndOffset(lastLine), it, false, column(firstLine), extraIndent = true, priority = 1,

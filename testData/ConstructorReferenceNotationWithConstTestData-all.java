@@ -77,7 +77,7 @@ public class ConstructorReferenceNotationWithConstTestData {
         private <fold text='const' expand='false'>static final</fold> ConstClass DEFAULT =<fold text=' ::' expand='true'> </fold>new<fold text='' expand='true'> </fold><fold text='' expand='true'>ConstClass</fold><fold text='' expand='true'>()</fold>;
     }</fold>
 
-   <fold text=' @NoArgsConstructor @AllArgsConstructor ' expand='false'> </fold>static class ConstClass <fold text='{...}' expand='true'>{
+    static class ConstClass <fold text='{...}' expand='true'>{
         boolean ok;
        <fold text=' @ToString.Include ' expand='false'> </fold>String string;<fold text='' expand='false'>
 

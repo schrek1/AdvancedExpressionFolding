@@ -52,7 +52,7 @@ public class OverrideHideTestData {
         double calculatePerimeter();
     }</fold>
 
-   <fold text=' @AllArgsConstructor @ToString @EqualsAndHashCode ' expand='false'> </fold>class Circle implements Shape <fold text='{...}' expand='true'>{
+    class Circle implements Shape <fold text='{...}' expand='true'>{
         private double radius;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public Circle(double radius)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
