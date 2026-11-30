@@ -3,6 +3,21 @@ package data;
 import java.util.*;
 
 public class MapAndEmptyCollectionLiteralsTestData {
+    static final Map<String, String> PARAMS = <fold text='[' expand='false'>Map.of(</fold>
+        "amount"<fold text=':' expand='false'>,</fold> "1250 USDC",
+        "rate"<fold text=':' expand='false'>,</fold> "1 USDC ~ 1 USDC",
+        "entity"<fold text=':' expand='false'>,</fold> "SHOP_LTD"<fold text='' expand='false'>);</fold>
+
+    static final Map<String, Integer> LIMITS = <fold text='[' expand='false'>Map.of(</fold>
+        "cpu"<fold text=':' expand='false'>,</fold> 4,
+        "ram"<fold text=':' expand='false'>,</fold> 16
+    <fold text=']' expand='false'>)</fold>;
+
+    static final List<String> CURRENCIES = <fold text='[' expand='false'>List.of(</fold>
+        "USDC",
+        "USDT",
+        "EURC"<fold text='' expand='false'>);</fold>
+
     public static void main(String[] args) <fold text='{...}' expand='true'>{
         Map<String, Integer> limits = <fold text='[' expand='false'>Map.of(</fold>"cpu"<fold text=':' expand='false'>,</fold> 4, "ram"<fold text=':' expand='false'>,</fold> 16<fold text=']' expand='false'>)</fold>;
         System.out.println(limits);

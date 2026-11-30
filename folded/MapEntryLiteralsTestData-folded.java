@@ -23,6 +23,10 @@ public class MapEntryLiteralsTestData {
             "ram": 16
         ];
         System.out.println(wrapped);
+        Map<String, Integer> glued = [
+            "cpu": 4,
+            "ram": 16
+        System.out.println(glued);
 
         // not folded: a map built from an existing entry array
         Map.Entry<String, Integer>[] prepared = new Map.Entry[0];

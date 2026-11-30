@@ -25,25 +25,19 @@ class MapLiteral(
         if (items.isEmpty()) {
             return arrayOf(FoldingDescriptor(element.node, textRange, group, "[:]"))
         }
-        val descriptors = mutableListOf(
-            FoldingDescriptor(
-                element.node,
-                TextRange.create(textRange.startOffset, items.first().textRange.startOffset),
-                group,
-                "["
-            )
-        )
+        val first = items.first().textRange
+        val last = items.last().textRange
+        val multiLine = multiLineBrackets(document, first, last, "[", MapLiteral::class.java.name)
+        val descriptors = (multiLine ?: listOf(
+            FoldingDescriptor(element.node, TextRange.create(textRange.startOffset, first.startOffset), group, "["),
+            FoldingDescriptor(element.node, TextRange.create(last.endOffset, textRange.endOffset), group, "]"),
+        )).toMutableList()
+        val bracketGroup = descriptors.first().group
         val text = document.charsSequence
         items.chunked(2).forEach { (key, value) ->
             val comma = (key.textRange.endOffset until value.textRange.startOffset).first { text[it] == ',' }
-            descriptors += FoldingDescriptor(element.node, TextRange.create(comma, comma + 1), group, ":")
+            descriptors += FoldingDescriptor(element.node, TextRange.create(comma, comma + 1), bracketGroup, ":")
         }
-        descriptors += FoldingDescriptor(
-            element.node,
-            TextRange.create(items.last().textRange.endOffset, textRange.endOffset),
-            group,
-            "]"
-        )
         items.filter { it.supportsFoldRegions(document, this) }.forEach { item ->
             descriptors += item.buildFoldRegions(item.element, document, this)
         }

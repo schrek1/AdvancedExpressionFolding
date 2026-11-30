@@ -23,6 +23,10 @@ public class MapEntryLiteralsTestData {
             <fold text='' expand='false'>Map.entry(</fold>"ram"<fold text=':' expand='false'>,</fold> 16<fold text='' expand='false'>)</fold>
         <fold text=']' expand='false'>)</fold>;
         System.out.println(wrapped);
+        Map<String, Integer> glued = <fold text='[' expand='false'>Map.ofEntries(</fold>
+            <fold text='' expand='false'>Map.entry(</fold>"cpu"<fold text=':' expand='false'>,</fold> 4<fold text='' expand='false'>)</fold>,
+            <fold text='' expand='false'>Map.entry(</fold>"ram"<fold text=':' expand='false'>,</fold> 16<fold text='' expand='false'>)</fold><fold text='' expand='false'>);</fold>
+        System.out.println(glued);
 
         // not folded: a map built from an existing entry array
         Map.Entry<String, Integer>[] prepared = new Map.Entry[0];
