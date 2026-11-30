@@ -86,7 +86,7 @@ public class OptionalTestData {
         </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>null<fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
     </fold>}</fold>
 
-   <fold text=' @Getter @Setter ' expand='false'> </fold>static class Data <fold text='{...}' expand='true'>{
+    static class Data <fold text='{...}' expand='true'>{
         Data data;
         boolean ok;
 

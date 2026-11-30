@@ -63,7 +63,7 @@ public class BuilderNamedArgumentsTestData {
         <fold text='val' expand='false'>Order</fold> tracked = Order.builder().setTracking("T-1").build();
     }</fold>
 
-   <fold text=' @HasBuilder @RequiredArgsConstructor(package) ' expand='false'> </fold>static class Person <fold text='{...}' expand='true'>{
+    static class Person <fold text='{...}' expand='true'>{
        <fold text=' @Getter ' expand='false'> </fold>private final String name;
         private final int age;
         private final Person manager;<fold text='' expand='false'>
@@ -121,7 +121,7 @@ public class BuilderNamedArgumentsTestData {
         }</fold>
     }</fold>
 
-   <fold text=' @HasBuilder @RequiredArgsConstructor(package) ' expand='false'> </fold>static class Order <fold text='{...}' expand='true'>{
+    static class Order <fold text='{...}' expand='true'>{
         private final int id;
         private final String note;
         private final Payment payment;<fold text='' expand='false'>
@@ -171,7 +171,7 @@ public class BuilderNamedArgumentsTestData {
         }</fold>
     }</fold>
 
-   <fold text=' @HasBuilder @RequiredArgsConstructor(package) ' expand='false'> </fold>static class Payment <fold text='{...}' expand='true'>{
+    static class Payment <fold text='{...}' expand='true'>{
         private final String fixedInfo;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>Payment(String fixedInfo)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>

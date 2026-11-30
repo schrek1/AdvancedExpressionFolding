@@ -85,14 +85,14 @@ public class NullableAnnotationTestData {
     public record UserDataRecord(String!! username, boolean active, String? userIdentifier, String!! username2) {
     }
 
-    @Getter class GetterNullable {
+    class GetterNullable {
         NullableAnnotationTestData getterNullable;
         public NullableAnnotationTestData? getGetterNullable() {
             return getterNullable;
         }
     }
 
-    @Setter class SetterNullable {
+    class SetterNullable {
         NullableAnnotationTestData setterNullable;
     }
 

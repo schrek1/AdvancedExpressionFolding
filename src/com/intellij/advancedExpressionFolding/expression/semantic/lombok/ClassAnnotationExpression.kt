@@ -1,7 +1,10 @@
 package com.intellij.advancedExpressionFolding.expression.semantic.lombok
 
 import com.intellij.advancedExpressionFolding.expression.Expression
+import com.intellij.advancedExpressionFolding.inlay.VirtualLine
+import com.intellij.advancedExpressionFolding.inlay.VirtualLines
 import com.intellij.advancedExpressionFolding.processor.asInstance
+import com.intellij.ide.highlighter.JavaHighlightingColors
 import com.intellij.lang.folding.FoldingDescriptor
 import com.intellij.openapi.editor.Document
 import com.intellij.openapi.editor.FoldingGroup
@@ -19,26 +22,38 @@ open class ClassAnnotationExpression(
     internal val elementsToFold: List<PsiElement?>,
     private val additionalExpression: Expression? = null,
     private val group: FoldingGroup? = null,
-
+    private val annotationAboveDeclaration: Boolean = false,
     ) : Expression(element, element.textRange) {
     override fun supportsFoldRegions(document: Document, parent: Expression?): Boolean {
         return true
     }
 
     override fun buildFoldRegions(element: PsiElement, document: Document, parent: Expression?): Array<FoldingDescriptor> {
-        val group = group ?: run {
-            FoldingGroup.newGroup(this::class.java.name)
-        }
-        val foldingDescriptors = (elementsToFold
-            .asSequence()
+        val hidden = elementsToFold
             .filterNotNull()
             .filter {
                 !it.textRange.isEmpty
             }.filterNot {
                 it.node == null
-            }.map {
-                fold(it, it.textRange, "", group)
-            } + addAnnotation(element, document, group))
+            }
+        val foldOn = findAnnotationFoldOnElement(element)
+        val annotations = customClassAnnotations.joinToString(" ")
+        // The line above the declaration exists only while a fold of the group is collapsed, so a group that hides
+        // nothing (`@Builder` on a hand-written builder) keeps its inline placeholder.
+        val ownLine = annotationAboveDeclaration && hidden.isNotEmpty()
+        val group = group ?: if (ownLine) {
+            VirtualLines.group(
+                this::class.java.name,
+                above = VirtualLine(listOf(annotations to JavaHighlightingColors.ANNOTATION_NAME_ATTRIBUTES)),
+                below = null,
+                indent = VirtualLines.Indent.NONE,
+                aboveAt = foldOn.textRange.startOffset,
+            )
+        } else {
+            FoldingGroup.newGroup(this::class.java.name)
+        }
+        val foldingDescriptors = (hidden.asSequence().map { fold(it, it.textRange, "", group) } +
+            listOfNotNull(if (ownLine) null else addAnnotation(foldOn, annotations, document, group)))
             .let { sequence ->
                 additionalExpression?.let {
                     sequence.plus(it.buildFoldRegions(element, document, parent))
@@ -48,11 +63,9 @@ open class ClassAnnotationExpression(
     }
 
 
-    private fun addAnnotation(clazzOrField: PsiElement, document: Document, group: FoldingGroup): FoldingDescriptor {
-        val foldOn = findAnnotationFoldOnElement(clazzOrField)
+    private fun addAnnotation(foldOn: PsiElement, annotations: String, document: Document, group: FoldingGroup): FoldingDescriptor {
         val start = foldOn.textRange.startOffset
         val text = document.text
-        val annotations = customClassAnnotations.joinToString(" ")
         // An indented declaration lets the label replace the space before the keyword, so the keyword keeps its
         // syntax colour. At column 0 only a line break precedes it, which cannot be folded without joining lines.
         if (start > 0 && (text[start - 1] == ' ' || text[start - 1] == '	')) {

@@ -51,7 +51,7 @@ public class SetterApplyBlockTestData {
         noArguments.setR</fold>etries<fold text=' = ' expand='false'>(</fold>4);
     }</fold>
 
-   <fold text=' @NoArgsConstructor(package) @Getter ' expand='false'> </fold>static class Client <fold text='{...}' expand='true'>{
+    static class Client <fold text='{...}' expand='true'>{
         private String name;
        <fold text=' @Setter ' expand='false'> </fold>private int timeout;
        <fold text=' @Setter ' expand='false'> </fold>private int retries;<fold text='' expand='false'>

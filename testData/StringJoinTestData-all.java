@@ -3,7 +3,7 @@ package data;
 import <fold text='...' expand='false'>java.util.List;
 import java.util.Set;</fold>
 
-<fold text='@Getter p' expand='false'>p</fold>ublic class StringJoinTestData {
+public class StringJoinTestData {
 
     private <fold text='const' expand='false'>static final </fold><fold text='' expand='false'>String</fold> SEPARATOR = " | ";
 

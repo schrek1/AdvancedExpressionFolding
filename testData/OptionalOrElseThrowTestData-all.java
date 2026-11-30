@@ -101,7 +101,7 @@ public class OptionalOrElseThrowTestData {
         </fold>}</fold>
     }</fold>
 
-   <fold text=' @NoArgsConstructor(package) ' expand='false'> </fold>static class NotFoundException extends RuntimeException <fold text='{...}' expand='true'>{<fold text='' expand='false'>
+    static class NotFoundException extends RuntimeException <fold text='{...}' expand='true'>{<fold text='' expand='false'>
         </fold><fold text='' expand='false'>NotFoundException() <fold text='{}' expand='true'>{
         }</fold></fold>
 

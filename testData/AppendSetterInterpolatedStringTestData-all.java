@@ -1,6 +1,6 @@
 package data;
 
-<fold text='@Setter p' expand='false'>p</fold>ublic class AppendSetterInterpolatedStringTestData {
+public class AppendSetterInterpolatedStringTestData {
     private String name;
 
     public static void main(String[] args) <fold text='{...}' expand='true'>{

@@ -2,7 +2,7 @@ package data;
 
 public class LombokBuilderTestData {
 
-   <fold text=' @Builder @RequiredArgsConstructor(package) ' expand='false'> </fold>static class Person <fold text='{...}' expand='true'>{
+    static class Person <fold text='{...}' expand='true'>{
         private final String name;
         private final int age;<fold text='' expand='false'>
 
@@ -35,7 +35,7 @@ public class LombokBuilderTestData {
         }</fold></fold>
     }</fold>
 
-   <fold text=' @Builder @AllArgsConstructor(package) ' expand='false'> </fold>public static class Order <fold text='{...}' expand='true'>{
+    public static class Order <fold text='{...}' expand='true'>{
         private String number;
         private long amount;<fold text='' expand='false'>
 
@@ -71,7 +71,7 @@ public class LombokBuilderTestData {
         }</fold></fold>
     }</fold>
 
-   <fold text=' @HasBuilder(Builder) @RequiredArgsConstructor(package) ' expand='false'> </fold>static class ValidatedStock <fold text='{...}' expand='true'>{
+    static class ValidatedStock <fold text='{...}' expand='true'>{
         private final String sku;
         private final int quantity;<fold text='' expand='false'>
 
@@ -107,7 +107,7 @@ public class LombokBuilderTestData {
         }</fold>
     }</fold>
 
-   <fold text=' @HasBuilder(Builder) @RequiredArgsConstructor(package) ' expand='false'> </fold>static class DefaultedStock <fold text='{...}' expand='true'>{
+    static class DefaultedStock <fold text='{...}' expand='true'>{
         private final String sku;
         private final int quantity;<fold text='' expand='false'>
 
@@ -140,7 +140,7 @@ public class LombokBuilderTestData {
         }</fold>
     }</fold>
 
-   <fold text=' @HasBuilder(Builder) @RequiredArgsConstructor(package) ' expand='false'> </fold>static class Shop <fold text='{...}' expand='true'>{
+    static class Shop <fold text='{...}' expand='true'>{
         private final String name;
         private final String city;<fold text='' expand='false'>
 

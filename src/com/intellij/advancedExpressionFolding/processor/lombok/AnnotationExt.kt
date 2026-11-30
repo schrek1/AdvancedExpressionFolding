@@ -54,7 +54,7 @@ object AnnotationExt {
             val notPureSuffix = createNotPureSuffix(hidingAnnotation)
             val args = argsAsString(hidingAnnotation)
             hidingAnnotation.classAnnotation.annotation + notPureSuffix + args
-        }, elementsToFold)
+        }, elementsToFold, annotationAboveDeclaration = true)
         return classLevelAnnotations
     }
 

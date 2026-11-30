@@ -9,6 +9,9 @@ interface LombokFoldingTest : FoldingTestSection {
     fun lombokTestData() = testCase.runFoldingTest(foldingState()::lombok)
 
     @Test
+    fun classAnnotationLineTestData() = testCase.runFoldingTest(foldingState()::lombok)
+
+    @Test
     fun lombokUsageTestData() = testCase.runFoldingTest(foldingState()::lombok)
 
     @Test

@@ -7,7 +7,7 @@ import java.util.List;</fold>
 
 public class LombokUtilityClassTestData {
 
-   <fold text=' @UtilityClass ' expand='false'> </fold>public static <fold text='' expand='false'>final</fold><fold text='' expand='false'> </fold>class Money <fold text='{...}' expand='true'>{
+    public static <fold text='' expand='false'>final</fold><fold text='' expand='false'> </fold>class Money <fold text='{...}' expand='true'>{
         public <fold text='' expand='false'>static</fold><fold text='' expand='false'> </fold>final int SCALE = 2;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>private Money()<fold text=' { ' expand='false'> {
@@ -23,7 +23,7 @@ public class LombokUtilityClassTestData {
         }</fold>
     }</fold>
 
-   <fold text=' @UtilityClass ' expand='false'> </fold>static <fold text='' expand='false'>final</fold><fold text='' expand='false'> </fold>class StockLimits <fold text='{...}' expand='true'>{
+    static <fold text='' expand='false'>final</fold><fold text='' expand='false'> </fold>class StockLimits <fold text='{...}' expand='true'>{
         <fold text='' expand='false'>static</fold><fold text='' expand='false'> </fold>final int MAX_ITEMS = 100;
         private <fold text='' expand='false'>static</fold><fold text='' expand='false'> </fold>final int MIN_ITEMS = 1;<fold text='' expand='false'>
 
@@ -40,7 +40,7 @@ public class LombokUtilityClassTestData {
     }</fold>
 
     // singleton: an INSTANCE of its own type, left to the `object` folding
-   <fold text=' @NoArgsConstructor(private) ' expand='false'> </fold>public static final class OrderRegistry <fold text='{...}' expand='true'>{
+    public static final class OrderRegistry <fold text='{...}' expand='true'>{
         public static final OrderRegistry INSTANCE = new OrderRegistry();
         private static final List<String> orders = new ArrayList<>();<fold text='' expand='false'>
 

@@ -50,7 +50,7 @@ public class TimeParseLiteralTestData {
         <fold text='' expand='false'>        .build(</fold>)<fold text='' expand='false'>;</fold>
     }</fold>
 
-   <fold text=' @Builder @RequiredArgsConstructor(package) ' expand='false'> </fold>static class Event <fold text='{...}' expand='true'>{
+    static class Event <fold text='{...}' expand='true'>{
         private final OffsetDateTime createdAt;
         private final Duration timeout;<fold text='' expand='false'>
 

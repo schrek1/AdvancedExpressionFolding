@@ -1,6 +1,6 @@
 package data;
 
-@Getter @With public class LombokWithTestData {
+public class LombokWithTestData {
     LombokWithTestData data;
     boolean ok;
 

@@ -64,7 +64,7 @@ public class LogFoldingKeepMessageTextTestData {
         </fold>}</fold>
     }</fold>
 
-   <fold text=' @Getter ' expand='false'> </fold>public static class Rule <fold text='{...}' expand='true'>{
+    public static class Rule <fold text='{...}' expand='true'>{
         private boolean active;<fold text='' expand='false'>
 
         </fold><fold text='' expand='false'>public boolean isActive()<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
