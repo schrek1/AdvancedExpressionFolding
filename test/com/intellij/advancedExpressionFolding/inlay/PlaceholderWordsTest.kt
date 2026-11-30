@@ -269,6 +269,10 @@ class PlaceholderWordsTest : BaseTest() {
                 ),
                 " -> return" to listOf(" -> " to operator, "return" to keyword),
                 "val (" to listOf("val " to keyword, "(" to parentheses),
+                ".apply {" to listOf("." to DefaultLanguageHighlighterColors.DOT, "apply " to function, "{" to braces),
+                " ?: throw " to listOf(" ?: " to operator, "throw " to keyword),
+                "?: error" to listOf("?: " to operator, "error" to function),
+                ") step " to listOf(") " to parentheses, "step " to function),
                 "default const" to listOf("default const" to keyword),
                 " rethrow as " to listOf(" rethrow as " to keyword),
             )
