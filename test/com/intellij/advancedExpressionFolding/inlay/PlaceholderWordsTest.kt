@@ -78,18 +78,26 @@ class PlaceholderWordsTest : BaseTest() {
     }
 
     @Test
-    fun keyFor_stdlibFunctionWords_kotlinExtensionCallKeyWhenSchemeDefinesItElseFunctionCall() {
+    fun keyFor_stdlibFunctionWords_kotlinKeyForExtensionsJavaCallKeyForTopLevelFunctions() {
         runInEdtAndWait {
-            // GIVEN - a scheme that gives the Kotlin extension-call key its own attributes
+            // GIVEN - a scheme that gives the Kotlin extension-call key and the Java call key their own attributes
             val scheme = scheme()
             val kotlinKey = TextAttributesKey.find("KOTLIN_EXTENSION_FUNCTION_CALL")
+            scheme.setAttributes(DefaultLanguageHighlighterColors.FUNCTION_CALL, TextAttributes(Color(0x44, 0x55, 0x66), null, null, null, Font.PLAIN))
             scheme.setAttributes(kotlinKey, TextAttributes(Color(0x11, 0x22, 0x33), null, null, null, Font.PLAIN))
 
             // WHEN - the function words are looked up
-            val keys = listOf("repeat", "let", "with", "run", "apply", "also", "lazy").map { PlaceholderWords.keyFor(it, scheme) }
+            val extensions = listOf("let", "with", "run", "apply", "also", "repeat", "lazy").associateWith { PlaceholderWords.keyFor(it, scheme) }
 
-            // THEN - they take that key
-            assertEquals(List(7) { kotlinKey }, keys)
+            // THEN - the stdlib extensions take the Kotlin key, the top-level functions the Java method-call key
+            assertEquals(
+                mapOf(
+                    "let" to kotlinKey, "run" to kotlinKey, "apply" to kotlinKey, "also" to kotlinKey,
+                    "with" to DefaultLanguageHighlighterColors.FUNCTION_CALL, "repeat" to DefaultLanguageHighlighterColors.FUNCTION_CALL,
+                    "lazy" to DefaultLanguageHighlighterColors.FUNCTION_CALL,
+                ),
+                extensions,
+            )
         }
     }
 

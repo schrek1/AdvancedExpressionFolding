@@ -33,6 +33,14 @@ internal object PlaceholderWords {
         "return", "case", "default", "as", "rethrow",
     )
     private val functions = setOf("repeat", "let", "with", "run", "apply", "also", "lazy", "error")
+
+    // stdlib extension functions: only these are real Kotlin extensions and keep its colour; members (`copy(`) and
+    // top-level functions (`maxOf`, `require`, `TODO`) read as the Java method calls around them
+    private val kotlinExtensions = setOf(
+        "let", "run", "apply", "also", "any", "all", "none", "first", "last",
+        "lowercase", "uppercase", "isNotEmpty", "isNullOrEmpty", "isNullOrBlank", "isNotBlank",
+        "toInt", "toLong", "toDouble", "toFloat", "toShort", "toByte", "toBoolean", "toList", "toSet",
+    )
     private val infixFunctions = setOf("step", "downTo", "until")
 
     // alone they are painted by their own fold group (`varKeywordColour`); only inside a longer placeholder (`val (`) they are words here
@@ -58,8 +66,8 @@ internal object PlaceholderWords {
 
     private fun wordKey(word: String, scheme: EditorColorsScheme): TextAttributesKey? = when (word) {
         in keywords -> JavaHighlightingColors.KEYWORD
-        in functions -> withColour(scheme, functionKey(scheme))
-        in infixFunctions -> withColour(scheme, definedKey(scheme, CUSTOM_KOTLIN_INFIX_FUN) ?: functionKey(scheme))
+        in functions -> withColour(scheme, functionKey(scheme, word))
+        in infixFunctions -> withColour(scheme, definedKey(scheme, CUSTOM_KOTLIN_INFIX_FUN) ?: functionKey(scheme, word))
         "it" -> withColour(scheme, definedKey(scheme, KOTLIN_CLOSURE_DEFAULT_PARAMETER) ?: DefaultLanguageHighlighterColors.PARAMETER)
         else -> null
     }
@@ -192,8 +200,12 @@ internal object PlaceholderWords {
     internal fun withColour(scheme: EditorColorsScheme, key: TextAttributesKey): TextAttributesKey =
         if (scheme.getAttributes(key)?.foregroundColor != null) key else HighlighterColors.TEXT
 
-    internal fun functionKey(scheme: EditorColorsScheme): TextAttributesKey =
-        definedKey(scheme, KOTLIN_EXTENSION_FUNCTION_CALL) ?: DefaultLanguageHighlighterColors.FUNCTION_CALL
+    /** A folded function [name] (`.isNullOrBlank()`, `copy(`, `maxOf`) takes the Kotlin extension colour only for a stdlib extension, else the Java method-call colour. */
+    internal fun functionKey(scheme: EditorColorsScheme, name: String): TextAttributesKey {
+        val bare = name.trim().removePrefix(".").substringBefore('(')
+        return definedKey(scheme, KOTLIN_EXTENSION_FUNCTION_CALL).takeIf { bare in kotlinExtensions }
+            ?: DefaultLanguageHighlighterColors.FUNCTION_CALL
+    }
 
     /** The key called [name] when [scheme] gives it a colour, directly or through its fallback; an unknown key has none. */
     internal fun definedKey(scheme: EditorColorsScheme, name: String): TextAttributesKey? =

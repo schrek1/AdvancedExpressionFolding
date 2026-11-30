@@ -88,7 +88,7 @@ internal object PlaceholderTokens {
             return null // coloured, when the option is on, by the declaration's own fold
         }
         if (text in functionWords) {
-            return PlaceholderWords.withColour(scheme, PlaceholderWords.functionKey(scheme))
+            return PlaceholderWords.withColour(scheme, PlaceholderWords.functionKey(scheme, text))
         }
         val (dot, name, parenthesis) = nameOrCall.matchEntire(text)?.destructured ?: return accessorLetter(text, scheme)
         return when {
@@ -96,7 +96,7 @@ internal object PlaceholderTokens {
             dot.isEmpty() && parenthesis.isEmpty() && name.length > 1 && name.first().isUpperCase() ->
                 PlaceholderWords.withColour(scheme, DefaultLanguageHighlighterColors.CLASS_NAME)
             dot.isNotEmpty() || parenthesis.isNotEmpty() ->
-                PlaceholderWords.withColour(scheme, PlaceholderWords.functionKey(scheme))
+                PlaceholderWords.withColour(scheme, PlaceholderWords.functionKey(scheme, name))
             else -> accessor(scheme)
         }
     }

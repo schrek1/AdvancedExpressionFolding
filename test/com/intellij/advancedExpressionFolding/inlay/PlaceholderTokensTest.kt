@@ -149,20 +149,23 @@ class PlaceholderTokensTest : BaseTest() {
     }
 
     @Test
-    fun keyFor_calls_functionKeyWithOrWithoutLeadingDot() {
+    fun keyFor_calls_javaCallKeyForMembersAndTopLevelFunctionsKotlinKeyForStdlibExtensions() {
         runInEdtAndWait {
-            // GIVEN - Kotlin stdlib calls as folds print them
+            // GIVEN - a scheme with distinct attributes for the Kotlin extension key and the Java call key
             val scheme = scheme()
-            val calls = listOf(
-                "lowercase", "maxOf", "require", "check", "error", "assert", "TODO", "any", "copy(", "arrayOf(", "sqrt(",
-                ".isNullOrBlank()", ".toInt()", ".getFirst", ".last()", "data()", "require(!",
-            )
+            val kotlinKey = TextAttributesKey.find("KOTLIN_EXTENSION_FUNCTION_CALL")
+            scheme.setAttributes(DefaultLanguageHighlighterColors.FUNCTION_CALL, TextAttributes(Color(0x44, 0x55, 0x66), null, null, null, Font.PLAIN))
+            scheme.setAttributes(kotlinKey, TextAttributes(Color(0x11, 0x22, 0x33), null, null, null, Font.PLAIN))
+            val extensions = listOf("lowercase", "any", ".isNullOrBlank()", ".isNullOrEmpty()", ".toInt()", ".isNotEmpty()", ".last()")
+            val javaCalls = listOf("maxOf", "require", "check", "error", "assert", "TODO", "copy(", "arrayOf(", "sqrt(", ".getFirst", "data()", "require(!")
 
             // WHEN - their colour keys are looked up
-            val keys = keys(scheme, calls)
+            val extensionKeys = keys(scheme, extensions)
+            val javaCallKeys = keys(scheme, javaCalls)
 
-            // THEN - all take the function-call key
-            assertEquals(List(calls.size) { DefaultLanguageHighlighterColors.FUNCTION_CALL }, keys)
+            // THEN - stdlib extensions are gold, members and top-level functions take the Java method-call key
+            assertEquals(List(extensions.size) { kotlinKey }, extensionKeys)
+            assertEquals(List(javaCalls.size) { DefaultLanguageHighlighterColors.FUNCTION_CALL }, javaCallKeys)
         }
     }
 
