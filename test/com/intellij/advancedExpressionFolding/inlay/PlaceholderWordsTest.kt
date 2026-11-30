@@ -27,7 +27,7 @@ class PlaceholderWordsTest : BaseTest() {
         runInEdtAndWait {
             // GIVEN - placeholders that are one keyword, alone or padded the way operators are folded
             val scheme = scheme()
-            val keywords = listOf("const", "is", "!is", " in ", "!in", "if", "else", "when", "for", "null", "this", "object", "by")
+            val keywords = listOf("const", "is", "!is", " in ", "!in", "if", "else", "when", "for", "null", "this", "object", "by", "case", "default")
 
             // WHEN - their colour keys are looked up
             val keys = keywords.map { word -> PlaceholderWords.keyFor(word, scheme) }
@@ -38,11 +38,25 @@ class PlaceholderWordsTest : BaseTest() {
     }
 
     @Test
+    fun keyFor_severalKeywordsInARow_oneKeywordKeySoTheFoldNeedsNoSplit() {
+        runInEdtAndWait {
+            // GIVEN - the placeholders of `static final` and of an enum constant that read as two keywords
+            val scheme = scheme()
+
+            // WHEN - their colour keys are looked up
+            val keys = listOf("default const", "default econst").map { placeholder -> PlaceholderWords.keyFor(placeholder, scheme) }
+
+            // THEN - both take the Java keyword key
+            assertEquals(listOf(JavaHighlightingColors.KEYWORD, JavaHighlightingColors.KEYWORD), keys)
+        }
+    }
+
+    @Test
     fun keyFor_placeholderWithMoreThanTheWord_hasNoColour() {
         runInEdtAndWait {
             // GIVEN - placeholders that carry other text, or are a word that is also a property name
             val scheme = scheme()
-            val placeholders = listOf("default const", " by lazy ", " ?: throw ", " !in banned", "val (", "data", "index", "?.let { return it }", "")
+            val placeholders = listOf(" by lazy ", " ?: throw ", " !in banned", "val (", "data", "index", "?.let { return it }", "")
 
             // WHEN / THEN - none of them gets a colour
             placeholders.forEach { placeholder -> assertNull(PlaceholderWords.keyFor(placeholder, scheme), "'$placeholder'") }

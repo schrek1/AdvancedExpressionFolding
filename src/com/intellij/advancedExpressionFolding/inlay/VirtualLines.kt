@@ -1,12 +1,15 @@
 package com.intellij.advancedExpressionFolding.inlay
 
+import com.intellij.advancedExpressionFolding.isAdvancedExpressionFoldingGroup
 import com.intellij.advancedExpressionFolding.settings.AdvancedExpressionFoldingSettings
 import com.intellij.application.options.CodeStyle
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.editor.Editor
 import com.intellij.openapi.editor.EditorCustomElementRenderer
+import com.intellij.openapi.editor.FoldRegion
 import com.intellij.openapi.editor.FoldingGroup
 import com.intellij.openapi.editor.Inlay
+import com.intellij.openapi.editor.colors.EditorColorsScheme
 import com.intellij.openapi.editor.colors.EditorFontType
 import com.intellij.openapi.editor.colors.TextAttributesKey
 import com.intellij.openapi.editor.ex.FoldingListener
@@ -219,15 +222,30 @@ object VirtualLines {
                 }
             }
         if (foldedWordColoursOn()) {
+            // a group that colours its own placeholder (`val`, `var`) is not coloured a second time
+            val colouredRanges = wanted.filterIsInstance<PlaceholderColour>().mapTo(mutableSetOf()) { it.start to it.end }
             editor.foldingModel.allFoldRegions
-                .filter { it.isValid && !it.isExpanded }
+                .filter { it.isValid && !it.isExpanded && (it.startOffset to it.endOffset) !in colouredRanges }
                 .forEach { region ->
-                    PlaceholderWords.keyFor(region.placeholderText, editor.colorsScheme)
+                    (PlaceholderWords.keyFor(region.placeholderText, editor.colorsScheme) ?: tokenKey(region, editor.colorsScheme))
                         ?.let { key -> wanted += PlaceholderColour(region.startOffset, region.endOffset, key) }
                 }
         }
         return wanted
     }
+
+    /** The key of an operator, bracket, name or template entry; only this plugin's own folds, never the platform's or another plugin's. */
+    private fun tokenKey(region: FoldRegion, scheme: EditorColorsScheme): TextAttributesKey? {
+        if (!region.isAdvancedExpressionFoldingGroup) {
+            return null
+        }
+        val group = region.group.toString()
+        val inInterpolation = INTERPOLATION_GROUPS.any { name -> name in group }
+        return PlaceholderTokens.keyFor(region.placeholderText, scheme, inInterpolation)
+    }
+
+    // the folds whose `$`, `${` and `}` are string-template entries
+    private val INTERPOLATION_GROUPS = listOf("InterpolatedString", "LoggerBracket")
 
     private fun foldedWordColoursOn(): Boolean {
         val state = AdvancedExpressionFoldingSettings.getInstance().state
@@ -239,9 +257,22 @@ object VirtualLines {
             .filter { it.getUserData(PLACEHOLDER_COLOUR) != null }
 
     private fun addPlaceholderHighlighter(editor: Editor, colour: PlaceholderColour) {
-        val highlighter = editor.markupModel.addRangeHighlighter(
-            colour.key, colour.start, colour.end, HighlighterLayer.ADDITIONAL_SYNTAX, HighlighterTargetArea.EXACT_RANGE,
-        ) as RangeHighlighterEx
+        // the editor merges a highlighter's attributes into the folded-text ones: a key that carries its own background
+        // or effect (plain text has the editor background) would replace the grey box, so only its foreground is taken
+        val attributes = editor.colorsScheme.getAttributes(colour.key)
+        val created = if (attributes != null && attributes.backgroundColor == null && attributes.effectColor == null) {
+            editor.markupModel.addRangeHighlighter(
+                colour.key, colour.start, colour.end, HighlighterLayer.ADDITIONAL_SYNTAX, HighlighterTargetArea.EXACT_RANGE,
+            )
+        } else {
+            val foregroundOnly = TextAttributes(
+                attributes?.foregroundColor ?: editor.colorsScheme.defaultForeground, null, null, null, attributes?.fontType ?: Font.PLAIN,
+            )
+            editor.markupModel.addRangeHighlighter(
+                colour.start, colour.end, HighlighterLayer.ADDITIONAL_SYNTAX, foregroundOnly, HighlighterTargetArea.EXACT_RANGE,
+            )
+        }
+        val highlighter = created as RangeHighlighterEx
         // the editor takes the placeholder's colour from highlighters inside the region that stay visible when folded
         highlighter.isVisibleIfFolded = true
         highlighter.putUserData(PLACEHOLDER_COLOUR, colour.key)
