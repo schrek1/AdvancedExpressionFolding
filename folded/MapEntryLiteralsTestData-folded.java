@@ -29,4 +29,34 @@ public class MapEntryLiteralsTestData {
         Map<String, Integer> fromArray = Map.ofEntries(prepared);
         System.out.println(fromArray);
     }
+
+    interface Config {
+    }
+
+    interface Options {
+        Set<String> excluded();
+    }
+
+    static <T> T runTask(java.util.function.Supplier<T> task) {
+        return task.get();
+    }
+
+    static String process(String key, Integer value, Config config, Set<String> excluded, int[] coefficients) {
+        return key + value;
+    }
+
+    static void collect(
+        List<Map.Entry<String, String>> results,
+        Map.Entry<String, Integer> item,
+        Config config,
+        Options options,
+        int[] coefficients
+    ) {
+        // not folded: an entry spanning several lines would read as `}:` with the value alone on the next line
+        results.add(Map.entry(
+            runTask(
+                () -> process(item.getKey(), item.getValue(), config,
+                    options.excluded(), coefficients)),
+            item.getKey()));
+    }
 }

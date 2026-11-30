@@ -29,4 +29,34 @@ public class MapEntryLiteralsTestData {
         <fold text='val' expand='false'>Map<String, Integer></fold> fromArray = Map.ofEntries(prepared);
         <fold text='' expand='false'>System.out.</fold>println(fromArray);
     }</fold>
+
+    interface Config <fold text='{...}' expand='true'>{
+    }</fold>
+
+    interface Options <fold text='{...}' expand='true'>{
+        Set<String> excluded();
+    }</fold>
+
+    static <T> T runTask(java.util.function.Supplier<T> task)<fold text=' { ' expand='false'> {<fold text=' ' expand='true'>
+        </fold></fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>task<fold text='' expand='false'>.get()</fold><fold text='' expand='true'>;</fold><fold text=' ' expand='true'><fold text=' }' expand='false'>
+    </fold>}</fold>
+
+    static String process(String key, Integer value, Config config, Set<String> excluded, int[] coefficients) <fold text='{...}' expand='true'>{<fold text=' ' expand='true'>
+        </fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>key + value<fold text='' expand='true'>;</fold><fold text=' ' expand='true'>
+    </fold>}</fold>
+
+    static void collect(
+        List<Map.Entry<String, String>> results,
+        Map.Entry<String, Integer> item,
+        Config config,
+        Options options,
+        int[] coefficients
+    ) <fold text='{...}' expand='true'>{
+        // not folded: an entry spanning several lines would read as `}:` with the value alone on the next line
+        results<fold text=' += ' expand='false'>.add(</fold>Map.entry(
+            runTask<fold text=' {' expand='false'>(
+                () -></fold> process(item.<fold text='k' expand='false'>getK</fold>ey<fold text='' expand='false'>()</fold>, item.<fold text='v' expand='false'>getV</fold>alue<fold text='' expand='false'>()</fold>, config,
+                    options.excluded(), coefficients)<fold text=' }' expand='false'>)</fold>,
+            item.<fold text='k' expand='false'>getK</fold>ey<fold text='' expand='false'>()</fold>)<fold text='' expand='false'>)</fold>;
+    }</fold>
 }
