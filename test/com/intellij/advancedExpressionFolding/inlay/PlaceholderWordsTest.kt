@@ -22,6 +22,20 @@ class PlaceholderWordsTest : BaseTest() {
         return fixture.editor.colorsScheme
     }
 
+    /** Every key the pieces use gets its own colour, so no two neighbouring pieces are joined and each key is the one painted. */
+    private fun schemeWithDistinctColours(): EditorColorsScheme {
+        val scheme = scheme()
+        listOf(
+            DefaultLanguageHighlighterColors.PARENTHESES, DefaultLanguageHighlighterColors.BRACES, DefaultLanguageHighlighterColors.BRACKETS,
+            DefaultLanguageHighlighterColors.COMMA, DefaultLanguageHighlighterColors.DOT, DefaultLanguageHighlighterColors.OPERATION_SIGN,
+            DefaultLanguageHighlighterColors.FUNCTION_CALL, DefaultLanguageHighlighterColors.PARAMETER, DefaultLanguageHighlighterColors.STRING,
+            DefaultLanguageHighlighterColors.VALID_STRING_ESCAPE,
+        ).forEachIndexed { index, key ->
+            scheme.setAttributes(key, TextAttributes(Color(0x10 + 0x14 * index, 0x30, 0x90 - 0x08 * index), null, null, null, Font.PLAIN))
+        }
+        return scheme
+    }
+
     @Test
     fun keyFor_exactKeywordWord_javaKeywordKeyEvenWithPaddingSpaces() {
         runInEdtAndWait {
@@ -142,7 +156,7 @@ class PlaceholderWordsTest : BaseTest() {
             val scheme = scheme()
             val annotations = listOf(
                 "@Getter", "@Setter ", "@Getter @Setter", "@Constructor(private)", "@Constructor(4-3,protected) ",
-                "@Getter(wrapper, lazy)", "(@Min(1) ", " @NotBlank ", "@SneakyThrows(IllegalArgumentException)", "@Min(1)", "@Size(min = 4, max = 12)",
+                "@Getter(wrapper, lazy)", " @NotBlank ", "@SneakyThrows(IllegalArgumentException)", "@Min(1)", "@Size(min = 4, max = 12)",
                 "@HasBuilder(ClassWithBuilder) @Getter @Setter @Serial ",
             )
 
@@ -163,6 +177,122 @@ class PlaceholderWordsTest : BaseTest() {
 
             // WHEN / THEN - none of them gets a colour
             placeholders.forEach { placeholder -> assertNull(PlaceholderWords.keyFor(placeholder, scheme), "'$placeholder'") }
+        }
+    }
+
+    @Test
+    fun segmentsFor_annotationInParameterList_plainBracketThenAnnotation() {
+        runInEdtAndWait {
+            // GIVEN - the constraint fold that swallows the parameter list's `(`
+            val scheme = schemeWithDistinctColours()
+
+            // WHEN - the pieces are looked up
+            val segments = PlaceholderWords.segmentsFor("(@Min(1) ", scheme, inInterpolation = false)
+
+            // THEN - the bracket is a bracket, the annotations are annotation-coloured
+            assertEquals(
+                listOf("(" to DefaultLanguageHighlighterColors.PARENTHESES, "@Min(1) " to JavaHighlightingColors.ANNOTATION_NAME_ATTRIBUTES),
+                segments,
+            )
+        }
+    }
+
+    @Test
+    fun segmentsFor_templateFragments_entriesInEntryColourStringTextInStringColour() {
+        runInEdtAndWait {
+            // GIVEN - fragments of interpolated strings and logger folds
+            val scheme = schemeWithDistinctColours()
+            val entry = DefaultLanguageHighlighterColors.VALID_STRING_ESCAPE
+            val string = DefaultLanguageHighlighterColors.STRING
+            val text = HighlighterColors.TEXT
+            val parentheses = DefaultLanguageHighlighterColors.PARENTHESES
+            val expected = mapOf(
+                "$" to listOf("$" to entry),
+                "\${" to listOf("\${" to entry),
+                ", Age: $" to listOf(", Age: " to string, "$" to entry),
+                "\"$" to listOf("\"" to string, "$" to entry),
+                "(\"$" to listOf("(" to parentheses, "\"" to string, "$" to entry),
+                "\$name" to listOf("$" to entry, "name" to text),
+                "\${data.name}" to listOf("\${" to entry, "data.name" to text, "}" to entry),
+                "}, log:\${" to listOf("}" to entry, ", log:" to string, "\${" to entry),
+                "}    $\")" to listOf("}" to entry, "    $\"" to string, ")" to parentheses),
+                "\\\"$" to listOf("\\\"" to string, "$" to entry),
+                "})\"" to listOf("}" to entry, ")\"" to string),
+                "} (\${" to listOf("}" to entry, " (" to string, "\${" to entry),
+            )
+
+            // WHEN / THEN - each fragment is cut where the token class changes, and no character is lost
+            expected.forEach { (placeholder, pieces) ->
+                assertEquals(pieces, PlaceholderWords.segmentsFor(placeholder, scheme, inInterpolation = true), "'$placeholder'")
+            }
+        }
+    }
+
+    @Test
+    fun segmentsFor_closingBraceAlone_templateEntryOnlyInAnInterpolation() {
+        runInEdtAndWait {
+            // GIVEN - a lone `}` and a `}"`: a lambda brace in most folds, the end of a template entry in an interpolation
+            val scheme = schemeWithDistinctColours()
+
+            // WHEN / THEN - only the interpolation cuts them into template pieces
+            assertNull(PlaceholderWords.segmentsFor("}", scheme, inInterpolation = false))
+            assertNull(PlaceholderWords.segmentsFor("}\"", scheme, inInterpolation = false))
+            assertEquals(
+                listOf("}" to DefaultLanguageHighlighterColors.VALID_STRING_ESCAPE, "\"" to DefaultLanguageHighlighterColors.STRING),
+                PlaceholderWords.segmentsFor("}\"", scheme, inInterpolation = true),
+            )
+        }
+    }
+
+    @Test
+    fun segmentsFor_codeFragments_eachTokenInItsRealCodeColour() {
+        runInEdtAndWait {
+            // GIVEN - the keyword-and-punctuation placeholders of the Kotlin-style folds
+            val scheme = schemeWithDistinctColours()
+            val keyword = JavaHighlightingColors.KEYWORD
+            val function = PlaceholderWords.keyFor("let", scheme)!!
+            val closureParameter = PlaceholderWords.keyFor("it", scheme)!!
+            val parentheses = DefaultLanguageHighlighterColors.PARENTHESES
+            val operator = DefaultLanguageHighlighterColors.OPERATION_SIGN
+            val braces = DefaultLanguageHighlighterColors.BRACES
+            val expected = mapOf(
+                "if (" to listOf("if " to keyword, "(" to parentheses),
+                " if (" to listOf(" if " to keyword, "(" to parentheses),
+                " ?: return null" to listOf(" ?: " to operator, "return null" to keyword),
+                "?.let { return it }" to listOf(
+                    "?." to operator, "let " to function, "{ " to braces, "return " to keyword, "it " to closureParameter, "}" to braces,
+                ),
+                " by lazy " to listOf(" by " to keyword, "lazy " to function),
+                "(key, value) in" to listOf(
+                    "(" to parentheses, "key" to DefaultLanguageHighlighterColors.LOCAL_VARIABLE, ", " to DefaultLanguageHighlighterColors.COMMA,
+                    "value" to DefaultLanguageHighlighterColors.LOCAL_VARIABLE, ") " to parentheses, "in" to keyword,
+                ),
+                " -> return" to listOf(" -> " to operator, "return" to keyword),
+                "val (" to listOf("val " to keyword, "(" to parentheses),
+                "default const" to listOf("default const" to keyword),
+                " rethrow as " to listOf(" rethrow as " to keyword),
+            )
+
+            // WHEN / THEN - each placeholder is cut where the token class changes, and no character is lost
+            expected.forEach { (placeholder, pieces) ->
+                val segments = PlaceholderWords.segmentsFor(placeholder, scheme, inInterpolation = false)
+                assertEquals(pieces, segments, "'$placeholder'")
+                assertEquals(placeholder, segments!!.joinToString(separator = "") { it.first })
+            }
+        }
+    }
+
+    @Test
+    fun segmentsFor_operandCopiedIntoThePlaceholderOrBareDeclarationWord_hasNoPieces() {
+        runInEdtAndWait {
+            // GIVEN - placeholders that carry a source expression, a word it does not know, or a word coloured by its own fold group
+            val scheme = scheme()
+            val placeholders = listOf(" in admins", " !in banned", "Customer(String name, int age)", "' = 10,'", "val", "var", "?:", " ", "}", " }")
+
+            // WHEN / THEN - none of them is painted piece by piece
+            placeholders.forEach { placeholder ->
+                assertNull(PlaceholderWords.segmentsFor(placeholder, scheme, inInterpolation = false), "'$placeholder'")
+            }
         }
     }
 }

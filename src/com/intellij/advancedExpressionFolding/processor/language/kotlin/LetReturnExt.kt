@@ -114,7 +114,7 @@ object LetReturnExt : IKotlinLanguageState by State()(), IExpressionCollapseStat
         } else {
             ElvisReturnNull(
                 element, element.textRange,
-                declarationRange, letRange, foldVariable, varKeywordColour
+                declarationRange, letRange, foldVariable
             )
         }
     }

@@ -42,9 +42,9 @@ public class NullCheckJumpTestData {
     }</fold>
 
     String returnNull(Repository repository, long id) <fold text='{...}' expand='true'>{
-        <fold text='val' expand='false'>Order</fold> order = repository.find(id)<fold text=' ?: ' expand='false'>;
-        if (order == null) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
-            </fold>return null<fold text='' expand='false'>;
+        <fold text='val' expand='false'>Order</fold> order = repository.find(id)<fold text=' ?: return null' expand='false'>;
+        if (order == null) <fold text='{...}' expand='true'>{
+            return null;
         }</fold></fold>
         return order.label();
     }</fold>

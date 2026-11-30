@@ -11,6 +11,7 @@ import com.intellij.openapi.editor.colors.EditorColors
 import com.intellij.openapi.editor.colors.TextAttributesKey
 import com.intellij.openapi.editor.ex.FoldingModelEx
 import com.intellij.openapi.editor.ex.RangeHighlighterEx
+import com.intellij.openapi.editor.ex.util.EditorUtil
 import com.intellij.openapi.editor.markup.TextAttributes
 import com.intellij.testFramework.EditorTestUtil
 import com.intellij.testFramework.runInEdtAndWait
@@ -20,6 +21,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.awt.Color
 import java.awt.Font
+import java.awt.Rectangle
 import java.awt.image.BufferedImage
 
 class PlaceholderColourTest : BaseTest() {
@@ -37,6 +39,8 @@ class PlaceholderColourTest : BaseTest() {
 
     private companion object {
         const val GLYPH_COLOUR_TOLERANCE = 40
+        val DISTINCT_KEYWORD = Color(0xcc, 0x78, 0x32)
+        const val PLUGIN_GROUP = "com.intellij.advancedExpressionFolding.PlaceholderColourTest"
         val QUICK_RETURN_SOURCE = """
             class Order { String label() { return "x"; } }
             class Shop {
@@ -149,46 +153,51 @@ class PlaceholderColourTest : BaseTest() {
     }
 
     @Test
-    fun sync_quickReturnNull_returnNullInKeywordColourAndElvisStaysGrey() {
+    fun sync_quickReturnNull_oneFoldWithReturnNullInKeywordColourAndElvisNotGrey() {
         runInEdtAndWait {
-            // GIVEN - a null guard folded into `?: return null`, collapsed
-            assignState(state::kotlinQuickReturn, state::varKeywordColour)
+            // GIVEN - a null guard folded into `?: return null`, collapsed, with the word colours on
+            assignState(state::kotlinQuickReturn, state::foldedWordColours)
             fixture.configureByText("Shop.java", QUICK_RETURN_SOURCE)
             val editor = fixture.editor
             EditorTestUtil.buildInitialFoldingsInBackground(editor)
             setExpanded(editor, false)
-            val elvisFold = declarationFolds(editor).singleOrNull { it.placeholderText == " ?: " }
-                ?: error("no ' ?: ' fold in ${declarationFolds(editor).map { it.placeholderText }}")
-            val returnNull = editor.document.text.indexOf("return null;")
+            VirtualLines.sync(editor)
+            val guard = declarationFolds(editor).singleOrNull { it.placeholderText == " ?: return null" }
+                ?: error("no ' ?: return null' fold in ${declarationFolds(editor).map { it.placeholderText }}")
+            val charWidth = EditorUtil.getPlainSpaceWidth(editor)
+            editor.colorsScheme.setAttributes(JavaHighlightingColors.KEYWORD, TextAttributes(DISTINCT_KEYWORD, null, null, null, Font.PLAIN))
 
             // WHEN - the editor is painted
-            val keyword = editor.colorsScheme.getAttributes(JavaHighlightingColors.KEYWORD).foregroundColor.rgb
+            val keyword = DISTINCT_KEYWORD.rgb
             val foldedGrey = editor.colorsScheme.getAttributes(EditorColors.FOLDED_TEXT_ATTRIBUTES).foregroundColor.rgb
-            val elvisColours = pixelCounts(editor, elvisFold)
-            val returnNullColours = pixelCounts(
-                editor, elvisFold, editor.offsetToXY(returnNull).x, editor.offsetToXY(returnNull + "return null".length).x,
-            )
+            val start = editor.offsetToXY(guard.startOffset).x
+            val elvis = pixelCounts(editor, guard, start, start + 4 * charWidth)
+            val returnNull = pixelCounts(editor, guard, start + 4 * charWidth, editor.offsetToXY(guard.endOffset).x)
 
-            // THEN - `?:` is grey, the real `return null` is keyword-coloured
-            assertTrue(elvisColours.near(foldedGrey) > elvisColours.near(keyword), "elvis not grey: $elvisColours")
-            assertTrue(returnNullColours.near(keyword) > returnNullColours.near(foldedGrey), "return null not keyword: $returnNullColours")
+            // THEN - `return null` is keyword-coloured, and neither it nor `?:` is the grey of folded text
+            assertTrue(returnNull.near(keyword) > 0, "return null not keyword: $returnNull")
+            assertEquals(0, returnNull.near(foldedGrey), "return null still grey: $returnNull")
+            assertEquals(0, elvis.near(keyword), "elvis took the keyword colour: $elvis")
+            assertEquals(0, elvis.near(foldedGrey), "elvis still grey: $elvis")
         }
     }
 
     @Test
-    fun foldedText_colourOptionOff_quickReturnStaysOneFold() {
+    fun foldedText_colourOptionOff_quickReturnIsOneGreyFold() {
         runInEdtAndWait {
-            // GIVEN - the same null guard with the colour option off
+            // GIVEN - the same null guard with the word colours off
             assignState(state::kotlinQuickReturn)
             fixture.configureByText("Shop.java", QUICK_RETURN_SOURCE)
             val editor = fixture.editor
             EditorTestUtil.buildInitialFoldingsInBackground(editor)
 
-            // WHEN - the folds are collapsed
+            // WHEN - the folds are collapsed and synced
             setExpanded(editor, false)
+            VirtualLines.sync(editor)
 
-            // THEN - `?: return null` is one placeholder, as before
+            // THEN - `?: return null` is one placeholder and nothing paints it
             assertEquals(listOf(" ?: return null"), declarationFolds(editor).map(FoldRegion::getPlaceholderText))
+            assertEquals(0, editor.markupModel.allHighlighters.count { PlaceholderPainter.segmentsOf(it) != null })
         }
     }
 
@@ -386,11 +395,11 @@ class PlaceholderColourTest : BaseTest() {
             // WHEN - the highlighters are synced with the collapsed folds
             VirtualLines.sync(editor)
 
-            // THEN - `$` and the closing `")` are string, the getter's letter is a method call
+            // THEN - `$` is a template entry, the closing `")` is string, the getter's letter is a method call
             val keyByPlaceholder = editor.foldingModel.allFoldRegions.filter { !it.isExpanded }.associate { fold ->
                 fold.placeholderText to keyOf(editor, fold)
             }
-            assertEquals(DefaultLanguageHighlighterColors.STRING, keyByPlaceholder["$"], "$keyByPlaceholder")
+            assertEquals(DefaultLanguageHighlighterColors.VALID_STRING_ESCAPE, keyByPlaceholder["$"], "$keyByPlaceholder")
             assertEquals(DefaultLanguageHighlighterColors.STRING, keyByPlaceholder["\")"], "$keyByPlaceholder")
             assertEquals(methodCall, keyByPlaceholder["n"], "$keyByPlaceholder")
             // the text between the folds is not part of any placeholder highlighter
@@ -555,6 +564,99 @@ class PlaceholderColourTest : BaseTest() {
     }
 
     @Test
+    fun paint_annotationInParameterList_bracketPlainAndAnnotationYellow() {
+        runInEdtAndWait {
+            // GIVEN - a collapsed `(@Min(1) ` placeholder with the word colours on
+            val (editor, fold) = foldedLine("(@Min(1) ")
+            val charWidth = EditorUtil.getPlainSpaceWidth(editor)
+            val annotation = editor.colorsScheme.getAttributes(JavaHighlightingColors.ANNOTATION_NAME_ATTRIBUTES).foregroundColor.rgb
+
+            // WHEN - the editor is painted
+            val start = editor.offsetToXY(fold.startOffset).x
+            val bracket = pixelCounts(editor, fold, start, start + charWidth)
+            val annotations = pixelCounts(editor, fold, start + charWidth, editor.offsetToXY(fold.endOffset).x)
+
+            // THEN - the `(` has no annotation colour, the rest has
+            assertEquals(0, bracket.near(annotation), "bracket took the annotation colour: $bracket")
+            assertTrue(annotations.near(annotation) > 0, "annotation not painted: $annotations")
+        }
+    }
+
+    @Test
+    fun paint_templateFragment_entryInEntryColourTextInStringColour() {
+        runInEdtAndWait {
+            // GIVEN - a collapsed `", Age: $` fragment of an interpolated string
+            val (editor, fold) = foldedLine("\", Age: $")
+            val charWidth = EditorUtil.getPlainSpaceWidth(editor)
+            val entry = editor.colorsScheme.getAttributes(DefaultLanguageHighlighterColors.VALID_STRING_ESCAPE).foregroundColor.rgb
+            val string = editor.colorsScheme.getAttributes(DefaultLanguageHighlighterColors.STRING).foregroundColor.rgb
+
+            // WHEN - the editor is painted
+            val start = editor.offsetToXY(fold.startOffset).x
+            val text = pixelCounts(editor, fold, start, start + 8 * charWidth)
+            val dollar = pixelCounts(editor, fold, start + 8 * charWidth, editor.offsetToXY(fold.endOffset).x)
+
+            // THEN - the text is string-coloured, the `$` entry-coloured
+            assertTrue(text.near(string) > 0, "text not string-coloured: $text")
+            assertEquals(0, text.near(entry), "text took the entry colour: $text")
+            assertTrue(dollar.near(entry) > 0, "dollar not entry-coloured: $dollar")
+            assertEquals(0, dollar.near(string), "dollar took the string colour: $dollar")
+        }
+    }
+
+    @Test
+    fun paint_ifOfSingleExpressionBody_keywordBoldBracketPlain() {
+        runInEdtAndWait {
+            // GIVEN - a collapsed `if (` placeholder and a scheme with bold keywords
+            val (editor, fold) = foldedLine("if (", keywordBold = true)
+            val charWidth = EditorUtil.getPlainSpaceWidth(editor)
+            val keywordAttributes = editor.colorsScheme.getAttributes(JavaHighlightingColors.KEYWORD)
+            val keyword = keywordAttributes.foregroundColor.rgb
+            val start = editor.offsetToXY(fold.startOffset).x
+
+            // WHEN - the editor is painted, and the same keyword is painted regular
+            val keywordCell = pixelCounts(editor, fold, start, start + 2 * charWidth)
+            val bracketCell = pixelCounts(editor, fold, start + 3 * charWidth, editor.offsetToXY(fold.endOffset).x)
+            val boldInk = keywordCell.near(keyword)
+            editor.colorsScheme.setAttributes(
+                JavaHighlightingColors.KEYWORD, TextAttributes(keywordAttributes.foregroundColor, null, null, null, Font.PLAIN),
+            )
+            val regularInk = pixelCounts(editor, fold, start, start + 2 * charWidth).near(keyword)
+
+            // THEN - `if` is keyword-coloured and bolder than regular, the `(` is hardly keyword-coloured at all
+            assertTrue(boldInk > regularInk && regularInk > 0, "if not bold: bold=$boldInk regular=$regularInk")
+            assertTrue(bracketCell.near(keyword) * 10 < boldInk, "bracket took the keyword colour: $bracketCell")
+        }
+    }
+
+    @Test
+    fun paint_mixedPlaceholder_boxAndItsEdgeStayTheEditorsAndItsOwnTextIsHidden() {
+        runInEdtAndWait {
+            // GIVEN - a collapsed mixed placeholder, painted by the editor alone (no highlighter) and then with the painter
+            val (editor, fold) = foldedLine("(@Min(1) ")
+            editor.markupModel.allHighlighters.filterIsInstance<RangeHighlighterEx>()
+                .filter { PlaceholderPainter.segmentsOf(it) != null }
+                .forEach(editor.markupModel::removeHighlighter)
+            val editorOnly = render(editor)
+            VirtualLines.sync(editor)
+
+            // WHEN - the editor is painted with the painter
+            val withPainter = render(editor)
+
+            // THEN - the box edge (outline or underline of folded text) is the editor's, its grey text is gone, the segments are painted
+            val box = cell(editor, fold)
+            val edge = box.edgePixels()
+            assertEquals(edge.map { (x, y) -> editorOnly.getRGB(x, y) }, edge.map { (x, y) -> withPainter.getRGB(x, y) })
+            val foldedGrey = editor.colorsScheme.getAttributes(EditorColors.FOLDED_TEXT_ATTRIBUTES).foregroundColor.rgb
+            val annotation = editor.colorsScheme.getAttributes(JavaHighlightingColors.ANNOTATION_NAME_ATTRIBUTES).foregroundColor.rgb
+            val greyInk = editorOnly.countNear(box, foldedGrey)
+            assertTrue(greyInk > 0, "editor did not paint its grey text")
+            assertTrue(withPainter.countNear(box, foldedGrey) * 10 < greyInk, "the editor's grey text shows through")
+            assertTrue(withPainter.countNear(box, annotation) > 0, "annotation segment not painted")
+        }
+    }
+
+    @Test
     fun uninstall_colouredFolds_removesTheHighlighters() {
         runInEdtAndWait {
             // GIVEN - collapsed declaration folds with their keyword highlighters
@@ -567,6 +669,47 @@ class PlaceholderColourTest : BaseTest() {
             // THEN - no highlighter is left
             assertEquals(0, keywordHighlighters(editor).size)
         }
+    }
+
+    /** One line of `a`s with its first 20 characters collapsed to [placeholder], the word colours on. */
+    private fun foldedLine(placeholder: String, keywordBold: Boolean = false): Pair<Editor, FoldRegion> {
+        assignState(state::foldedWordColours)
+        fixture.configureByText("Shop.java", "a".repeat(40))
+        val editor = fixture.editor
+        // a colour far from black antialiasing, so a pixel near it is the keyword's
+        editor.colorsScheme.setAttributes(
+            JavaHighlightingColors.KEYWORD, TextAttributes(DISTINCT_KEYWORD, null, null, null, if (keywordBold) Font.BOLD else Font.PLAIN),
+        )
+        val foldingModel = editor.foldingModel as FoldingModelEx
+        foldingModel.runBatchFoldingOperation {
+            // pieces are painted only for this plugin's own folds, which the editor knows by their group's name
+            foldingModel.createFoldRegion(0, 20, placeholder, FoldingGroup.newGroup(PLUGIN_GROUP), false)!!.isExpanded = false
+        }
+        VirtualLines.sync(editor)
+        return editor to foldingModel.allFoldRegions.single()
+    }
+
+    private fun cell(editor: Editor, fold: FoldRegion): Rectangle {
+        val start = editor.offsetToXY(fold.startOffset)
+        return Rectangle(start.x, start.y, editor.offsetToXY(fold.endOffset).x - start.x, editor.lineHeight)
+    }
+
+    private fun Rectangle.edgePixels(): List<Pair<Int, Int>> =
+        (x until x + width).flatMap { column -> listOf(column to y, column to y + height - 1) } +
+            (y until y + height).flatMap { row -> listOf(x to row, x + width - 1 to row) }
+
+    private fun BufferedImage.countNear(area: Rectangle, colour: Int): Int =
+        (area.x until area.x + area.width).sumOf { x ->
+            (area.y until area.y + area.height).count { y -> colourDistance(getRGB(x, y) and 0xffffff, colour and 0xffffff) <= GLYPH_COLOUR_TOLERANCE }
+        }
+
+    private fun render(editor: Editor): BufferedImage {
+        val image = BufferedImage(900, 400, BufferedImage.TYPE_INT_RGB)
+        val graphics = image.createGraphics()
+        editor.contentComponent.setSize(image.width, image.height)
+        editor.contentComponent.paint(graphics)
+        graphics.dispose()
+        return image
     }
 
     private fun foldedEditor(keywordColour: Boolean): Editor {
@@ -603,11 +746,7 @@ class PlaceholderColourTest : BaseTest() {
         xFrom: Int = editor.offsetToXY(fold.startOffset).x,
         xTo: Int = editor.offsetToXY(fold.endOffset).x,
     ): Map<Int, Int> {
-        val image = BufferedImage(900, 400, BufferedImage.TYPE_INT_RGB)
-        val graphics = image.createGraphics()
-        editor.contentComponent.setSize(image.width, image.height)
-        editor.contentComponent.paint(graphics)
-        graphics.dispose()
+        val image = render(editor)
         val background = editor.colorsScheme.defaultBackground.rgb
         val top = editor.offsetToXY(fold.startOffset).y
         val counts = HashMap<Int, Int>()
