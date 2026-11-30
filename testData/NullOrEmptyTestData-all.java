@@ -43,7 +43,7 @@ import java.util.Optional;</fold>
         <fold text='' expand='false'>if (</fold><fold text='' expand='false'>items != null && !</fold>items.<fold text='isNotEmpty' expand='false'>isEmpty</fold>() && force<fold text=' ->' expand='false'>)</fold> <fold text='' expand='false'><fold text='{...}' expand='true'>{
             </fold>return false<fold text='' expand='false'>;
         }</fold></fold>
-        return <fold text='' expand='false'>name == null || </fold>name.<fold text='isNullOrEmpty' expand='false'>isEmpty</fold>() ? <fold text='' expand='false'>items == null || </fold>items.<fold text='isNullOrEmpty' expand='false'>isEmpty</fold>() : force<fold text='' expand='false'>;</fold>
+        <fold text='' expand='false'>return </fold><fold text='' expand='false'>name == null || </fold>name.<fold text='isNullOrEmpty' expand='false'>isEmpty</fold>()<fold text=' -> return' expand='false'> ?</fold> <fold text='' expand='false'>items == null || </fold>items.<fold text='isNullOrEmpty' expand='false'>isEmpty</fold>()<fold text='' expand='false'> : force;</fold>
     }</fold>
 
     public void negatedEmptiness(List<String> items, Map<String, Integer> stock, String name, Optional<String> maybe, boolean force) <fold text='{...}' expand='true'>{

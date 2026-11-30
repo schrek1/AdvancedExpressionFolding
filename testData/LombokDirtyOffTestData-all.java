@@ -33,10 +33,10 @@ public class LombokDirtyOffTestData {
 
                 <fold text='val' expand='false'>DirtyData</fold> dirtyData = <fold text='' expand='false'>(DirtyData) </fold>o;
 
-                if <fold text='' expand='false'>(</fold>dirty != dirtyData.dirty<fold text='' expand='false'>)</fold> return false;
-                if <fold text='' expand='false'>(</fold>ok != dirtyData.ok<fold text='' expand='false'>)</fold> return false;
+                <fold text='' expand='false'>if (</fold>dirty != dirtyData.dirty<fold text=' ->' expand='false'>)</fold> return false<fold text='' expand='false'>;</fold>
+                <fold text='' expand='false'>if (</fold>ok != dirtyData.ok<fold text=' ->' expand='false'>)</fold> return false<fold text='' expand='false'>;</fold>
 
-                return true;
+                return true<fold text='' expand='false'>;</fold>
             }</fold></fold><fold text='' expand='false'>
 
             </fold><fold text='' expand='false'><fold text='' expand='true'>@Override</fold><fold text='' expand='true'>
@@ -99,10 +99,10 @@ public class LombokDirtyOffTestData {
 
                 <fold text='val' expand='false'>DirtyData</fold> dirtyData = <fold text='' expand='false'>(DirtyData) </fold>o;
 
-                if <fold text='' expand='false'>(</fold>dirty != dirtyData.dirty<fold text='' expand='false'>)</fold> return false;
-                if <fold text='' expand='false'>(</fold>ok != dirtyData.ok<fold text='' expand='false'>)</fold> return false;
+                <fold text='' expand='false'>if (</fold>dirty != dirtyData.dirty<fold text=' ->' expand='false'>)</fold> return false<fold text='' expand='false'>;</fold>
+                <fold text='' expand='false'>if (</fold>ok != dirtyData.ok<fold text=' ->' expand='false'>)</fold> return false<fold text='' expand='false'>;</fold>
 
-                return true;
+                return true<fold text='' expand='false'>;</fold>
             }</fold></fold><fold text='' expand='false'>
 
             </fold><fold text='' expand='false'><fold text='' expand='true'>@Override</fold><fold text='' expand='true'>

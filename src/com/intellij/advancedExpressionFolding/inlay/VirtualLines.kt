@@ -44,6 +44,7 @@ object VirtualLines {
         val trailingLines: Int,
         val indent: Indent,
         val firstLineSuffix: VirtualLine?,
+        val extraLastLine: VirtualLine?,
     )
 
     // written by the folding builder in a background read action, read on the EDT
@@ -59,6 +60,8 @@ object VirtualLines {
      * no region touches); they get the extra indent, and the last of them counts as the group's last line
      * @param indent the lines that get the extra indent
      * @param firstLineSuffix text drawn after the end of the line of the group's first region
+     * @param extraLastLine line drawn below the group's last line, one indent right of the first line's column and
+     * above [below] (e.g. `else -> return z` for text the group hides on the last line)
      */
     fun group(
         name: String,
@@ -68,8 +71,9 @@ object VirtualLines {
         trailingLines: Int = 0,
         indent: Indent = Indent.ALL_LINES,
         firstLineSuffix: VirtualLine? = null,
+        extraLastLine: VirtualLine? = null,
     ): FoldingGroup = FoldingGroup.newGroup(name).also {
-        specs[it] = Spec(above, below, lastLinePrefix, trailingLines, indent, firstLineSuffix)
+        specs[it] = Spec(above, below, lastLinePrefix, trailingLines, indent, firstLineSuffix, extraLastLine)
     }
 
     fun install(editor: Editor) {
@@ -126,7 +130,7 @@ object VirtualLines {
         wanted.forEach { renderer ->
             when (renderer) {
                 is IndentRenderer -> inlayModel.addInlineElement(renderer.offset, true, renderer)
-                is LineRenderer -> inlayModel.addBlockElement(renderer.offset, !renderer.above, renderer.above, 0, renderer)
+                is LineRenderer -> inlayModel.addBlockElement(renderer.offset, !renderer.above, renderer.above, renderer.priority, renderer)
                 // bound to the line break, so a fold ending at the line's end does not hide it
                 is SuffixRenderer -> inlayModel.addInlineElement(renderer.offset, false, renderer)
             }
@@ -153,6 +157,11 @@ object VirtualLines {
                 }
                 fun column(line: Int) = codeStarts[line]?.let { editor.offsetToLogicalPosition(it).column } ?: 0
                 spec.above?.let { wanted += LineRenderer(document.getLineStartOffset(firstLine), it, true, column(firstLine)) }
+                spec.extraLastLine?.let {
+                    wanted += LineRenderer(
+                        document.getLineEndOffset(lastLine), it, false, column(firstLine), extraIndent = true, priority = 1,
+                    )
+                }
                 spec.below?.let { wanted += LineRenderer(document.getLineEndOffset(lastLine), it, false, column(firstLine)) }
                 spec.firstLineSuffix?.let { wanted += SuffixRenderer(document.getLineEndOffset(firstLine), it) }
                 codeStarts.forEach { (line, codeStart) ->
@@ -241,6 +250,8 @@ object VirtualLines {
         val line: VirtualLine,
         val above: Boolean,
         val column: Int,
+        val extraIndent: Boolean = false,
+        val priority: Int = 0,
     ) : EditorCustomElementRenderer {
 
         override fun calcWidthInPixels(inlay: Inlay<*>): Int = indentX(inlay.editor) + line.width(inlay.editor)
@@ -249,6 +260,7 @@ object VirtualLines {
             line.paint(inlay.editor, g, targetRegion.x + indentX(inlay.editor), targetRegion.y)
         }
 
-        private fun indentX(editor: Editor): Int = column * EditorUtil.getPlainSpaceWidth(editor)
+        private fun indentX(editor: Editor): Int =
+            column * EditorUtil.getPlainSpaceWidth(editor) + if (extraIndent) indentWidth(editor) else 0
     }
 }

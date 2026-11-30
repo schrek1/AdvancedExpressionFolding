@@ -30,9 +30,13 @@ In the editor, with the option on:
 ```
 
 The chain folds when two or more `if` statements follow each other with nothing but line breaks between them, each
-has no `else` and its braces hold a single `return`, and the next statement is a `return`. A comment, a second
+has no `else` and holds a single `return` (in braces or without them), and the next statement is a `return`. A comment, a second
 statement in a branch, an `else` or any other statement before the final `return` keeps the code as it is. The
 conditions are kept whole, so any condition works, not only equality checks.
+
+A final ternary `return c ? y : z;` counts as two branches: `c -> return y` and `else -> return z`, so one guard
+plus the ternary folds too. Written on one line it reads `c -> return y; else -> return z`; with the `:` starting a new
+line, `else -> return z` gets its own line. A ternary whose branch is a ternary again keeps the final `return` whole.
 
 Only `if (`, `)`, the braces and the `;`s are folded. `when {`, `else -> ` and the closing `}` are virtual text drawn
 by the editor while the chain is collapsed, and the branches are indented one level the same way; the document is

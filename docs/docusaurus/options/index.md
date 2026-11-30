@@ -535,7 +535,7 @@ Shows an `if` without `else` whose braces hold one short statement (a call, an a
 
 ## guardReturnWhen
 ### Guard-if return chain as when
-Shows two or more guard `if (cond) { return x; }` statements followed by a final `return y;` as a subject-less Kotlin `when`: `when { cond -> return x` ... `else -> return y }`. Order and the conditions and returned values stay as written; a comment, an `else`, or a branch with more than the `return` keeps the code as it is.
+Shows two or more guard `if (cond) { return x; }` or `if (cond) return x;` statements followed by a final `return y;` as a subject-less Kotlin `when`: `when { cond -> return x` ... `else -> return y }`. A final ternary `return c ? y : z;` counts as two branches, so one guard plus it qualifies. Order and the conditions and returned values stay as written; a comment, an `else`, or a branch with more than the `return` keeps the code as it is.
 - [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/GuardReturnWhenTestData.java)
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/GuardReturnWhenTestData-folded.java)
 - [Documentation](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki/docs/features/guardReturnWhen)
