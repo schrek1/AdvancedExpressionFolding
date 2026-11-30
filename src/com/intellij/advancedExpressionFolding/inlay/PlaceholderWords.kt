@@ -7,8 +7,9 @@ import com.intellij.openapi.editor.colors.EditorColorsScheme
 import com.intellij.openapi.editor.colors.TextAttributesKey
 
 /**
- * The editor colour of a fold placeholder that is exactly one Kotlin word, so it reads like real Kotlin code instead of
- * the grey of folded text. A placeholder with anything else in it (`default const`, `?.let { return it }`) has no colour.
+ * The editor colour of a fold placeholder that is exactly one Kotlin word, or a run of annotations (`@Getter @Setter`,
+ * `@Constructor(private)`) that gets the annotation colour, so it reads like real code instead of the grey of folded
+ * text. A placeholder with anything else in it (`default const`, `?.let { return it }`) has no colour.
  *
  * Keys come from the scheme being painted: Kotlin's own keys when the scheme (or the Kotlin plugin) defines them,
  * the generic Java ones otherwise.
@@ -28,12 +29,17 @@ internal object PlaceholderWords {
     private val functions = setOf("repeat", "let", "with", "run", "apply", "also", "lazy")
     private val infixFunctions = setOf("step", "downTo", "until")
 
-    fun keyFor(placeholder: String, scheme: EditorColorsScheme): TextAttributesKey? = when (placeholder.trim()) {
+    // one or more `@Name` / `@Name(arguments)` in a row, nothing else: `@Getter`, `@Constructor(private)`, `@Getter @Setter`;
+    // a leading `(` is the parameter list's own bracket, which the constraint folds swallow: `(@Min(1) `
+    private val annotations = Regex("""\(?(@\w+(\(.*?\))?\s*)+""")
+
+    fun keyFor(placeholder: String, scheme: EditorColorsScheme): TextAttributesKey? = when (val word = placeholder.trim()) {
         in keywords -> JavaHighlightingColors.KEYWORD
         in functions -> withColour(scheme, functionKey(scheme))
         in infixFunctions -> withColour(scheme, definedKey(scheme, CUSTOM_KOTLIN_INFIX_FUN) ?: functionKey(scheme))
         "it" -> withColour(scheme, definedKey(scheme, KOTLIN_CLOSURE_DEFAULT_PARAMETER) ?: DefaultLanguageHighlighterColors.PARAMETER)
-        else -> null
+        // one colour per fold region: the arguments of `@Constructor(private)` take the annotation colour too
+        else -> JavaHighlightingColors.ANNOTATION_NAME_ATTRIBUTES.takeIf { annotations.matches(word) }
     }
 
     /** Plain Darcula gives function calls and parameters no colour of their own; they then read as normal code, not as the grey placeholder. */
