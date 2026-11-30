@@ -183,7 +183,7 @@ interface KotlinLanguageFoldingTest : FoldingTestSection {
         testCase.runFoldingTest(foldingState()::patternMatchingInstanceof)
 
     @Test
-    fun instanceofSwitchTestData() = testCase.runFoldingTest(foldingState()::instanceofSwitch)
+    fun instanceofSwitchTestData() = testCase.runFoldingTest(foldingState()::instanceofSwitch, foldingState()::instanceofSwitchGuard)
 
     @Test
     fun isOperatorTestData() = testCase.runFoldingTest(foldingState()::kotlinIsOperator)

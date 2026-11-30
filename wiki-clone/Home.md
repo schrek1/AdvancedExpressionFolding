@@ -526,7 +526,7 @@ Applies pattern matching to `instanceof` checks for more concise and readable co
 
 ## instanceofSwitch
 ### instanceof chain as pattern switch
-Shows an `if / else if` chain of `instanceof` checks on one variable as a Java pattern switch: `case Circle c -> ...`, with a final `else` as `default -> ...`. Every branch must hold exactly one statement; a chain with a guarded condition, another condition, a comment or a different variable stays as it is.
+Shows an `if / else if` chain of `instanceof` checks on one variable as a Java pattern switch: `case Circle c -> ...`, with a final `else` as `default -> ...`. Every branch must hold exactly one statement; a chain with another condition, a comment or a different variable stays as it is. A branch `if (x instanceof Circle c && c.radius() > 0)` shows as `case Circle c when c.radius() > 0 ->` (option instanceofSwitchGuard); only the `&&` folds.
 - [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/InstanceofSwitchTestData.java)
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/InstanceofSwitchTestData-folded.java)
 - [Documentation](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki/docs/features/instanceofSwitch)

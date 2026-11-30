@@ -14,13 +14,18 @@ import com.intellij.psi.PsiBlockStatement
 import com.intellij.psi.PsiCodeBlock
 import com.intellij.psi.PsiComment
 import com.intellij.psi.PsiElement
+import com.intellij.psi.PsiExpression
 import com.intellij.psi.PsiErrorElement
 import com.intellij.psi.PsiIfStatement
+import com.intellij.psi.JavaTokenType
 import com.intellij.psi.PsiInstanceOfExpression
+import com.intellij.psi.PsiJavaToken
+import com.intellij.psi.PsiPolyadicExpression
 import com.intellij.psi.PsiReferenceExpression
 import com.intellij.psi.PsiStatement
 import com.intellij.psi.PsiWhiteSpace
 import com.intellij.psi.util.PsiTreeUtil
+import com.intellij.psi.util.PsiUtil
 
 /**
  * Shows an `if / else if` chain of `instanceof` checks on one variable as a Java pattern switch:
@@ -50,13 +55,13 @@ class InstanceofSwitchExpression private constructor(
         val head = chain.branches.first()
         val regions = branchStart(
             element, document, previousBlock = null, head.body,
-            kept = head.type, keyword = "case ", replacement = null, arrow = head.unnamedBinding + " ->",
+            kept = head.type, keyword = "case ", replacement = null, arrow = head.arrow, guard = head,
         ).toMutableList()
         var previousBlock = head.block
         for (branch in chain.branches.drop(1)) {
             regions += branchStart(
                 element, document, previousBlock, branch.body,
-                kept = branch.type, keyword = "case ", replacement = null, arrow = branch.unnamedBinding + " ->",
+                kept = branch.type, keyword = "case ", replacement = null, arrow = branch.arrow, guard = branch,
             )
             previousBlock = branch.block
         }
@@ -64,7 +69,7 @@ class InstanceofSwitchExpression private constructor(
             val elseKeyword = PsiTreeUtil.getParentOfType(elseBody.statement, PsiIfStatement::class.java)!!.elseElement!!
             regions += branchStart(
                 element, document, previousBlock, elseBody,
-                kept = elseKeyword, keyword = "", replacement = "default", arrow = " ->",
+                kept = elseKeyword, keyword = "", replacement = "default", arrow = " ->", guard = null,
             )
         }
         val lastBody = chain.elseBody ?: chain.branches.last().body
@@ -98,6 +103,7 @@ class InstanceofSwitchExpression private constructor(
         keyword: String,
         replacement: String?,
         arrow: String,
+        guard: Branch?,
     ): List<Pair<TextRange, String>> {
         val statement = body.statement
         val lBrace = (statement.parent as PsiCodeBlock).lBrace!!
@@ -124,7 +130,12 @@ class InstanceofSwitchExpression private constructor(
         }
         replacement?.let { fold(kept.textRange.startOffset, kept.textRange.endOffset, it) }
 
-        val keptEnd = kept.textRange.endOffset
+        // `x instanceof T t && cond`: only the `&&` becomes `when`; the condition stays real code.
+        guard?.patternParentheses?.let { fold(it.startOffset, it.endOffset, "") }
+        guard?.guardToken?.let { token ->
+            fold(token.textRange.startOffset, token.textRange.endOffset, guard.whenKeyword)
+        }
+        val keptEnd = guard?.guardToken?.let { guard.condition.textRange.endOffset } ?: kept.textRange.endOffset
         val lBraceStart = lBrace.textRange.startOffset
         val hidden = document.charsSequence.subSequence(keptEnd, lBraceStart).trimEnd()
         val spaceKept = lBraceStart - keptEnd > hidden.length
@@ -150,6 +161,7 @@ class InstanceofSwitchExpression private constructor(
     private class Body(val comments: List<PsiComment>, val statement: PsiStatement)
 
     private class Branch(
+        val condition: PsiExpression,
         val instanceOf: PsiInstanceOfExpression,
         val block: PsiCodeBlock,
         val body: Body,
@@ -158,6 +170,20 @@ class InstanceofSwitchExpression private constructor(
 
         /** A plain type check has no binding, and a `case` label needs one: shown as Java's unnamed `_`. */
         val unnamedBinding: String = if (instanceOf.pattern == null) " _" else ""
+
+        /** The `&&` right after the pattern that starts a guard, or null for a bare `instanceof`. */
+        val guardToken: PsiJavaToken? = (PsiUtil.skipParenthesizedExprDown(condition) as? PsiPolyadicExpression)
+            ?.let { guarded -> guarded.getTokenBeforeOperand(guarded.operands[1]) }
+
+        /** Closing parentheses around the pattern in `(x instanceof T t) && cond`, hidden together with the guard. */
+        val patternParentheses: TextRange? = guardToken?.let {
+            val firstOperand = (PsiUtil.skipParenthesizedExprDown(condition) as PsiPolyadicExpression).operands.first()
+            TextRange(type.textRange.endOffset, firstOperand.textRange.endOffset).takeIf { range -> !range.isEmpty }
+        }
+
+        val whenKeyword: String = unnamedBinding.trimStart().let { if (it.isEmpty()) "when" else "$it when" }
+
+        val arrow: String = if (guardToken != null) " ->" else "$unnamedBinding ->"
     }
 
     private class Chain(val branches: List<Branch>, val elseBody: Body?)
@@ -197,7 +223,8 @@ class InstanceofSwitchExpression private constructor(
             var current = head
             var elseBody: Body? = null
             while (true) {
-                val instanceOf = current.condition as? PsiInstanceOfExpression ?: return null
+                val condition = current.condition ?: return null
+                val instanceOf = instanceOfOf(condition) ?: return null
                 // A method call would read as evaluated once in `when (...)`, but each Java branch calls it again.
                 val operand = instanceOf.operand as? PsiReferenceExpression ?: return null
                 if (instanceOf.pattern == null && instanceOf.checkType == null) {
@@ -208,7 +235,7 @@ class InstanceofSwitchExpression private constructor(
                 }
                 subject = operand.text
                 val block = (current.thenBranch as? PsiBlockStatement)?.codeBlock ?: return null
-                branches += Branch(instanceOf, block, bodyOnItsOwnLines(block) ?: return null)
+                branches += Branch(condition, instanceOf, block, bodyOnItsOwnLines(block) ?: return null)
                 when (val next = current.elseBranch) {
                     null -> break
                     is PsiIfStatement -> current = next
@@ -228,6 +255,18 @@ class InstanceofSwitchExpression private constructor(
                 return null
             }
             return Chain(branches, elseBody)
+        }
+
+        /** The `instanceof` that starts [condition], alone or as the first operand of an `&&` guard; null for any other shape. */
+        private fun instanceOfOf(condition: PsiExpression): PsiInstanceOfExpression? {
+            val unwrapped = PsiUtil.skipParenthesizedExprDown(condition)
+            if (unwrapped is PsiInstanceOfExpression) {
+                return unwrapped
+            }
+            if (!instanceofSwitchGuard || unwrapped !is PsiPolyadicExpression || unwrapped.operationTokenType != JavaTokenType.ANDAND) {
+                return null
+            }
+            return PsiUtil.skipParenthesizedExprDown(unwrapped.operands.first()) as? PsiInstanceOfExpression
         }
 
         /** The block's single statement with the full-line comments above it, each on a line of its own. */

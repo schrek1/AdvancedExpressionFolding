@@ -62,10 +62,45 @@ public class InstanceofSwitchTestData {
     }
 
     String guardedCondition(Object value) {
-        if (value instanceof String text && !text.isEmpty()) {
-            return text;
+        case String text when !text.isEmpty() -> return text;
+        case Integer number -> return "number " + number;
+        }
+        return "";
+    }
+
+    double guardedCases(Shape shape) {
+        case Circle c when c.r() > 0 -> return c.r();
+        case Square s when s.side() > 0 && s.side() < 100 -> return s.side();
+        default -> return 0;
+        }
+    }
+
+    String guardWithoutBinding(Object value, int limit) {
+        case String _ when limit > 0 -> return "text";
+        case Integer number -> return "number " + number;
+        }
+        return "";
+    }
+
+    String guardInOrChain(Object value) {
+        if (value instanceof String text || value == null) {
+            return "text";
         } else if (value instanceof Integer number) {
             return "number " + number;
+        }
+        return "";
+    }
+
+    String guardInParentheses(Object value) {
+        case String text when !text.isEmpty() -> return text;
+        case Integer number -> return "number " + number;
+        }
+        return "";
+    }
+
+    String guardInNestedParentheses(Object value) {
+        case String text when text.length() > 3 -> return text;
+        case Integer number -> return "number " + number;
         }
         return "";
     }
