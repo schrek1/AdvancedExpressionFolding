@@ -1219,7 +1219,7 @@ import java.util.logging.Logger;</fold>
             }</fold></fold>
         }</fold>
 
-       <fold text=' @Constructor(default) ' expand='false'> </fold>class SingleConstructor <fold text='{...}' expand='true'>{
+       <fold text=' @RequiredArgsConstructor(default) ' expand='false'> </fold>class SingleConstructor <fold text='{...}' expand='true'>{
             private final int field1;
             private int field2;<fold text='' expand='false'>
             </fold><fold text='' expand='false'>SingleConstructor(int field1)<fold text=' { ' expand='false'> {
@@ -1227,9 +1227,9 @@ import java.util.logging.Logger;</fold>
             }</fold></fold>
         }</fold>
 
-        private class SingleDoubleConstructor <fold text='{...}' expand='true'>{
-           <fold text=' @Constructor(1,private) ' expand='false'> </fold>private final int field1;
-           <fold text=' @Constructor(2,private) ' expand='false'> </fold>private final int field2;
+       <fold text=' @RequiredArgsConstructor(private) ' expand='false'> </fold>private class SingleDoubleConstructor <fold text='{...}' expand='true'>{
+            private final int field1;
+            private final int field2;
             private int field3;<fold text='' expand='false'>
 
             </fold><fold text='' expand='false'>private SingleDoubleConstructor(int field1, int field2) <fold text='{...}' expand='true'>{
@@ -1238,7 +1238,7 @@ import java.util.logging.Logger;</fold>
             }</fold></fold>
         }</fold>
 
-       <fold text=' @Constructor ' expand='false'> </fold>public class SingleConstructorNoMod <fold text='{...}' expand='true'>{
+       <fold text=' @RequiredArgsConstructor ' expand='false'> </fold>public class SingleConstructorNoMod <fold text='{...}' expand='true'>{
             private final int field1;
             private int field2;<fold text='' expand='false'>
             </fold><fold text='' expand='false'>public SingleConstructorNoMod(int field1)<fold text=' { ' expand='false'> {
@@ -1246,7 +1246,7 @@ import java.util.logging.Logger;</fold>
             }</fold></fold>
         }</fold>
 
-       <fold text=' @Constructor(private) ' expand='false'> </fold>private final class SingleConstructorPrivateFinal <fold text='{...}' expand='true'>{
+       <fold text=' @RequiredArgsConstructor(private) ' expand='false'> </fold>private final class SingleConstructorPrivateFinal <fold text='{...}' expand='true'>{
             private final int field1;
             private int field2;<fold text='' expand='false'>
             </fold><fold text='' expand='false'>private SingleConstructorPrivateFinal(int field1)<fold text=' { ' expand='false'> {
@@ -1254,14 +1254,33 @@ import java.util.logging.Logger;</fold>
             }</fold></fold>
         }</fold>
 
-        public class SingleDoubleConstructorNoMod <fold text='{...}' expand='true'>{
-           <fold text=' @Constructor(1) ' expand='false'> </fold>private final int field1;
-           <fold text=' @Constructor(2) ' expand='false'> </fold>private final int field2;
+       <fold text=' @RequiredArgsConstructor ' expand='false'> </fold>public class SingleDoubleConstructorNoMod <fold text='{...}' expand='true'>{
+            private final int field1;
+            private final int field2;
             private int field3;<fold text='' expand='false'>
 
             </fold><fold text='' expand='false'>public SingleDoubleConstructorNoMod(int field1, int field2) <fold text='{...}' expand='true'>{
                 this.field1 = field1;
                 this.field2 = field2;
+            }</fold></fold>
+        }</fold>
+
+        public class ReorderedFinalFieldsConstructor <fold text='{...}' expand='true'>{
+           <fold text=' @Constructor(2) ' expand='false'> </fold>private final int field2;
+           <fold text=' @Constructor(1) ' expand='false'> </fold>private final int field1;
+            private int field3;<fold text='' expand='false'>
+
+            </fold><fold text='' expand='false'>public ReorderedFinalFieldsConstructor(int field1, int field2) <fold text='{...}' expand='true'>{
+                this.field1 = field1;
+                this.field2 = field2;
+            }</fold></fold>
+        }</fold>
+
+       <fold text=' @Constructor ' expand='false'> </fold>public class NonFinalFieldConstructor <fold text='{...}' expand='true'>{
+            private final int field1 = 7;
+            private int field2;<fold text='' expand='false'>
+            </fold><fold text='' expand='false'>public NonFinalFieldConstructor(int field2)<fold text=' { ' expand='false'> {
+                </fold>this.field2 = field2;<fold text=' }' expand='false'>
             }</fold></fold>
         }</fold>
 

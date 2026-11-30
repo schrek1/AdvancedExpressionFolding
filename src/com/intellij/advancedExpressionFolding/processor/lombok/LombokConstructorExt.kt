@@ -53,7 +53,11 @@ object LombokConstructorExt : BaseExtension() {
         } else if (this.hasParameters()) {
             if ((hasParamsAndFields(fields))) {
                 MethodBodyInspector.createParameterFieldMap(this, fields)?.let { paramToFieldMap ->
-                    createConstructorOnFields(index + 1, detectModifier, paramToFieldMap, fieldLevelAnnotations)
+                    if (takesExactlyRequiredFields(fields, paramToFieldMap)) {
+                        list.add(ClassLevelAnnotation(LOMBOK_REQUIRED_ARGS_CONSTRUCTOR, listOf(this), arguments = detectModifier))
+                    } else {
+                        createConstructorOnFields(index + 1, detectModifier, paramToFieldMap, fieldLevelAnnotations)
+                    }
                 }
             }
         }
@@ -117,6 +121,20 @@ object LombokConstructorExt : BaseExtension() {
                 )
             )
         }
+    }
+
+    /**
+     * Lombok's `@RequiredArgsConstructor` takes the final fields without an initializer, one parameter each,
+     * in declaration order.
+     * shortcut: non-final `@NonNull` fields are not required here, because a plain assignment does not null-check; revisit if folded.
+     */
+    private fun PsiMethod.takesExactlyRequiredFields(
+        fields: Collection<PsiField>,
+        paramToFieldMap: Map<PsiParameter, PsiField>
+    ): Boolean {
+        val required = fields.filter { it.isFinal() && !it.hasInitializer() }
+        val taken = parameterList.parameters.map { paramToFieldMap[it] }
+        return required.isNotEmpty() && taken == required
     }
 
     fun PsiMethod.isAllArgsConstructor(fields: Collection<PsiField>): Boolean {
