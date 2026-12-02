@@ -18,7 +18,10 @@ interface ControlFlowFoldingTest : FoldingTestSection {
     fun compactControlFlowTestData() = testCase.runFoldingTest(foldingState()::compactControlFlowSyntaxCollapse)
 
     @Test
-    fun assertTestData() = testCase.runReadOnlyFoldingTest(foldingState()::assertsCollapse)
+    fun assertTestData() = testCase.runReadOnlyFoldingTest(
+        foldingState()::assertsCollapse,
+        foldingState()::comparingExpressionsCollapse,
+    )
 }
 
 @Disabled("Split from FoldingTest")

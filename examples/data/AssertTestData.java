@@ -11,4 +11,16 @@ public class AssertTestData {
         if (args.length == 2)
             throw new IllegalArgumentException("...");
     }
+
+    static void checkOrder(java.math.BigDecimal amount, java.math.BigDecimal fee) {
+        if (amount.compareTo(fee) <= 0) {
+            throw new IllegalArgumentException("amount must exceed the fee");
+        }
+        if (amount.compareTo(fee) < 0) {
+            throw new IllegalArgumentException("amount must cover the fee");
+        }
+        if (amount.compareTo(fee) == 0) {
+            throw new IllegalArgumentException("amount must differ from the fee");
+        }
+    }
 }
