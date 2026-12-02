@@ -144,15 +144,7 @@ class IfExpression(
         }
 
         val binaryExpression = condition as PsiBinaryExpression
-        val replacement = when (binaryExpression.operationSign.text) {
-            "==" -> "!="
-            "!=" -> "=="
-            ">" -> "<="
-            "<" -> ">="
-            ">=" -> "<"
-            "<=" -> ">"
-            else -> throw IllegalStateException("Unsupported operator: ${binaryExpression.operationSign.text}")
-        }
+        val replacement = negatedOperator(binaryExpression.operationSign.text)
         descriptors += FoldingDescriptor(
             psiElement.node,
             binaryExpression.operationSign.textRange,
@@ -316,6 +308,21 @@ class IfExpression(
                 is PsiThrowStatement -> true
                 else -> false
             }
+        }
+
+        fun isAssertCondition(condition: PsiBinaryExpression): Boolean {
+            val ifStatement = condition.parent as? PsiIfStatement ?: return false
+            return ifStatement.condition == condition && isAssertExpression(ifStatement)
+        }
+
+        fun negatedOperator(operationSign: String): String = when (operationSign) {
+            "==" -> "!="
+            "!=" -> "=="
+            ">" -> "<="
+            "<" -> ">="
+            ">=" -> "<"
+            "<=" -> ">"
+            else -> throw IllegalStateException("Unsupported operator: $operationSign")
         }
 
         fun findInstanceOf(element: PsiElement): PsiInstanceOfExpression? {

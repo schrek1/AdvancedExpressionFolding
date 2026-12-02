@@ -1,6 +1,7 @@
 package com.intellij.advancedExpressionFolding.processor.expression
 
 import com.intellij.advancedExpressionFolding.expression.Expression
+import com.intellij.advancedExpressionFolding.expression.controlflow.IfExpression
 import com.intellij.advancedExpressionFolding.expression.math.basic.Add
 import com.intellij.advancedExpressionFolding.expression.math.basic.Divide
 import com.intellij.advancedExpressionFolding.expression.math.basic.Multiply
@@ -76,7 +77,10 @@ object BinaryExpressionExt : IExpressionCollapseState by State()() {
         }
         val qualifier = getQualifierExpression(methodCall, document) ?: return null
         val argument = com.intellij.advancedExpressionFolding.processor.core.BuildExpressionExt.getAnyExpression(methodCall.argumentExpressions[0], document)
-        val operationSign = element.operationSign.text
+        // The assert fold negates the operator token, which this fold hides; negate here so the folded text stays true.
+        val operationSign = element.operationSign.text.let {
+            if (IfExpression.isAssertCondition(element)) IfExpression.negatedOperator(it) else it
+        }
         val expressionValue = literal!!.text.toInt()
         var lessOperation = "<"
         var greaterOperation = ">"
