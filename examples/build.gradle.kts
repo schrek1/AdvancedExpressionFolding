@@ -27,6 +27,11 @@ repositories {
 }
 
 
+// The examples use Java 21+ syntax (record patterns); pin the compiler so a JDK 17 Gradle JVM still compiles them.
+tasks.named<JavaCompile>("compileTestJava") {
+    javaCompiler = javaToolchains.compilerFor { languageVersion = JavaLanguageVersion.of(25) }
+}
+
 // test source set holds example data only, no tests to run
 tasks.test {
     enabled = false
