@@ -69,6 +69,7 @@ public class OverrideHideTestData {
             </fold>return 2 * Math.PI * radius;<fold text=' }' expand='false'>
         }</fold>
 
+        @Deprecated
         <fold text='' expand='true'>@Override</fold><fold text='' expand='true'>
         </fold>public String toString()<fold text=' { ' expand='false'> {
             </fold>return "Circle with radius: " + radius;<fold text=' }' expand='false'>

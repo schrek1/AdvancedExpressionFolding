@@ -134,8 +134,9 @@ inline fun PsiModifierListOwner.hideAnnotation(
         annotationFilter.invoke(it)
     }.forEach {
         list.add(it.exprHide(group = group))
-        list.add(it.prevWhiteSpace().exprHide(group = group))
-        list.add(it.nextWhiteSpace().exprHide(group = group))
+        // Hiding both sides would join the previous annotation's line with the modifiers that follow.
+        val nextWhiteSpace = it.nextWhiteSpace()
+        list.add((nextWhiteSpace ?: it.prevWhiteSpace()).exprHide(group = group))
     }
 }
 
