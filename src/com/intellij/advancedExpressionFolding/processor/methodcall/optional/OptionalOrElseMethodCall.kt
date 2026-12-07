@@ -16,6 +16,7 @@ import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiExpression
 import com.intellij.psi.PsiExpressionList
 import com.intellij.psi.PsiLambdaExpression
+import com.intellij.psi.PsiLiteralExpression
 import com.intellij.psi.PsiMethodCallExpression
 import com.intellij.psi.PsiMethodReferenceExpression
 import com.intellij.psi.PsiThisExpression
@@ -25,6 +26,7 @@ import com.intellij.psi.util.PsiTreeUtil
  * `orElse(x)` as `?: x`. `orElseGet(supplier)` as `?: expr`, as the right side of `?:` is already lazy:
  * `() -> expr` and `this::m` / `x::m` / `T::m` / `T::new` become `expr`, `m()`, `x.m()`, `T.m()`, `T()`.
  * A block lambda stays unfolded, as its statements would need a `run { }` wrapper.
+ * `orElse(null)` is hidden entirely, as `x ?: null` is just `x`.
  */
 class OptionalOrElseMethodCall : AbstractOptionalMethodCall() {
     override val methodNames by lazy { listOf("orElseGet", "orElse") }
@@ -38,6 +40,9 @@ class OptionalOrElseMethodCall : AbstractOptionalMethodCall() {
         if (element.methodExpression.referenceName == "orElseGet") {
             return orElseGetElvis(element, context, argument)
         }
+        if (argument.isNullLiteral()) {
+            return hiddenOrElseNull(element, context)
+        }
         if (Helper.findChildByTypeHierarchy(element, PsiExpressionList::class.java, PsiExpressionList::class.java) != null) {
             return OptionalOrElseElvis(
                 element,
@@ -47,6 +52,16 @@ class OptionalOrElseMethodCall : AbstractOptionalMethodCall() {
         }
         return null
     }
+
+    /** `x ?: null` is just `x`, so the whole `.orElse(null)` is hidden. */
+    private fun hiddenOrElseNull(element: PsiMethodCallExpression, context: Context): Expression? {
+        val dot = element.methodExpression.node.findChildByType(JavaTokenType.DOT)?.psi ?: return null
+        if (hasDirectComment(element.argumentList)) return null
+        val gap = (dot.start() to element.end()).toTextRange() to ""
+        return OptionalGapElvis(element, listOf(gap), listOf(context.qualifierExpr))
+    }
+
+    private fun PsiExpression.isNullLiteral() = this is PsiLiteralExpression && text == "null"
 
     private fun orElseGetElvis(element: PsiMethodCallExpression, context: Context, argument: PsiExpression): Expression? {
         val dot = element.methodExpression.node.findChildByType(JavaTokenType.DOT)?.psi ?: return null

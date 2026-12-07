@@ -21,7 +21,7 @@ public class OptionalTestData {
         o = dataNull ?: orElseGetReturn();
         o = dataNull ?: data.getData().getData();
 
-        o = data!!.data ?: null;
+        o = data!!.data;
         o = dataNull.map(OptionalTestData::getOutsideData)!!;
 
         o = opt.map(Data::new).filter(Data.class::isInstance).map(Data.class::cast);
@@ -33,7 +33,7 @@ public class OptionalTestData {
                 .map(it -> !it).map(it -> {
                 var s = it.toString();
         return s.equals("false");
-                }) ?: null;
+                });
 
         o = data.getData()!!.map(OptionalTestData::getOutsideData)?.string ?: data.getString();
 
@@ -48,7 +48,8 @@ public class OptionalTestData {
 
         o = listOfNotNull(Optional.<Data>empty()?.data)*.data().filterNotNull().findAny()?.string!!;
 
-        o = opt?.data ?: null;
+        o = opt?.data;
+        o = opt;
 
         o = listOfNotNull(Optional.<Data>empty()?.data)*.data().filterNotNull().findAny()?.string!!;
 
