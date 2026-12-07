@@ -3,6 +3,35 @@ package data;
 import java.util.*;
 
 public class MapAndEmptyCollectionLiteralsTestData {
+    <fold text='const' expand='false'>static final</fold> Map<String, String> PARAMS = <fold text='[' expand='false'>Map.of(</fold>
+        "amount"<fold text=':' expand='false'>,</fold> "1250 USDC",
+        "rate"<fold text=':' expand='false'>,</fold> "1 USDC ~ 1 USDC",
+        "entity"<fold text=':' expand='false'>,</fold> "SHOP_LTD"<fold text='' expand='false'>);</fold>
+
+    <fold text='const' expand='false'>static final</fold> Map<String, Integer> LIMITS = <fold text='[' expand='false'>Map.of(</fold>
+        "cpu"<fold text=':' expand='false'>,</fold> 4,
+        "ram"<fold text=':' expand='false'>,</fold> 16
+    <fold text=']' expand='false'>)</fold>;
+
+    <fold text='const' expand='false'>static final</fold> List<String> CURRENCIES = <fold text='[' expand='false'>List.of(</fold>
+        "USDC",
+        "USDT",
+        "EURC"<fold text='' expand='false'>);</fold>
+
+    static void fillBody(Map<String, Object> body, Map<String, List<String>> groups) <fold text='{...}' expand='true'>{
+        body<fold text='[' expand='false'>.put(</fold>"additionalData"<fold text='] = ' expand='false'>, </fold><fold text='[' expand='false'>Map.of(</fold>
+            "activationId"<fold text=':' expand='false'>,</fold> "ACT-1",
+            "ipAddress"<fold text=':' expand='false'>,</fold> "203.0.113.10",
+            "authFactor"<fold text=':' expand='false'>,</fold> "PUSH"<fold text='' expand='false'>)</fold><fold text='' expand='false'>)</fold><fold text='' expand='false'>;</fold>
+        body<fold text='[' expand='false'>.put(</fold>"limits"<fold text='] = ' expand='false'>, </fold><fold text='[' expand='false'>Map.of(</fold>
+            "cpu"<fold text=':' expand='false'>,</fold> 4,
+            "ram"<fold text=':' expand='false'>,</fold> 16
+        <fold text=']' expand='false'>)</fold><fold text='' expand='false'>)</fold>;
+        groups<fold text='[' expand='false'>.put(</fold>"currencies"<fold text='] = ' expand='false'>, </fold><fold text='[' expand='false'>List.of(</fold>
+            "USDC",
+            "USDT"<fold text='' expand='false'>)</fold><fold text='' expand='false'>)</fold><fold text='' expand='false'>;</fold>
+    }</fold>
+
     public static void main(String[] args) <fold text='{...}' expand='true'>{
         <fold text='val' expand='false'>Map<String, Integer></fold> limits = <fold text='[' expand='false'>Map.of(</fold>"cpu"<fold text=':' expand='false'>,</fold> 4, "ram"<fold text=':' expand='false'>,</fold> 16<fold text=']' expand='false'>)</fold>;
         <fold text='' expand='false'>System.out.</fold>println(limits);

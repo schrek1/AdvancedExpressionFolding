@@ -151,6 +151,56 @@ class VirtualLinesTest : BaseTest() {
     }
 
     @Test
+    fun sync_multiLineMapPassedToPutClosedOnLastEntry_closingBracketLineWithSemicolonUnderTheStatement() {
+        runInEdtAndWait {
+            // GIVEN - `body.put(key, Map.of(...))` with one entry per line and `));` glued to the last entry
+            assignState(state::mapAndEmptyCollectionLiterals, state::getExpressionsCollapse)
+            MethodCallFactory.initialize(TestDynamicDataProvider())
+            @Language("JAVA")
+            val putSource = """
+                import java.util.Map;
+
+                class Shop {
+                    void fill(Map<String, Object> body) {
+                        body.put("additionalData", Map.of(
+                                "activationId", "ACT-1",
+                                "authFactor", "PUSH"));
+                    }
+                }
+            """.trimIndent()
+            fixture.configureByText("Shop.java", putSource)
+            val editor = fixture.editor
+            EditorTestUtil.buildInitialFoldingsInBackground(editor)
+
+            // WHEN - the virtual lines are synced with the collapsed folds
+            VirtualLines.sync(editor)
+
+            // THEN - the entries keep their lines, nothing but the entry is left on the last one, and `];` stands under the statement
+            val shown = (0 until editor.document.lineCount).joinToString("\n") { line ->
+                val start = editor.document.getLineStartOffset(line)
+                val end = editor.document.getLineEndOffset(line)
+                val text = StringBuilder(editor.document.charsSequence.subSequence(start, end))
+                editor.foldingModel.allFoldRegions.filter { !it.isExpanded && it.startOffset >= start && it.endOffset <= end }
+                    .sortedByDescending { it.startOffset }
+                    .forEach { text.replace(it.startOffset - start, it.endOffset - start, it.placeholderText) }
+                text.toString()
+            }
+            assertEquals(
+                """
+                    body["additionalData"] = [
+                            "activationId": "ACT-1",
+                            "authFactor": "PUSH"
+                """.trimIndent(),
+                shown.lines().drop(4).take(3).joinToString("\n").trimIndent(),
+            )
+            val closingLine = editor.inlayModel.getBlockElementsInRange(0, putSource.length, VirtualLines.LineRenderer::class.java)
+                .single().renderer
+            assertEquals("];", closingLine.line.text())
+            assertEquals(8, closingLine.column)
+        }
+    }
+
+    @Test
     fun foldingListener_expandThenCollapse_linesFollowTheFold() {
         runInEdtAndWait {
             // GIVEN - a with fold showing its virtual lines

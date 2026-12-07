@@ -28,7 +28,7 @@ class MapEntriesLiteral(
         val first = entries.first().textRange
         val last = entries.last().textRange
         // only the parentheses' own text folds, so entries on their own lines keep their line breaks
-        val descriptors = (multiLineBrackets(document, first, last, "[", MapEntriesLiteral::class.java.name) ?: run {
+        val descriptors = (multiLineBrackets(document, first, last, "[", MapEntriesLiteral::class.java.name, parent) ?: run {
             val openParen = (textRange.startOffset until first.startOffset).first { document.charsSequence[it] == '(' }
             listOf(
                 FoldingDescriptor(element.node, TextRange(textRange.startOffset, openParen + 1), group, "["),
