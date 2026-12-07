@@ -69,6 +69,7 @@ public class OverrideHideTestData {
             return 2 * Math.PI * radius;
         }
 
+        @Deprecated
         @Override
         public String toString() {
             return "Circle with radius: " + radius;
