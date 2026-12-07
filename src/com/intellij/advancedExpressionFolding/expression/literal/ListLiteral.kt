@@ -33,7 +33,7 @@ class ListLiteral(
         }
         val first = items.first().textRange
         val last = items.last().textRange
-        val descriptors = (multiLineBrackets(document, first, last, openText, ListLiteral::class.java.name)
+        val descriptors = (multiLineBrackets(document, first, last, openText, ListLiteral::class.java.name, parent)
             ?: newGroup().let { group ->
                 listOfNotNull(
                     FoldingDescriptor(element.node, TextRange(textRange.startOffset, first.startOffset), group, openText),

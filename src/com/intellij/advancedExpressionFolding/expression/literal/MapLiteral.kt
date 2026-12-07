@@ -27,7 +27,7 @@ class MapLiteral(
         }
         val first = items.first().textRange
         val last = items.last().textRange
-        val multiLine = multiLineBrackets(document, first, last, "[", MapLiteral::class.java.name)
+        val multiLine = multiLineBrackets(document, first, last, "[", MapLiteral::class.java.name, parent)
         val descriptors = (multiLine ?: listOf(
             FoldingDescriptor(element.node, TextRange.create(textRange.startOffset, first.startOffset), group, "["),
             FoldingDescriptor(element.node, TextRange.create(last.endOffset, textRange.endOffset), group, "]"),

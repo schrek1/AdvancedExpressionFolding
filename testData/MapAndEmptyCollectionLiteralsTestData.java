@@ -18,6 +18,20 @@ public class MapAndEmptyCollectionLiteralsTestData {
         "USDT",
         "EURC"<fold text='' expand='false'>);</fold>
 
+    static void fillBody(Map<String, Object> body, Map<String, List<String>> groups) <fold text='{...}' expand='true'>{
+        body<fold text='[' expand='false'>.put(</fold>"additionalData"<fold text='] = ' expand='false'>, </fold><fold text='[' expand='false'>Map.of(</fold>
+            "activationId"<fold text=':' expand='false'>,</fold> "ACT-1",
+            "ipAddress"<fold text=':' expand='false'>,</fold> "203.0.113.10",
+            "authFactor"<fold text=':' expand='false'>,</fold> "PUSH"<fold text='' expand='false'>)</fold><fold text='' expand='false'>)</fold><fold text='' expand='false'>;</fold>
+        body<fold text='[' expand='false'>.put(</fold>"limits"<fold text='] = ' expand='false'>, </fold><fold text='[' expand='false'>Map.of(</fold>
+            "cpu"<fold text=':' expand='false'>,</fold> 4,
+            "ram"<fold text=':' expand='false'>,</fold> 16
+        <fold text=']' expand='false'>)</fold><fold text='' expand='false'>)</fold>;
+        groups<fold text='[' expand='false'>.put(</fold>"currencies"<fold text='] = ' expand='false'>, </fold><fold text='[' expand='false'>List.of(</fold>
+            "USDC",
+            "USDT"<fold text='' expand='false'>)</fold><fold text='' expand='false'>)</fold><fold text='' expand='false'>;</fold>
+    }</fold>
+
     public static void main(String[] args) <fold text='{...}' expand='true'>{
         Map<String, Integer> limits = <fold text='[' expand='false'>Map.of(</fold>"cpu"<fold text=':' expand='false'>,</fold> 4, "ram"<fold text=':' expand='false'>,</fold> 16<fold text=']' expand='false'>)</fold>;
         System.out.println(limits);

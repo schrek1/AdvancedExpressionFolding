@@ -18,6 +18,20 @@ public class MapAndEmptyCollectionLiteralsTestData {
         "USDT",
         "EURC"
 
+    static void fillBody(Map<String, Object> body, Map<String, List<String>> groups) {
+        body["additionalData"] = [
+            "activationId": "ACT-1",
+            "ipAddress": "203.0.113.10",
+            "authFactor": "PUSH"
+        body["limits"] = [
+            "cpu": 4,
+            "ram": 16
+        ];
+        groups["currencies"] = [
+            "USDC",
+            "USDT"
+    }
+
     public static void main(String[] args) {
         Map<String, Integer> limits = ["cpu": 4, "ram": 16];
         System.out.println(limits);
