@@ -24,10 +24,7 @@ public class SpreadTestData {
 
         var stream3 = Stream.of("123", "2313")*.length().toList();
 
-        var a = stream*.data().filterNotNull()
-                *.data()**.dataStream()
-                *.dataList()**.stream()
-                *.string()*.chars()
+        var a = stream*.data().filterNotNull()*.data()**.dataStream()*.dataList()**.stream()*.string()*.chars()
                 .map(it -> it.count() + 1)
                 .map(it -> {
                     var z = 2;
@@ -36,9 +33,11 @@ public class SpreadTestData {
                 })
                 .map(it -> Stream.iterate(it, BigDecimal::plus))
                 .map(it -> stream)
-                .flatMap(Function.identity())
-                *.ok()
+                .flatMap(Function.identity())*.ok()
                 .toList();
+
+        var wide = stream*.data().filterNotNull()*.data()**.dataStream()*.dataList()
+                **.stream()*.string();
 
         var p = listOfNotNull(methodStream(data).toList().min(Comparator.comparing(Data::isOk))).min(Comparator.comparing(Data::getString))?.string ?: "string1";
 

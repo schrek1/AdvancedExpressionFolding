@@ -38,8 +38,8 @@ public class StreamSpreadChainTestData {
         <fold text='val' expand='false'>int</fold> count = history<fold text='*.' expand='false'>.stream().map(Order::</fold>id<fold text='' expand='false'>).toList()</fold>.size();
         <fold text='val' expand='false'>Set<String></fold> pendingIdSet = orders.pending<fold text='*.' expand='false'>.stream().map(Order::</fold>id<fold text='.' expand='false'>).collect(</fold>toSet()<fold text='' expand='false'>)</fold>;
         <fold text='val' expand='false'>Set<String></fold> paidIdSet = history<fold text='' expand='false'>.stream()</fold>
-                .filter(Order::paid)
-                <fold text='*.' expand='false'>.map(</fold><fold text='id()' expand='false'>Order::id</fold><fold text='' expand='false'>)</fold>
+                .filter(Order::paid)<fold text='*.' expand='false'>
+                .map(</fold><fold text='id()' expand='false'>Order::id</fold><fold text='' expand='false'>)</fold>
                 <fold text='.' expand='false'>.collect(</fold>toSet()<fold text='' expand='false'>)</fold>;
         <fold text='val' expand='false'>List<String></fold> sortedIds = history.stream()<fold text='*.' expand='false'>.map(</fold><fold text='id()' expand='false'>Order::id</fold><fold text='' expand='false'>)</fold>.sorted()<fold text='.' expand='false'>.collect(Collectors.</fold>toList()<fold text='' expand='false'>)</fold>;
 
