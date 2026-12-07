@@ -20,6 +20,7 @@ interface KotlinLanguageFoldingTest : FoldingTestSection {
         foldingState()::kotlinQuickReturn,
         foldingState()::kotlinPreconditions,
         foldingState()::guardIfOneLiner,
+        foldingState()::optional,
     )
 
     @Test

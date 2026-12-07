@@ -1,6 +1,7 @@
 package data;
 
-import java.util.List;
+import <fold text='...' expand='false'>java.util.List;
+import java.util.Optional;</fold>
 
 public class NullCheckJumpTestData {
 
@@ -23,6 +24,8 @@ public class NullCheckJumpTestData {
 
     interface Repository <fold text='{...}' expand='true'>{
         Order find(long id);
+
+       <fold text='@FindBy ' expand='false'> </fold>Optional<Order> findByName(String name);
     }</fold>
 
     Order cached;
@@ -45,6 +48,14 @@ public class NullCheckJumpTestData {
         <fold text='val' expand='false'>Order</fold> order = repository.find(id)<fold text=' ?: return null' expand='false'>;
         if (order == null) <fold text='{...}' expand='true'>{
             return null;
+        }</fold></fold>
+        return order.label();
+    }</fold>
+
+    String returnValueFromOptionalOrElseNull(Repository repository, String name) <fold text='{...}' expand='true'>{
+        <fold text='val' expand='false'>Order</fold> order = repository.findByName(name)<fold text='' expand='false'>.orElse(null)</fold><fold text=' ?: ' expand='false'>;
+        if (order == null) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
+            </fold>return "unknown"<fold text='' expand='false'>;
         }</fold></fold>
         return order.label();
     }</fold>

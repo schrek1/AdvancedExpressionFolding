@@ -50,6 +50,7 @@ public class OptionalTestData {
         o = Optional.<Data>empty().map(Data::getData).stream().map(Data::getData).filter(Objects::nonNull).findAny().map(Data::getString).get();
 
         o = opt.map(Data::getData).orElse(null);
+        o = opt.orElse(null);
 
         o = Optional.<Data>empty().map(Data::getData).stream().map(Data::getData) .filter(Objects::nonNull).findAny().map(Data::getString).get();
 

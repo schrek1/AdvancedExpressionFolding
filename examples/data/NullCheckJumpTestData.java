@@ -1,6 +1,7 @@
 package data;
 
 import java.util.List;
+import java.util.Optional;
 
 public class NullCheckJumpTestData {
 
@@ -23,6 +24,8 @@ public class NullCheckJumpTestData {
 
     interface Repository {
         Order find(long id);
+
+        Optional<Order> findByName(String name);
     }
 
     Order cached;
@@ -45,6 +48,14 @@ public class NullCheckJumpTestData {
         Order order = repository.find(id);
         if (order == null) {
             return null;
+        }
+        return order.label();
+    }
+
+    String returnValueFromOptionalOrElseNull(Repository repository, String name) {
+        Order order = repository.findByName(name).orElse(null);
+        if (order == null) {
+            return "unknown";
         }
         return order.label();
     }
