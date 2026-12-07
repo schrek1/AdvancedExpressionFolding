@@ -49,6 +49,6 @@ public class KotlinLambdaCollectorTestData {
     }</fold>
 
     Map<String, String> oneLine(List<Order> orders) <fold text='{...}' expand='true'>{<fold text=' ' expand='true'>
-        </fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>orders.stream()<fold text='.' expand='false'>.collect(Collectors.</fold>toMap(Order::getId, Order::getRegion<fold text=')' expand='false'>,</fold> <fold text='{ ' expand='false'>(</fold>first, second<fold text='' expand='false'>)</fold> -> first<fold text=' }' expand='false'>)</fold><fold text='' expand='false'>)</fold><fold text='' expand='true'>;</fold><fold text=' ' expand='true'>
+        </fold><fold text='' expand='true'>return</fold><fold text='' expand='true'> </fold>orders<fold text='.distinctBy { it.id }.associate { it.id to it.region }' expand='false'>.stream().collect(Collectors.toMap(Order::getId, Order::getRegion, (first, second) -> first))</fold><fold text='' expand='true'>;</fold><fold text=' ' expand='true'>
     </fold>}</fold>
 }
