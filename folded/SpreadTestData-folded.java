@@ -36,6 +36,9 @@ public class SpreadTestData {
                 .flatMap(Function.identity())*.ok()
                 .toList();
 
+        var wide = stream*.data().filterNotNull()*.data()**.dataStream()*.dataList()
+                **.stream()*.string();
+
         var p = listOfNotNull(methodStream(data).toList().min(Comparator.comparing(Data::isOk))).min(Comparator.comparing(Data::getString))?.string ?: "string1";
 
 

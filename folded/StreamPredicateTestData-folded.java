@@ -19,7 +19,8 @@ public class StreamPredicateTestData {
         boolean allNamed = users.all(it -> it.name != null);
         boolean noneBlank = users*.name()
                 .none(String::isBlank);
-        boolean anyKnownAdmin = users.filterNotNull()
+        boolean anyKnownAdmin = users
+                .filterNotNull()
                 .any(User::isAdmin);
 
         boolean anyActive = users.any(isActive);
