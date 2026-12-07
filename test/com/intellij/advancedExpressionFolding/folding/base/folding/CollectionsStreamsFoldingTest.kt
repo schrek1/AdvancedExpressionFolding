@@ -52,6 +52,12 @@ interface CollectionsStreamsFoldingTest : FoldingTestSection {
         foldingState()::getSetExpressionsCollapse,
         foldingState()::streamSpreadChain,
     )
+
+    @Test
+    fun streamAssociateTestData() = testCase.runFoldingTest(
+        foldingState()::getSetExpressionsCollapse,
+        foldingState()::streamAssociate,
+    )
 }
 
 @Disabled("Split from FoldingTest")

@@ -548,6 +548,11 @@ abstract class CheckboxesProvider {
             example(InOperatorTestData::class)
             link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#foldedwordcolours")
         }
+
+        registerCheckbox(state::streamAssociate, "Stream collect(toMap) as Kotlin's associateBy / associate") {
+            example(StreamAssociateTestData::class)
+            link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#streamAssociate")
+        }
         // NEW OPTION
         registerCheckbox(state::memoryImprovement, "Memory improvements")
         registerCheckbox(state::experimental, "Experimental features") {

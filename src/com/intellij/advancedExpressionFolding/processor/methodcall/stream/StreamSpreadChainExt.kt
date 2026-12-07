@@ -28,8 +28,8 @@ import com.intellij.psi.util.PsiTreeUtil
  */
 object StreamSpreadChainExt : ICollectionsStreamsState by State()() {
 
-    private const val STREAM = "java.util.stream.Stream"
-    private const val COLLECTORS = "java.util.stream.Collectors"
+    const val STREAM = "java.util.stream.Stream"
+    const val COLLECTORS = "java.util.stream.Collectors"
 
     fun createExpression(terminal: PsiMethodCallExpression, document: Document): Expression? {
         val terminalName = terminal.methodExpression.referenceName
@@ -100,7 +100,7 @@ object StreamSpreadChainExt : ICollectionsStreamsState by State()() {
         }
     }
 
-    private fun PsiMethod.propertyName(): String? {
+    internal fun PsiMethod.propertyName(): String? {
         val owner = containingClass ?: return null
         return when {
             !parameterList.isEmpty -> null
@@ -110,8 +110,8 @@ object StreamSpreadChainExt : ICollectionsStreamsState by State()() {
         }
     }
 
-    private fun PsiMethodCallExpression.qualifierCall() = methodExpression.qualifierExpression as? PsiMethodCallExpression
+    internal fun PsiMethodCallExpression.qualifierCall() = methodExpression.qualifierExpression as? PsiMethodCallExpression
 
-    private fun PsiMethodCallExpression.isCallOf(className: String) =
+    internal fun PsiMethodCallExpression.isCallOf(className: String) =
         resolveMethod()?.containingClass?.qualifiedName == className
 }

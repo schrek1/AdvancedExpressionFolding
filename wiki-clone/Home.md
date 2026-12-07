@@ -266,6 +266,13 @@ Shows `orders.stream().map(Order::id).toList()` as `orders*.id`; `collect(Collec
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/StreamSpreadChainTestData-folded.java)
 - [Documentation](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki/docs/features/streamSpreadChain)
 
+## streamAssociate
+### Stream collect(toMap) as Kotlin's associateBy / associate
+Shows `orders.stream().collect(toMap(Order::getId, identity()))` as `orders.associateBy { it.id }`, a value accessor as `associate { it.id to it.amount }` and an `identity()` key as `associateWith { it.amount }`. A keep-first merge adds `distinctBy { it.id }`; any other merge, a map supplier or a lambda stays unfolded.
+- [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/StreamAssociateTestData.java)
+- [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/StreamAssociateTestData-folded.java)
+- [Documentation](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki/docs/features/streamAssociate)
+
 ## streamPredicates
 ### Display anyMatch / allMatch / noneMatch as Kotlin's any / all / none
 Shows `anyMatch` / `allMatch` / `noneMatch` on a collection's or an array's stream as Kotlin's `any` / `all` / `none`; the predicate keeps its own text.
