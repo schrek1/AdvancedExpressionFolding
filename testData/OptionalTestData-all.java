@@ -16,7 +16,7 @@ public class OptionalTestData {
         o = opt<fold text='!!' expand='false'>.orElseThrow()</fold>;
 
         o = <fold text='' expand='false'>Optional.ofNullable(</fold>dataNull<fold text='' expand='false'>)</fold>;
-        o = <fold text='' expand='false'>Optional.of(</fold>data<fold text='!!' expand='false'>)</fold>;
+        o = Optional.of(data);
 
         o = <fold text='' expand='false'>Optional.ofNullable(</fold>dataNull<fold text='' expand='false'>)</fold><fold text=' ?: ' expand='false'>.orElseGet(this::</fold>orElseGetReturn<fold text='()' expand='false'>)</fold>;
         o = <fold text='' expand='false'>Optional.ofNullable(</fold>dataNull<fold text='' expand='false'>)</fold><fold text=' ?: ' expand='false'>.orElseGet(() -> </fold>data.<fold text='d' expand='false'>getD</fold>ata<fold text='' expand='false'>()</fold>.<fold text='d' expand='false'>getD</fold>ata<fold text='' expand='false'>()</fold><fold text='' expand='false'>)</fold>;
