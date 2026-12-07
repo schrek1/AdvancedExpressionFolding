@@ -251,6 +251,46 @@ class PlaceholderWordsTest : BaseTest() {
     }
 
     @Test
+    fun segmentsFor_associateChain_functionNamesInCallColourItInParameterColourPropertyInPropertyColour() {
+        runInEdtAndWait {
+            // GIVEN - a scheme where the Java call key, the property key, the parameter key, the dot and the braces all differ
+            val scheme = schemeWithDistinctColours()
+            val propertyKey = DefaultLanguageHighlighterColors.INSTANCE_FIELD
+            scheme.setAttributes(propertyKey, TextAttributes(Color(0x44, 0x88, 0xcc), null, null, null, Font.PLAIN))
+            val dot = DefaultLanguageHighlighterColors.DOT
+            val braces = DefaultLanguageHighlighterColors.BRACES
+            val javaCall = DefaultLanguageHighlighterColors.FUNCTION_CALL
+            val parameter = DefaultLanguageHighlighterColors.PARAMETER
+
+            // WHEN - the pieces of the placeholders of `collect(toMap(...))` are looked up
+            val associateBy = PlaceholderWords.segmentsFor(".associateBy { it.id }", scheme, inInterpolation = false)
+            val keepFirst = PlaceholderWords.segmentsFor(".distinctBy { it.id }.associate { it.id to it.region }", scheme, inInterpolation = false)
+            val identityKey = PlaceholderWords.segmentsFor(".distinct().associateWith { it.amount }", scheme, inInterpolation = false)
+
+            // THEN - the function names are drawn like method calls, `it` as a lambda parameter, the property as a property
+            assertEquals(
+                listOf("." to dot, "associateBy " to javaCall, "{ " to braces, "it" to parameter, "." to dot, "id " to propertyKey, "}" to braces),
+                associateBy,
+            )
+            assertEquals(
+                listOf(
+                    "." to dot, "distinctBy " to javaCall, "{ " to braces, "it" to parameter, "." to dot, "id " to propertyKey, "}" to braces,
+                    "." to dot, "associate " to javaCall, "{ " to braces, "it" to parameter, "." to dot, "id " to propertyKey,
+                    "to " to javaCall, "it" to parameter, "." to dot, "region " to propertyKey, "}" to braces,
+                ),
+                keepFirst,
+            )
+            assertEquals(
+                listOf(
+                    "." to dot, "distinct" to javaCall, "()" to DefaultLanguageHighlighterColors.PARENTHESES,
+                    "." to dot, "associateWith " to javaCall, "{ " to braces, "it" to parameter, "." to dot, "amount " to propertyKey, "}" to braces,
+                ),
+                identityKey,
+            )
+        }
+    }
+
+    @Test
     fun segmentsFor_templateFragments_entriesInEntryColourStringTextInStringColour() {
         runInEdtAndWait {
             // GIVEN - fragments of interpolated strings and logger folds

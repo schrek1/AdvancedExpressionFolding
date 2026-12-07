@@ -20,6 +20,7 @@ internal object PlaceholderWords {
 
     private const val KOTLIN_EXTENSION_FUNCTION_CALL = "KOTLIN_EXTENSION_FUNCTION_CALL"
     private const val KOTLIN_CLOSURE_DEFAULT_PARAMETER = "KOTLIN_CLOSURE_DEFAULT_PARAMETER"
+    private const val KOTLIN_INSTANCE_PROPERTY = "KOTLIN_INSTANCE_PROPERTY"
 
     // the colour of `${`, `}` and the `$` of a short entry in a Kotlin string
     private const val KOTLIN_STRING_ESCAPE = "KOTLIN_STRING_ESCAPE"
@@ -42,6 +43,9 @@ internal object PlaceholderWords {
         "toInt", "toLong", "toDouble", "toFloat", "toShort", "toByte", "toBoolean", "toList", "toSet",
     )
     private val infixFunctions = setOf("step", "downTo", "until")
+
+    // the functions of a folded `collect(toMap(...))` chain: `.distinctBy { it.id }.associate { it.id to it.region }`
+    private val associateFunctions = setOf("distinct", "distinctBy", "associate", "associateBy", "associateWith")
 
     // alone they are painted by their own fold group (`varKeywordColour`); only inside a longer placeholder (`val (`) they are words here
     private val declarationKeywords = setOf("val", "var")
@@ -132,13 +136,18 @@ internal object PlaceholderWords {
         }
         val pieces = SegmentBuilder()
         var parentheses = 0
+        var braces = 0
         var words = 0
+        var previous = ""
+        var beforePrevious = ""
         for (match in tokens.findAll(placeholder)) {
             val token = match.value
+            val afterIt = previous == "." && beforePrevious == "it"
             val key = when {
                 token.isBlank() -> null
                 token[0].isLetter() || token[0] == '_' || token == "!in" || token == "!is" ->
                     (if (token in declarationKeywords) JavaHighlightingColors.KEYWORD else wordKey(token, scheme))?.also { words++ }
+                        ?: associateKey(token, previous, afterIt, braces, scheme)?.also { words++ }
                         ?: DefaultLanguageHighlighterColors.LOCAL_VARIABLE.takeIf { parentheses > 0 }
                         ?: return null
                 else -> PlaceholderTokens.keyFor(token, scheme, false) ?: return null
@@ -146,10 +155,27 @@ internal object PlaceholderWords {
             when (token) {
                 "(" -> parentheses++
                 ")" -> parentheses--
+                "{" -> braces++
+                "}" -> braces--
+            }
+            if (token.isNotBlank()) {
+                beforePrevious = previous
+                previous = token
             }
             pieces.add(token, key)
         }
         return pieces.build().takeIf { words > 0 }
+    }
+
+    /**
+     * A word of a folded `distinctBy { it.id }.associate { it.id to it.region }` chain: its function names in the method-call
+     * colour, the property after `it.` in the property colour, and `to` between two of them an infix function.
+     */
+    private fun associateKey(word: String, previous: String, afterIt: Boolean, braces: Int, scheme: EditorColorsScheme): TextAttributesKey? = when {
+        previous == "." && word in associateFunctions -> withColour(scheme, functionKey(scheme, word))
+        afterIt -> definedKey(scheme, KOTLIN_INSTANCE_PROPERTY) ?: withColour(scheme, DefaultLanguageHighlighterColors.INSTANCE_FIELD)
+        braces > 0 && word == "to" -> withColour(scheme, definedKey(scheme, CUSTOM_KOTLIN_INFIX_FUN) ?: functionKey(scheme, word))
+        else -> null
     }
 
     /**
