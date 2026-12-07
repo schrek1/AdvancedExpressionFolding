@@ -43,6 +43,9 @@ public class SpreadTestData {
                 .map(Data::isOk)
                 .toList();
 
+        var wide = stream.map(Data::getData).filter(Objects::nonNull).map(Data::getData).flatMap(Data::getDataStream).map(Data::getDataList)
+                .flatMap(List::stream).map(Data::getString);
+
         var p = methodStream(data).toList().stream().min(Comparator.comparing(Data::isOk)).stream().min(Comparator.comparing(Data::getString)).map(Data::getString).orElse("string1");
 
 

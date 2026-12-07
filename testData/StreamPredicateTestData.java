@@ -20,8 +20,8 @@ public class StreamPredicateTestData {
         boolean noneBlank = users<fold text='' expand='false'>.stream()</fold><fold text='*.' expand='false'>
                 .map(</fold><fold text='name()' expand='false'>User::getName</fold><fold text='' expand='false'>)</fold>
                 .<fold text='none' expand='false'>noneMatch</fold>(String::isBlank);
-        boolean anyKnownAdmin = users<fold text='' expand='false'>.stream()</fold><fold text='.filterNotNull()' expand='false'>
-                .filter(Objects::nonNull</fold><fold text='' expand='false'>)</fold>
+        boolean anyKnownAdmin = users<fold text='' expand='false'>.stream()</fold>
+                <fold text='.filterNotNull()' expand='false'>.filter(Objects::nonNull</fold><fold text='' expand='false'>)</fold>
                 .<fold text='any' expand='false'>anyMatch</fold>(User::isAdmin);
 
         boolean anyActive = users<fold text='' expand='false'>.stream()</fold>.<fold text='any' expand='false'>anyMatch</fold>(isActive);

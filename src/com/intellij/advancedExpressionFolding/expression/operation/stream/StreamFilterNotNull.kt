@@ -13,7 +13,7 @@ class StreamFilterNotNull(
 ) : Operation(element, textRange, ".filterNotNull()", 300, operands) {
     override fun buildFolding(character: String): String = character
 
-    override fun changeOperandsStartOffset(offset: Int): Int = element.skipWhitespaceFrom(offset)
+    override fun changeOperandsStartOffset(offset: Int): Int = element.skipLineBreakFrom(offset)
 
     override fun changeOperandsEndOffset(startOffset: Int): Int {
         return startOffset + "Objects::nonNull".length
