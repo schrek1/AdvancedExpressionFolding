@@ -63,7 +63,7 @@ public class GuardIfOneLinerTestData {
         <fold text='' expand='false'>if (</fold>name<fold text=' ?: ' expand='false'> == null) </fold><fold text='' expand='false'><fold text='{...}' expand='true'>{
             </fold>return Optional.empty()<fold text='' expand='false'>;
         }</fold></fold>
-        return <fold text='' expand='false'>Optional.of(</fold>name<fold text='!!' expand='false'>)</fold>;
+        return Optional.of(name);
     }</fold>
 
     void voidGuard(String name) <fold text='{...}' expand='true'>{

@@ -16,7 +16,7 @@ public class OptionalTestData {
         o = opt!!;
 
         o = dataNull;
-        o = data!!;
+        o = Optional.of(data);
 
         o = dataNull ?: orElseGetReturn();
         o = dataNull ?: data.getData().getData();
