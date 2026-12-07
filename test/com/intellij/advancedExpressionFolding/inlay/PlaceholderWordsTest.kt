@@ -233,6 +233,24 @@ class PlaceholderWordsTest : BaseTest() {
     }
 
     @Test
+    fun segmentsFor_copyWithFirstArgumentLetter_copyInCallColourBracketPunctuationLetterInAccessorColour() {
+        runInEdtAndWait {
+            // GIVEN - a scheme where the Java call key, the accessor key and the brackets all differ; a single-argument copy folds to `copy(v` (the `v` of `validTo`)
+            val scheme = schemeWithDistinctColours()
+            val accessorKey = TextAttributesKey.find("JAVA_METHOD_CALL")
+            scheme.setAttributes(accessorKey, TextAttributes(Color(0x44, 0x88, 0xcc), null, null, null, Font.PLAIN))
+            val brackets = DefaultLanguageHighlighterColors.PARENTHESES
+            val javaCall = DefaultLanguageHighlighterColors.FUNCTION_CALL
+
+            // WHEN - the pieces of that placeholder are looked up
+            val segments = PlaceholderWords.segmentsFor("copy(v", scheme, inInterpolation = false)
+
+            // THEN - copy is drawn like any method call, the bracket is punctuation and the letter keeps the accessor colour
+            assertEquals(listOf("copy" to javaCall, "(" to brackets, "v" to accessorKey), segments)
+        }
+    }
+
+    @Test
     fun segmentsFor_templateFragments_entriesInEntryColourStringTextInStringColour() {
         runInEdtAndWait {
             // GIVEN - fragments of interpolated strings and logger folds

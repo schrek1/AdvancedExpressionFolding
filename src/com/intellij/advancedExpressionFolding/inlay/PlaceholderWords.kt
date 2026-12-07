@@ -52,7 +52,7 @@ internal object PlaceholderWords {
     private val annotations = Regex("""\(?(@\w+(\.\w+)*(\(.*?\))?\s*)+""")
 
     // a run of blanks, a word, an operator the placeholders use, a number, or any other single character
-    private val functionCall = Regex("""(\.)?([A-Za-z_]\w*)(\(\)|\()?""")
+    private val functionCall = Regex("""(\.)?([A-Za-z_]\w*)(\(\)|\()?([a-z])?""")
 
     private val tokens = Regex("""\s+|!in|!is|[A-Za-z_]\w*|\?[.:]|->|\d+|.""")
 
@@ -90,18 +90,25 @@ internal object PlaceholderWords {
             ?: functionNameSegments(placeholder, scheme)
             ?: codeSegments(placeholder, scheme)
 
-    /** A folded call (`.isNullOrBlank()`, `copy(`): only the name takes the function colour, the dot and the brackets are punctuation as in real code. */
+    /**
+     * A folded call (`.isNullOrBlank()`, `copy(`): only the name takes the function colour, the dot and the brackets are
+     * punctuation as in real code. A `(` may be followed by the first letter of a property name that the same fold leaves
+     * as real text (`copy(v` of `copy(validTo = …)`); that letter keeps the accessor colour.
+     */
     private fun functionNameSegments(placeholder: String, scheme: EditorColorsScheme): List<PlaceholderSegment>? {
-        val (dot, name, brackets) = functionCall.matchEntire(placeholder)?.destructured ?: return null
-        if (dot.isEmpty() && brackets.isEmpty()) {
+        val (dot, name, brackets, letter) = functionCall.matchEntire(placeholder)?.destructured ?: return null
+        if (dot.isEmpty() && brackets.isEmpty() || letter.isNotEmpty() && brackets != "(") {
             return null
         }
-        val nameKey = PlaceholderTokens.keyFor(placeholder, scheme, false) ?: return null
+        val nameKey = PlaceholderTokens.keyFor(dot + name + brackets, scheme, false) ?: return null
         val pieces = SegmentBuilder()
         fun punctuation(token: String) = PlaceholderTokens.keyFor(token, scheme, false) ?: HighlighterColors.TEXT
         dot.forEach { char -> pieces.add(char.toString(), punctuation(char.toString())) }
         pieces.add(name, nameKey)
         brackets.forEach { char -> pieces.add(char.toString(), punctuation(char.toString())) }
+        if (letter.isNotEmpty()) {
+            pieces.add(letter, PlaceholderTokens.keyFor(letter, scheme, false) ?: HighlighterColors.TEXT)
+        }
         return pieces.build()
     }
 
