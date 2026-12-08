@@ -17,8 +17,8 @@ public class StreamPredicateTestData {
 
         boolean anyLongName = users<fold text='' expand='false'>.stream()</fold>.<fold text='any' expand='false'>anyMatch</fold>(user -> user.<fold text='n' expand='false'>getN</fold>ame<fold text='' expand='false'>()</fold>.length() > 10);
         boolean allNamed = users<fold text='' expand='false'>.stream()</fold>.<fold text='all' expand='false'>allMatch</fold>(it -> it.<fold text='n' expand='false'>getN</fold>ame<fold text='' expand='false'>()</fold> != null);
-        boolean noneBlank = users<fold text='' expand='false'>.stream()</fold><fold text='*.' expand='false'>
-                .map(</fold><fold text='name()' expand='false'>User::getName</fold><fold text='' expand='false'>)</fold>
+        boolean noneBlank = users<fold text='' expand='false'>.stream()</fold><fold text='*.name' expand='false'>
+                .map</fold>(<fold text='' expand='false'>User::getName</fold>)
                 .<fold text='none' expand='false'>noneMatch</fold>(String::isBlank);
         boolean anyKnownAdmin = users<fold text='' expand='false'>.stream()</fold>
                 <fold text='.filterNotNull()' expand='false'>.filter(Objects::nonNull</fold><fold text='' expand='false'>)</fold>

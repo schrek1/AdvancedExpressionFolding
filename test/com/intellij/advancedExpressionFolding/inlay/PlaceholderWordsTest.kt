@@ -233,6 +233,24 @@ class PlaceholderWordsTest : BaseTest() {
     }
 
     @Test
+    fun segmentsFor_spreadAccessor_spreadDotPunctuationNameInCallColour() {
+        runInEdtAndWait {
+            // GIVEN - a scheme where the Java call key and the dot differ
+            val scheme = schemeWithDistinctColours()
+            val dot = DefaultLanguageHighlighterColors.DOT
+            val javaCall = DefaultLanguageHighlighterColors.FUNCTION_CALL
+
+            // WHEN - the pieces of a spread and a flat-map spread placeholder are looked up
+            val spread = PlaceholderWords.segmentsFor("*.data", scheme, inInterpolation = false)
+            val flatSpread = PlaceholderWords.segmentsFor("**.dataList", scheme, inInterpolation = false)
+
+            // THEN - the spread dot is one punctuation piece, the accessor has the call colour
+            assertEquals(listOf("*." to dot, "data" to javaCall), spread)
+            assertEquals(listOf("**." to dot, "dataList" to javaCall), flatSpread)
+        }
+    }
+
+    @Test
     fun segmentsFor_copyWithFirstArgumentLetter_copyInCallColourBracketPunctuationLetterInAccessorColour() {
         runInEdtAndWait {
             // GIVEN - a scheme where the Java call key, the accessor key and the brackets all differ; a single-argument copy folds to `copy(v` (the `v` of `validTo`)

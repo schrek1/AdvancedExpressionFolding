@@ -2,19 +2,44 @@ package com.intellij.advancedExpressionFolding.expression.operation.stream
 
 import com.intellij.advancedExpressionFolding.expression.Expression
 import com.intellij.advancedExpressionFolding.expression.Operation
+import com.intellij.lang.folding.FoldingDescriptor
 import com.intellij.openapi.editor.Document
+import com.intellij.openapi.editor.FoldingGroup
 import com.intellij.openapi.util.TextRange
 import com.intellij.psi.PsiElement
+import com.intellij.psi.PsiMethodCallExpression
 
+/**
+ * `.map(Type::accessor)` as `*.accessor()`. Only `.map` and the method reference are folded; the parentheses stay real
+ * text, so a bracket colouring plugin colours them like the rest of the chain. The `*.accessor` fold runs from the dot to
+ * the end of `map`, as the `.map(` fold did before: it crosses a hidden `.stream().` fold and so keeps `.stream()` visible.
+ */
 class StreamMapCall(
-    element: PsiElement,
+    private val call: PsiMethodCallExpression,
     textRange: TextRange,
     operands: List<Expression>,
-    flatMap: Boolean
-) : Operation(element, textRange, if (flatMap) "**." else "*.", 300, operands) {
-    override fun buildFolding(character: String): String = character
+    flatMap: Boolean,
+    private val accessor: String,
+) : Operation(call, textRange, if (flatMap) "**." else "*.", 300, operands) {
 
-    override fun changeOperandsStartOffset(offset: Int): Int = element.spreadStartFrom(offset)
+    override fun buildFoldRegions(
+        element: PsiElement,
+        document: Document,
+        parent: Expression?
+    ): Array<FoldingDescriptor> {
+        val identifier = call.methodExpression.referenceNameElement?.textRange ?: return emptyArray()
+        val group = FoldingGroup.newGroup(javaClass.name)
+        val dotStart = element.spreadStartFrom(operands[0].textRange.endOffset)
+        val descriptors = mutableListOf(
+            FoldingDescriptor(element.node, TextRange(dotStart, identifier.endOffset), group, characterValue + accessor)
+        )
+        for (operand in operands) {
+            if (operand.supportsFoldRegions(document, this)) {
+                descriptors += operand.buildFoldRegions(operand.element, document, this)
+            }
+        }
+        return descriptors.toTypedArray()
+    }
 
     override fun isCollapsedByDefault(): Boolean = true
 

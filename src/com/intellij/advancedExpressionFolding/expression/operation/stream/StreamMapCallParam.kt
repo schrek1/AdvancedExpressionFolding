@@ -9,13 +9,12 @@ import com.intellij.openapi.util.TextRange
 import com.intellij.psi.PsiElement
 import java.util.ArrayList
 
+/** The method reference of a `map`; folded away, [StreamMapCall] shows its [accessor] in place of `map`. */
 class StreamMapCallParam(
     element: PsiElement,
     textRange: TextRange,
-    private val string: String
+    val accessor: String
 ) : Expression(element, textRange) {
-    fun getString(): String = "$string()"
-
     override fun buildFoldRegions(
         element: PsiElement,
         document: Document,
@@ -23,7 +22,7 @@ class StreamMapCallParam(
     ): Array<FoldingDescriptor> {
         val group = FoldingGroup.newGroup(StringLiteral::class.java.name)
         val descriptors = ArrayList<FoldingDescriptor>()
-        descriptors.add(FoldingDescriptor(element.node, element.textRange, group, getString()))
+        descriptors.add(FoldingDescriptor(element.node, element.textRange, group, ""))
         return descriptors.toTypedArray()
     }
 
