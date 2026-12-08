@@ -22,7 +22,7 @@ class StreamMapMethodCall : AbstractStreamMethodCall() {
             val textRange = TextRange(context.identifier.textRange.startOffset, 
                                      element.textRange.endOffset)
             
-            return StreamMapCall(element, textRange, context.getOperands(), flatMap)
+            return StreamMapCall(element, textRange, context.getOperands(), flatMap, argumentExpression.accessor)
         }
         return null
     }

@@ -12,39 +12,39 @@ import java.util.stream.Stream;</fold>
 @SuppressWarnings("ALL")
 public class SpreadTestData {
     public static void main(Stream<Data> stream, Data data, List<Data> list) <fold text='{...}' expand='true'>{
-        String empNames = list<fold text='' expand='false'>.stream()</fold><fold text='*.' expand='false'>
-                .map(</fold><fold text='string()' expand='false'>Data::getString</fold><fold text='' expand='false'>)</fold>
+        String empNames = list<fold text='' expand='false'>.stream()</fold><fold text='*.string' expand='false'>
+                .map</fold>(<fold text='' expand='false'>Data::getString</fold>)
                 .collect(Collectors.joining(", "));
 
-        var p1 = data.getDataList().stream()<fold text='*.' expand='false'>.map(</fold><fold text='data()' expand='false'>Data::getData</fold><fold text='' expand='false'>)</fold>.toList();
+        var p1 = data.getDataList().stream()<fold text='*.data' expand='false'>.map</fold>(<fold text='' expand='false'>Data::getData</fold>).toList();
         var p2 = data.getDataList()
-                .stream()<fold text='*.' expand='false'>
-                .map(</fold><fold text='data()' expand='false'>Data::getData</fold><fold text='' expand='false'>)</fold>
+                .stream()<fold text='*.data' expand='false'>
+                .map</fold>(<fold text='' expand='false'>Data::getData</fold>)
                 .toList()
-                .stream()<fold text='*.' expand='false'>
-                .map(</fold><fold text='data()' expand='false'>Data::getData</fold><fold text='' expand='false'>)</fold>
+                .stream()<fold text='*.data' expand='false'>
+                .map</fold>(<fold text='' expand='false'>Data::getData</fold>)
                 .toList();
 
-        var stream3 = Stream.of("123", "2313")<fold text='*.' expand='false'>.map(</fold><fold text='length()' expand='false'>String::length</fold><fold text='' expand='false'>)</fold>.toList();
+        var stream3 = Stream.of("123", "2313")<fold text='*.length' expand='false'>.map</fold>(<fold text='' expand='false'>String::length</fold>).toList();
 
-        var a = stream<fold text='*.' expand='false'>.map(</fold><fold text='data()' expand='false'>Data::getData</fold><fold text='' expand='false'>)</fold><fold text='.filterNotNull()' expand='false'>.filter(Objects::nonNull</fold><fold text='' expand='false'>)</fold><fold text='*.' expand='false'>
-                .map(</fold><fold text='data()' expand='false'>Data::getData</fold><fold text='' expand='false'>)</fold><fold text='**.' expand='false'>.flatMap(</fold><fold text='dataStream()' expand='false'>Data::getDataStream</fold><fold text='' expand='false'>)</fold><fold text='*.' expand='false'>
-                .map(</fold><fold text='dataList()' expand='false'>Data::getDataList</fold><fold text='' expand='false'>)</fold><fold text='**.' expand='false'>.flatMap(</fold><fold text='stream()' expand='false'>List::stream</fold><fold text='' expand='false'>)</fold><fold text='*.' expand='false'>
-                .map(</fold><fold text='string()' expand='false'>Data::getString</fold><fold text='' expand='false'>)</fold><fold text='*.' expand='false'>.map(</fold><fold text='chars()' expand='false'>String::chars</fold><fold text='' expand='false'>)</fold>
+        var a = stream<fold text='*.data' expand='false'>.map</fold>(<fold text='' expand='false'>Data::getData</fold>)<fold text='.filterNotNull()' expand='false'>.filter(Objects::nonNull</fold><fold text='' expand='false'>)</fold><fold text='*.data' expand='false'>
+                .map</fold>(<fold text='' expand='false'>Data::getData</fold>)<fold text='**.dataStream' expand='false'>.flatMap</fold>(<fold text='' expand='false'>Data::getDataStream</fold>)<fold text='*.dataList' expand='false'>
+                .map</fold>(<fold text='' expand='false'>Data::getDataList</fold>)<fold text='**.stream' expand='false'>.flatMap</fold>(<fold text='' expand='false'>List::stream</fold>)<fold text='*.string' expand='false'>
+                .map</fold>(<fold text='' expand='false'>Data::getString</fold>)<fold text='*.chars' expand='false'>.map</fold>(<fold text='' expand='false'>String::chars</fold>)
                 .map(it -> it.count()<fold text=' + ' expand='false'>+</fold>1)
                 .map(it -> <fold text='{...}' expand='true'>{
                     var z = 2;
-                    var max =<fold text=' listOfNotNull(' expand='false'> </fold>Stream.of(data)<fold text='*.' expand='false'>.map(</fold><fold text='string()' expand='false'>Data::getString</fold><fold text='' expand='false'>)</fold>.max(Comparator.comparing(String::length))<fold text='?.' expand='false'>.map(</fold><fold text='length' expand='false'>String::length</fold><fold text='' expand='false'>)</fold><fold text=')' expand='false'>.stream()</fold><fold text='*.' expand='false'>.map(</fold><fold text='class()' expand='false'>Object::getClass</fold><fold text='' expand='false'>)</fold>.findAny()<fold text='?.' expand='false'>.map(</fold><fold text='hashCode' expand='false'>Object::hashCode</fold><fold text='' expand='false'>)</fold><fold text=' ?: ' expand='false'>.orElse(</fold>1<fold text='' expand='false'>)</fold>;
+                    var max =<fold text=' listOfNotNull(' expand='false'> </fold>Stream.of(data)<fold text='*.string' expand='false'>.map</fold>(<fold text='' expand='false'>Data::getString</fold>).max(Comparator.comparing(String::length))<fold text='?.' expand='false'>.map(</fold><fold text='length' expand='false'>String::length</fold><fold text='' expand='false'>)</fold><fold text=')' expand='false'>.stream()</fold><fold text='*.class' expand='false'>.map</fold>(<fold text='' expand='false'>Object::getClass</fold>).findAny()<fold text='?.' expand='false'>.map(</fold><fold text='hashCode' expand='false'>Object::hashCode</fold><fold text='' expand='false'>)</fold><fold text=' ?: ' expand='false'>.orElse(</fold>1<fold text='' expand='false'>)</fold>;
                     return new BigDecimal(it + z + max);
                 }</fold>)
                 .map(it -> Stream.iterate(it, BigDecimal::plus))
                 .map(it -> stream)
-                .flatMap(Function.identity())<fold text='*.' expand='false'>
-                .map(</fold><fold text='ok()' expand='false'>Data::isOk</fold><fold text='' expand='false'>)</fold>
+                .flatMap(Function.identity())<fold text='*.ok' expand='false'>
+                .map</fold>(<fold text='' expand='false'>Data::isOk</fold>)
                 .toList();
 
-        var wide = stream<fold text='*.' expand='false'>.map(</fold><fold text='data()' expand='false'>Data::getData</fold><fold text='' expand='false'>)</fold><fold text='.filterNotNull()' expand='false'>.filter(Objects::nonNull</fold><fold text='' expand='false'>)</fold><fold text='*.' expand='false'>.map(</fold><fold text='data()' expand='false'>Data::getData</fold><fold text='' expand='false'>)</fold><fold text='**.' expand='false'>.flatMap(</fold><fold text='dataStream()' expand='false'>Data::getDataStream</fold><fold text='' expand='false'>)</fold><fold text='*.' expand='false'>.map(</fold><fold text='dataList()' expand='false'>Data::getDataList</fold><fold text='' expand='false'>)</fold>
-                <fold text='**.' expand='false'>.flatMap(</fold><fold text='stream()' expand='false'>List::stream</fold><fold text='' expand='false'>)</fold><fold text='*.' expand='false'>.map(</fold><fold text='string()' expand='false'>Data::getString</fold><fold text='' expand='false'>)</fold>;
+        var wide = stream<fold text='*.data' expand='false'>.map</fold>(<fold text='' expand='false'>Data::getData</fold>)<fold text='.filterNotNull()' expand='false'>.filter(Objects::nonNull</fold><fold text='' expand='false'>)</fold><fold text='*.data' expand='false'>.map</fold>(<fold text='' expand='false'>Data::getData</fold>)<fold text='**.dataStream' expand='false'>.flatMap</fold>(<fold text='' expand='false'>Data::getDataStream</fold>)<fold text='*.dataList' expand='false'>.map</fold>(<fold text='' expand='false'>Data::getDataList</fold>)
+                <fold text='**.stream' expand='false'>.flatMap</fold>(<fold text='' expand='false'>List::stream</fold>)<fold text='*.string' expand='false'>.map</fold>(<fold text='' expand='false'>Data::getString</fold>);
 
         var p =<fold text=' listOfNotNull(' expand='false'> </fold>methodStream(data).toList()<fold text='.' expand='false'>.stream().</fold>min(Comparator.comparing(Data::isOk))<fold text=')' expand='false'>.stream()</fold>.min(Comparator.comparing(Data::getString))<fold text='?.' expand='false'>.map(</fold><fold text='string' expand='false'>Data::getString</fold><fold text='' expand='false'>)</fold><fold text=' ?: ' expand='false'>.orElse(</fold>"string1"<fold text='' expand='false'>)</fold>;
 
