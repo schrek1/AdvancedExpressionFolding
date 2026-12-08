@@ -20,7 +20,7 @@ class StreamMapCallParam(
         document: Document,
         parent: Expression?
     ): Array<FoldingDescriptor> {
-        val group = FoldingGroup.newGroup(StringLiteral::class.java.name)
+        val group = (parent as? StreamMapCall)?.group ?: FoldingGroup.newGroup(StringLiteral::class.java.name)
         val descriptors = ArrayList<FoldingDescriptor>()
         descriptors.add(FoldingDescriptor(element.node, element.textRange, group, ""))
         return descriptors.toTypedArray()

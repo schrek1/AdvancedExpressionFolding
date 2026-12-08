@@ -22,13 +22,15 @@ class StreamMapCall(
     private val accessor: String,
 ) : Operation(call, textRange, if (flatMap) "**." else "*.", 300, operands) {
 
+    /** Shared with the hidden method reference, so a click into the spread opens `.map(Type::accessor)` as a whole. */
+    val group: FoldingGroup = FoldingGroup.newGroup(javaClass.name)
+
     override fun buildFoldRegions(
         element: PsiElement,
         document: Document,
         parent: Expression?
     ): Array<FoldingDescriptor> {
         val identifier = call.methodExpression.referenceNameElement?.textRange ?: return emptyArray()
-        val group = FoldingGroup.newGroup(javaClass.name)
         val dotStart = element.spreadStartFrom(operands[0].textRange.endOffset)
         val descriptors = mutableListOf(
             FoldingDescriptor(element.node, TextRange(dotStart, identifier.endOffset), group, characterValue + accessor)
