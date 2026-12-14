@@ -63,7 +63,17 @@ object VirtualLines {
     // written by the folding builder in a background read action, read on the EDT
     private val specs: MutableMap<FoldingGroup, Spec> = Collections.synchronizedMap(WeakHashMap())
 
+    private val carriers: MutableSet<FoldingGroup> = Collections.synchronizedSet(Collections.newSetFromMap(WeakHashMap()))
+
     private val INSTALLED = Key.create<Disposable>("AEF virtual lines")
+
+    /**
+     * Marks [group] as one whose only fold covers a blank, shows that same blank and exists to carry the group's virtual
+     * lines. Its fold is expanded by default, so it draws no folded-text box, and its lines are drawn while it is expanded.
+     */
+    fun lineCarrier(group: FoldingGroup): FoldingGroup = group.also { carriers += it }
+
+    fun isLineCarrier(group: FoldingGroup?): Boolean = group != null && group in carriers
 
     /**
      * @param above line drawn above the line of the group's first region
@@ -180,7 +190,7 @@ object VirtualLines {
         val chars = document.charsSequence
         val wanted = mutableSetOf<Any>()
         editor.foldingModel.allFoldRegions
-            .filter { it.isValid && !it.isExpanded && it.group != null }
+            .filter { it.isValid && it.group != null && (!it.isExpanded || isLineCarrier(it.group)) }
             .groupBy { it.group!! }
             .forEach { (group, regions) ->
                 val spec = specs[group] ?: return@forEach

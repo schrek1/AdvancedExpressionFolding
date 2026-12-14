@@ -4,6 +4,7 @@ import com.google.common.collect.Lists
 import com.google.common.collect.Sets
 import com.intellij.advancedExpressionFolding.expression.Expression
 import com.intellij.advancedExpressionFolding.expression.semantic.NamedArgumentGroups
+import com.intellij.advancedExpressionFolding.inlay.VirtualLines
 import com.intellij.advancedExpressionFolding.processor.asInstance
 import com.intellij.advancedExpressionFolding.processor.cache.CacheExt.invalidateExpired
 import com.intellij.advancedExpressionFolding.processor.cache.Keys
@@ -118,7 +119,9 @@ class AdvancedExpressionFoldingBuilder : FoldingBuilderEx(), IConfig by State()(
         }
         KotlinLambdaExt.addLambdaFolds(element, document, allDescriptors)
         // a placeholder equal to the text it covers changes nothing but greys out real code
-        return allDescriptors.filterNot { it.placeholderText == document.getText(it.range) }.toTypedArray()
+        return allDescriptors.filterNot {
+            it.placeholderText == document.getText(it.range) && !VirtualLines.isLineCarrier(it.group)
+        }.toTypedArray()
     }
 
     override fun getPlaceholderText(astNode: ASTNode) = null

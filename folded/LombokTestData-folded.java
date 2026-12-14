@@ -496,7 +496,7 @@ public class LombokTestData {
         private String ignored;
     }
 
-    @HasBuilder class ClassWithBuilder {
+    class ClassWithBuilder {
         private String name;
         class ClassWithBuilderBuilder {
             private String name;
@@ -620,7 +620,7 @@ public class LombokTestData {
 
     }
 
-    @HasBuilder(FirstBuilder) @HasBuilder(SecondBuilder) @HasBuilder class Builders {
+    class Builders {
 
         class FirstBuilder {
 

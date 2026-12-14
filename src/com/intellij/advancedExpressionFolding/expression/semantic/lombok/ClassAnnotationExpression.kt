@@ -38,9 +38,10 @@ open class ClassAnnotationExpression(
             }
         val foldOn = findAnnotationFoldOnElement(element)
         val annotations = customClassAnnotations.joinToString(" ")
-        // The line above the declaration exists only while a fold of the group is collapsed, so a group that hides
-        // nothing (`@Builder` on a hand-written builder) keeps its inline placeholder.
-        val ownLine = annotationAboveDeclaration && hidden.isNotEmpty()
+        // The line above the declaration hangs on a fold of the group. A group that hides nothing (`@HasBuilder` of a
+        // hand-written builder) gets a carrier fold on the blank after the keyword (see [VirtualLines.lineCarrier]).
+        val carrier = if (annotationAboveDeclaration && hidden.isEmpty()) blankAfter(foldOn, document) else null
+        val ownLine = annotationAboveDeclaration && (hidden.isNotEmpty() || carrier != null)
         val group = group ?: if (ownLine) {
             VirtualLines.group(
                 this::class.java.name,
@@ -48,12 +49,15 @@ open class ClassAnnotationExpression(
                 below = null,
                 indent = VirtualLines.Indent.NONE,
                 aboveAt = foldOn.textRange.startOffset,
-            )
+            ).let { lineGroup -> if (carrier != null) VirtualLines.lineCarrier(lineGroup) else lineGroup }
         } else {
             FoldingGroup.newGroup(this::class.java.name)
         }
         val foldingDescriptors = (hidden.asSequence().map { fold(it, it.textRange, "", group) } +
-            listOfNotNull(if (ownLine) null else addAnnotation(foldOn, annotations, document, group)))
+            listOfNotNull(
+                carrier?.let { blank -> fold(foldOn, blank, blank.substring(document.text), group, collapsed = false) },
+                if (ownLine) null else addAnnotation(foldOn, annotations, document, group),
+            ))
             .let { sequence ->
                 additionalExpression?.let {
                     sequence.plus(it.buildFoldRegions(element, document, parent))
@@ -73,6 +77,16 @@ open class ClassAnnotationExpression(
         }
         val firstChar = text[start]
         return fold(foldOn, TextRange.create(start, start + 1), "$annotations $firstChar", group)
+    }
+
+    private fun blankAfter(keyword: PsiElement, document: Document): TextRange? {
+        val end = keyword.textRange.endOffset
+        val text = document.charsSequence
+        return if (keyword is PsiKeyword && end < text.length && (text[end] == ' ' || text[end] == '\t')) {
+            TextRange.create(end, end + 1)
+        } else {
+            null
+        }
     }
 
     private fun findAnnotationFoldOnElement(clazzOrField: PsiElement): PsiElement {
@@ -99,8 +113,14 @@ open class ClassAnnotationExpression(
         return foldOn
     }
 
-    private fun fold(element: PsiElement, textRange: TextRange, placeholderText: String, group: FoldingGroup): FoldingDescriptor {
-        return FoldingDescriptor(element.node, textRange, group, placeholderText, true, emptySet<Any>())
+    private fun fold(
+        element: PsiElement,
+        textRange: TextRange,
+        placeholderText: String,
+        group: FoldingGroup,
+        collapsed: Boolean = true,
+    ): FoldingDescriptor {
+        return FoldingDescriptor(element.node, textRange, group, placeholderText, collapsed, emptySet<Any>())
     }
 
     override fun isNested() = true

@@ -1145,7 +1145,7 @@ public class LombokTestData {<fold text='' expand='false'>
         }</fold></fold>
     }</fold>
 
-   <fold text=' @HasBuilder ' expand='false'> </fold>class ClassWithBuilder <fold text='{...}' expand='true'>{
+    class<fold text=' ' expand='true'> </fold>ClassWithBuilder <fold text='{...}' expand='true'>{
         private String name;
         class ClassWithBuilderBuilder <fold text='{...}' expand='true'>{
             private String name;
@@ -1306,7 +1306,7 @@ public class LombokTestData {<fold text='' expand='false'>
 
     }</fold>
 
-   <fold text=' @HasBuilder(FirstBuilder) @HasBuilder(SecondBuilder) @HasBuilder ' expand='false'> </fold>class Builders <fold text='{...}' expand='true'>{
+    class<fold text=' ' expand='true'> </fold>Builders <fold text='{...}' expand='true'>{
 
         class FirstBuilder <fold text='{...}' expand='true'>{
 

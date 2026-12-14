@@ -460,7 +460,7 @@ public class LombokPatternOffNegativeTestData {
         private String ignored;
     }
 
-    @HasBuilder class ClassWithBuilder {
+    class ClassWithBuilder {
         private String name;
         class ClassWithBuilderBuilder {
             private String name;
