@@ -1,6 +1,6 @@
 package data;
 
-<fold text='@HasBuilder(BaseBuilder) p' expand='false'>p</fold>ublic class SelfTypedBuilderTestData {
+public<fold text=' ' expand='true'> </fold>class SelfTypedBuilderTestData {
 
     public void copies(Order order, Order original, Order.Status status) <fold text='{...}' expand='true'>{
         <fold text='val' expand='false'>var</fold> shipped = save(order.<fold text='copy(s' expand='false'>toBuilder()
@@ -34,7 +34,7 @@ package data;
         public abstract T build();
     }</fold>
 
-   <fold text=' @HasBuilder(AbstractOrderBuilder) @HasBuilder(Builder) ' expand='false'> </fold>static class Order <fold text='{...}' expand='true'>{
+    static<fold text=' ' expand='true'> </fold>class Order <fold text='{...}' expand='true'>{
         private final long id;
         private final Status status;
         private final String note;

@@ -318,7 +318,7 @@ public class EmojifyTestData {
         }</fold>
     }</fold>
 
-   <fold text=' @HasBuilder(Builder) ' expand='false'> </fold>public class BuilderPatternUsage <fold text='{...}' expand='true'>{
+    public<fold text=' ' expand='true'> </fold>class BuilderPatternUsage <fold text='{...}' expand='true'>{
         private final int field1;
         private final String field2;
 

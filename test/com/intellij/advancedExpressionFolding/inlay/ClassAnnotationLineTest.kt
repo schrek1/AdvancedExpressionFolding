@@ -1,11 +1,14 @@
 package com.intellij.advancedExpressionFolding.inlay
 
+import com.intellij.advancedExpressionFolding.FoldingService
 import com.intellij.advancedExpressionFolding.folding.BaseTest
 import com.intellij.advancedExpressionFolding.folding.util.TestDynamicDataProvider
 import com.intellij.advancedExpressionFolding.processor.methodcall.MethodCallFactory
+import com.intellij.codeInsight.folding.CodeFoldingManager
 import com.intellij.ide.highlighter.JavaHighlightingColors
 import com.intellij.openapi.editor.Editor
 import com.intellij.testFramework.EditorTestUtil
+import com.intellij.testFramework.PlatformTestUtil
 import com.intellij.testFramework.runInEdtAndWait
 import org.intellij.lang.annotations.Language
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -283,6 +286,35 @@ class ClassAnnotationLineTest : BaseTest() {
         }
     }
 
+    @Test
+    fun openFile_classWithOnlyReportedBuilder_carrierFoldStaysExpanded() {
+        // GIVEN - the column-0 class with a reported builder, not yet folded
+        val editor = unfoldedEditor(reportedBuilderClasses)
+
+        // WHEN - the editor does its fold passes and collapses the plugin folds that appeared in them
+        runInEdtAndWait {
+            CodeFoldingManager.getInstance(fixture.project).updateFoldRegions(editor)
+            PlatformTestUtil.dispatchAllInvocationEventsInIdeEventQueue()
+        }
+
+        // THEN - the carrier fold after `public` stays expanded, so it draws no folded-text box
+        runInEdtAndWait { assertCarrierExpanded(editor, "public class Shape") }
+    }
+
+    @Test
+    fun collapseAllPluginFolds_classWithOnlyReportedBuilder_carrierFoldStaysExpanded() {
+        runInEdtAndWait {
+            // GIVEN - the column-0 class with a reported builder, folded
+            val editor = foldedEditor(reportedBuilderClasses)
+
+            // WHEN - every plugin fold is collapsed at once
+            FoldingService.get().fold(editor, true)
+
+            // THEN - the carrier fold after `public` stays expanded
+            assertCarrierExpanded(editor, "public class Shape")
+        }
+    }
+
     @Language("JAVA")
     private val fieldAnnotationClass = """
         class Order {
@@ -344,6 +376,13 @@ class ClassAnnotationLineTest : BaseTest() {
         )
     }
 
+    private fun assertCarrierExpanded(editor: Editor, declaration: String) {
+        val blankAfterKeyword = editor.document.text.indexOf(declaration) + declaration.substringBefore(' ').length
+        val carrier = editor.foldingModel.allFoldRegions
+            .singleOrNull { it.startOffset == blankAfterKeyword && it.endOffset == blankAfterKeyword + 1 }
+        assertTrue(carrier?.isExpanded == true, "carrier fold missing or collapsed:\n${foldsAndLines(editor)}")
+    }
+
     private fun foldsAndLines(editor: Editor): String {
         val document = editor.document
         val folds = editor.foldingModel.allFoldRegions.joinToString("\n") {
@@ -364,12 +403,16 @@ class ClassAnnotationLineTest : BaseTest() {
     }
 
     private fun foldedEditor(text: String): Editor {
+        val editor = unfoldedEditor(text)
+        EditorTestUtil.buildInitialFoldingsInBackground(editor)
+        return editor
+    }
+
+    private fun unfoldedEditor(text: String): Editor {
         assignState(state::lombok)
         MethodCallFactory.initialize(TestDynamicDataProvider())
         fixture.configureByText("Shop.java", text)
-        val editor = fixture.editor
-        EditorTestUtil.buildInitialFoldingsInBackground(editor)
-        return editor
+        return fixture.editor
     }
 
     /** The document with the virtual lines above a line as `[text]` lines. */

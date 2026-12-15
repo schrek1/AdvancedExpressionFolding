@@ -1,5 +1,6 @@
 package com.intellij.advancedExpressionFolding
 
+import com.intellij.advancedExpressionFolding.inlay.VirtualLines
 import com.intellij.advancedExpressionFolding.processor.cache.Keys
 import com.intellij.codeInsight.folding.CodeFoldingManager
 import com.intellij.openapi.application.runReadAction
@@ -21,7 +22,9 @@ class FoldingService {
         if (editor.isDisposed) {
             return
         }
-        val regions = editor.foldingModel.allFoldRegions.filter(FoldRegion::isAdvancedExpressionFoldingGroup)
+        val regions = editor.foldingModel.allFoldRegions
+            .filter(FoldRegion::isAdvancedExpressionFoldingGroup)
+            .filterNot { region -> VirtualLines.isLineCarrier(region.group) }
 
         editor.foldingModel
             .runBatchFoldingOperation {

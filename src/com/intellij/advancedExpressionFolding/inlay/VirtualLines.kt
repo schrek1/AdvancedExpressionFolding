@@ -69,7 +69,8 @@ object VirtualLines {
 
     /**
      * Marks [group] as one whose only fold covers a blank, shows that same blank and exists to carry the group's virtual
-     * lines. Its fold is expanded by default, so it draws no folded-text box, and its lines are drawn while it is expanded.
+     * lines. Its fold stays expanded (the plugin never collapses it), so it draws no folded-text box, and its lines are
+     * drawn while it is expanded.
      */
     fun lineCarrier(group: FoldingGroup): FoldingGroup = group.also { carriers += it }
 

@@ -45,18 +45,18 @@ public class ClassAnnotationLineTestData <fold text='{...}' expand='true'>{
         </fold>}</fold></fold>
     }</fold>
 
-    static class Shape {
+    static<fold text=' ' expand='true'> </fold>class Shape <fold text='{...}' expand='true'>{
         private String name;
 
-        static class Builder {
+        static class Builder <fold text='{...}' expand='true'>{
             private String name;
 
-            Builder name(String name) {
-                this.name = name;
+            Builder name(String name) <fold text='{...}' expand='true'>{
+                this.name = <fold text='<<' expand='false'>name</fold>;
                 return this;
-            }
-        }
-    }
+            }</fold>
+        }</fold>
+    }</fold>
 
     static class Order <fold text='{...}' expand='true'>{
        <fold text=' @Getter ' expand='false'> </fold>private String id;
