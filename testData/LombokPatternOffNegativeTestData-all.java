@@ -1077,7 +1077,7 @@ public class LombokPatternOffNegativeTestData {<fold text='' expand='false'>
         </fold>}</fold></fold>
     }</fold>
 
-   <fold text=' @HasBuilder ' expand='false'> </fold>class ClassWithBuilder <fold text='{...}' expand='true'>{
+    class<fold text=' ' expand='true'> </fold>ClassWithBuilder <fold text='{...}' expand='true'>{
         private String name;
         class ClassWithBuilderBuilder <fold text='{...}' expand='true'>{
             private String name;

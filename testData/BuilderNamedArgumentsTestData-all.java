@@ -195,7 +195,7 @@ public class BuilderNamedArgumentsTestData {
             </fold>}</fold>
         }</fold>
 
-       <fold text=' @HasBuilder ' expand='false'> </fold>static class PaymentDetails <fold text='{...}' expand='true'>{
+        static<fold text=' ' expand='true'> </fold>class PaymentDetails <fold text='{...}' expand='true'>{
             private PaymentType type;
             private String accountId;
             private String currencyCode;

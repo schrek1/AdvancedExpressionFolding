@@ -104,7 +104,7 @@ public class LombokBuilderTestData {
         }
     }
 
-    @HasBuilder(Builder) static class SwappedShop {
+    static class SwappedShop {
         private final String name;
         private final String city;
 

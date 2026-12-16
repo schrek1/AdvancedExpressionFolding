@@ -178,7 +178,7 @@ public class LombokBuilderTestData {
         }</fold>
     }</fold>
 
-   <fold text=' @HasBuilder(Builder) ' expand='false'> </fold>static class SwappedShop <fold text='{...}' expand='true'>{
+    static<fold text=' ' expand='true'> </fold>class SwappedShop <fold text='{...}' expand='true'>{
         private final String name;
         private final String city;
 

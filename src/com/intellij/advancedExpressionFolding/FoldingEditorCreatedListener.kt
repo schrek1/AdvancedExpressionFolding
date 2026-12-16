@@ -48,6 +48,7 @@ class FoldingEditorCreatedListener : EditorFactoryListener {
                 override fun onFoldProcessingEnd() {
                     val newRegions = foldingModel.allFoldRegions
                         .filter(FoldRegion::isAdvancedExpressionFoldingGroup)
+                        .filterNot { region -> VirtualLines.isLineCarrier(region.group) }
                         .filter { region -> seenFolds.add(FoldKey(region)) }
                     if (newRegions.isEmpty()) {
                         return

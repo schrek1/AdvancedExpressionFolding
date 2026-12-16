@@ -45,6 +45,19 @@ public class ClassAnnotationLineTestData {
         }
     }
 
+    static class Shape {
+        private String name;
+
+        static class Builder {
+            private String name;
+
+            Builder name(String name) {
+                this.name = name;
+                return this;
+            }
+        }
+    }
+
     static class Order {
         private String id;
         private String note;
