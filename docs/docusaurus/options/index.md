@@ -588,3 +588,9 @@ Shows a classic `switch` whose every case is one statement ended by `break` (or 
 Various experimental features for advanced code folding.
 - [Example](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/examples/data/ExperimentalTestData.java)
 - [Folded](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/folded/ExperimentalTestData-folded.java)
+
+## diffEditorFolding
+### Fold code in diff editors
+Folds both sides of a Java diff (commit, review or comparison) with the folds that stay on one line, so the two sides stay aligned line by line. A switch in the diff toolbar flips between the folded code and the code as written.
+- [Test](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/test/com/intellij/advancedExpressionFolding/unit/DiffEditorFoldingTest.kt)
+- [Documentation](https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/blob/main/wiki-clone/docs/features/diffEditorFolding.md)

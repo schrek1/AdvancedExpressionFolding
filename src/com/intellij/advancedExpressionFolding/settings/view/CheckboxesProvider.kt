@@ -553,6 +553,7 @@ abstract class CheckboxesProvider {
             example(StreamAssociateTestData::class)
             link("https://github.com/AntoniRokitnicki/AdvancedExpressionFolding/wiki#streamAssociate")
         }
+        registerCheckbox(state::diffEditorFolding, "Fold code in diff editors (single-line folds only)")
         // NEW OPTION
         registerCheckbox(state::memoryImprovement, "Memory improvements")
         registerCheckbox(state::experimental, "Experimental features") {
