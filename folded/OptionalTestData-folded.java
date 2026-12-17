@@ -2,6 +2,7 @@ package data;
 
 import java.util.Objects;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
@@ -22,7 +23,8 @@ public class OptionalTestData {
         o = dataNull ?: data.getData().getData();
 
         o = data!!.data;
-        o = dataNull.map(OptionalTestData::getOutsideData)!!;
+        o = Optional.ofNullable(dataNull).map(OptionalTestData::getOutsideData)!!;
+        o = Optional.ofNullable(dataNull.getString()).map(UUID::fromString);
 
         o = opt.map(Data::new).filter(Data.class::isInstance).map(Data.class::cast);
 
@@ -59,6 +61,7 @@ public class OptionalTestData {
         o = listOfNotNull(opt?.data);
         o = listOfNotNull(opt);
         o = listOfNotNull(dataNull?.data);
+        o = Optional.ofNullable(dataNull).map(Data::data).isPresent();
         o = Stream.of(opt).flatMap(it -> listOfNotNull(it?.data));
         o = opt.map(Data::data).map(Data::string).isPresent();
         o = opt.map(Data::data).isEmpty();
