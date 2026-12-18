@@ -9,9 +9,12 @@ import com.intellij.openapi.editor.HighlighterColors
 import com.intellij.openapi.editor.FoldingGroup
 import com.intellij.openapi.editor.colors.EditorColors
 import com.intellij.openapi.editor.colors.TextAttributesKey
+import com.intellij.openapi.editor.ex.EditorEx
 import com.intellij.openapi.editor.ex.FoldingModelEx
 import com.intellij.openapi.editor.ex.RangeHighlighterEx
 import com.intellij.openapi.editor.ex.util.EditorUtil
+import com.intellij.openapi.editor.markup.HighlighterLayer
+import com.intellij.openapi.editor.markup.HighlighterTargetArea
 import com.intellij.openapi.editor.markup.TextAttributes
 import com.intellij.testFramework.EditorTestUtil
 import com.intellij.testFramework.runInEdtAndWait
@@ -656,6 +659,55 @@ class PlaceholderColourTest : BaseTest() {
             assertTrue(withPainter.countNear(box, foldedGrey) * 10 < greyInk, "the editor's grey text shows through")
             assertTrue(withPainter.countNear(box, annotation) > 0, "annotation segment not painted")
         }
+    }
+
+    @Test
+    fun paint_foldWithoutOwnBoxOnHighlightedLine_takesTheLineColourInsteadOfLeavingAHole() {
+        runInEdtAndWait {
+            // GIVEN - a collapsed keyword fold whose folded text has no box (as in a diff editor), on a line a highlighter colours
+            val (editor, fold) = foldedLine("default const")
+            val scheme = editor.colorsScheme
+            scheme.setAttributes(HighlighterColors.TEXT, TextAttributes(scheme.defaultForeground, scheme.defaultBackground, null, null, Font.PLAIN))
+            scheme.setAttributes(EditorColors.FOLDED_TEXT_ATTRIBUTES, TextAttributes(Color.GRAY, null, null, null, Font.PLAIN))
+            (editor as EditorEx).reinitSettings()
+            val addedLines = Color(0x33, 0x99, 0x55)
+            highlightLines(editor, addedLines)
+
+            // WHEN - the editor is painted
+            val painted = render(editor)
+
+            // THEN - the placeholder sits on the line colour, not on a hole in it
+            val box = cell(editor, fold)
+            assertTrue(painted.countNear(box, addedLines.rgb) > box.width * box.height / 2, "hole in the highlighted line")
+        }
+    }
+
+    @Test
+    fun paint_foldWithItsOwnBoxOnHighlightedLine_keepsTheBox() {
+        runInEdtAndWait {
+            // GIVEN - a collapsed keyword fold whose folded text has a visible box, on a line a highlighter colours
+            val (editor, fold) = foldedLine("default const")
+            val box = Color(0x99, 0x33, 0x99)
+            editor.colorsScheme.setAttributes(EditorColors.FOLDED_TEXT_ATTRIBUTES, TextAttributes(Color.BLACK, box, null, null, Font.PLAIN))
+            (editor as EditorEx).reinitSettings()
+            val addedLines = Color(0x33, 0x99, 0x55)
+            highlightLines(editor, addedLines)
+
+            // WHEN - the editor is painted
+            val painted = render(editor)
+
+            // THEN - the box is the editor's and the line colour does not show inside it
+            val cell = cell(editor, fold)
+            assertTrue(painted.countNear(cell, box.rgb) > cell.width * cell.height / 2, "box lost")
+            assertEquals(0, painted.countNear(cell, addedLines.rgb), "line colour painted over the box")
+        }
+    }
+
+    private fun highlightLines(editor: Editor, colour: Color) {
+        editor.markupModel.addRangeHighlighter(
+            0, editor.document.textLength, HighlighterLayer.SELECTION - 1, TextAttributes(null, colour, null, null, Font.PLAIN),
+            HighlighterTargetArea.LINES_IN_RANGE,
+        )
     }
 
     @Test
